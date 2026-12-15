@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duha Coffee Roasters | Slow coffee in Al Khobar</title>
+<meta name="description" content="Small-batch roasts, filter coffee and saffron gahwa in Al Khobar. Design sample for a fictional café.">
+<link rel="preload" href="fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#menu">Skip to menu</a>
+<div class="sample-notice">Design sample for a fictional café. Not a real business.</div>
+
+<header class="site-header">
+  <div class="container">
+    <a class="logo" href="#" aria-label="Duha Coffee Roasters, home"><b>Duha</b><i>coffee roasters</i></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="#menu">Menu</a>
+      <a href="#beans">Beans</a>
+      <a href="#brew">Brew guide</a>
+      <a href="#visit">Visit</a>
+      <a class="order-btn" href="https://wa.me/966500000000" rel="noopener">Order on WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="container">
+    <div>
+      <h1>Slow coffee for the middle of the morning.</h1>
+      <p class="hero-tagline">We roast small batches in Al Khobar, brew every cup to order, and pour saffron gahwa the way our grandmothers did, from a pot, with dates.</p>
+      <div class="hero-actions">
+        <a class="btn btn--solid" href="#menu">See the menu</a>
+        <a class="btn btn--outline" href="https://wa.me/966500000000" rel="noopener">Order on WhatsApp</a>
+      </div>
+      <p class="open-status" id="open-status" aria-live="polite"></p>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 440 560" role="img" focusable="false">
+        <defs>
+          <clipPath id="glass"><path d="M188 262H252V300C252 316 318 336 318 410V500Q318 524 294 524H146Q122 524 122 500V410C122 336 188 316 188 300Z"/></clipPath>
+        </defs>
+        <!-- dripper -->
+        <path d="M96 56H344L276 214H164Z" fill="#e8b33a"/>
+        <path d="M150 70L196 206M220 70V206M290 70L244 206" stroke="#12281e" stroke-opacity=".22" stroke-width="3" fill="none"/>
+        <rect x="102" y="44" width="236" height="18" rx="9" fill="#f3c764"/>
+        <rect x="204" y="214" width="32" height="26" rx="4" fill="#c8922a"/>
+        <!-- drops -->
+        <circle class="drop" cx="220" cy="246" r="5" fill="#8a5230"/>
+        <circle class="drop drop--delayed" cx="220" cy="246" r="5" fill="#8a5230"/>
+        <!-- carafe -->
+        <g clip-path="url(#glass)">
+          <rect x="100" y="250" width="240" height="290" fill="#ffffff" fill-opacity=".05"/>
+          <rect class="liquid" x="100" y="360" width="240" height="170" fill="#8a5230"/>
+        </g>
+        <path d="M188 262H252V300C252 316 318 336 318 410V500Q318 524 294 524H146Q122 524 122 500V410C122 336 188 316 188 300Z" fill="none" stroke="#edf0e8" stroke-width="4" stroke-linejoin="round"/>
+        <rect x="176" y="250" width="88" height="14" rx="7" fill="#edf0e8"/>
+        <!-- ground -->
+        <rect x="60" y="536" width="320" height="14" rx="7" fill="#e8b33a"/>
+      </svg>
+    </div>
+  </div>
+  <div class="hero-gap"></div>
+</div>
+
+<section id="menu">
+  <div class="container">
+    <div class="section-header">
+      <h2>Brewed to order, baked this morning.</h2>
+      <p>Every drink is made while you wait. Oat or almond milk costs nothing extra.</p>
+    </div>
+    <div class="menu-grid">
+      <div>
+        <h3>Espresso bar</h3>
+        <ul>
+          <li><div class="menu-row"><span class="item-name">Espresso</span><span class="price-dots"></span><span class="item-price">14</span></div></li>
+          <li><div class="menu-row"><span class="item-name">Flat white</span><span class="price-dots"></span><span class="item-price">19</span></div><small>Double shot, silky milk, 160 ml.</small></li>
+          <li><div class="menu-row"><span class="item-name">Cappuccino</span><span class="price-dots"></span><span class="item-price">18</span></div></li>
+          <li><div class="menu-row"><span class="item-name">Spanish latte</span><span class="price-dots"></span><span class="item-price">21</span></div><small>Condensed milk, a pinch of cardamom.</small></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Filter and cold</h3>
+        <ul>
+          <li><div class="menu-row"><span class="item-name">V60 pour-over</span><span class="price-dots"></span><span class="item-price">24</span></div><small>Single origin of the week, ask the barista.</small></li>
+          <li><div class="menu-row"><span class="item-name">Batch brew</span><span class="price-dots"></span><span class="item-price">12</span></div><small>Refills 8 SAR.</small></li>
+          <li><div class="menu-row"><span class="item-name">Cold brew</span><span class="price-dots"></span><span class="item-price">20</span></div><small>Steeped 14 hours, served over ice.</small></li>
+          <li><div class="menu-row"><span class="item-name">Iced spiced latte</span><span class="price-dots"></span><span class="item-price">22</span></div></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Gahwa and bites</h3>
+        <ul>
+          <li><div class="menu-row"><span class="item-name">Saffron gahwa pot</span><span class="price-dots"></span><span class="item-price">26</span></div><small>For two, with three Khalas dates.</small></li>
+          <li><div class="menu-row"><span class="item-name">Date and tahini toast</span><span class="price-dots"></span><span class="item-price">22</span></div></li>
+          <li><div class="menu-row"><span class="item-name">Cardamom croissant</span><span class="price-dots"></span><span class="item-price">17</span></div></li>
+          <li><div class="menu-row"><span class="item-name">Labneh and za'atar sandwich</span><span class="price-dots"></span><span class="item-price">28</span></div></li>
+        </ul>
+      </div>
+    </div>
+    <p class="menu-note">Prices in Saudi riyals, VAT included.</p>
+  </div>
+</section>
+
+<section id="beans" class="beans-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Three beans on the shelf. Always fresh.</h2>
+      <p>Roasted every Tuesday and Friday. Each bag shows the roast date, and we ask you to finish it within five weeks.</p>
+    </div>
+
+    <article class="bean-card">
+      <h3>Guji<span>Ethiopia, washed</span></h3>
+      <p class="bean-notes">Jasmine, white peach and a long, clean finish. The one to start with if you like tea.</p>
+      <div><div class="roast-meter" role="img" aria-label="Roast level 2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div><span class="roast-label">Light</span></div>
+      <div class="bean-price">62<small>250 g, SAR</small></div>
+    </article>
+    <article class="bean-card">
+      <h3>Huila<span>Colombia, natural</span></h3>
+      <p class="bean-notes">Cocoa, red apple and brown sugar. Sweet and round, forgiving in any brewer.</p>
+      <div><div class="roast-meter" role="img" aria-label="Roast level 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><span class="roast-label">Medium</span></div>
+      <div class="bean-price">54<small>250 g, SAR</small></div>
+    </article>
+    <article class="bean-card">
+      <h3>Haraaz<span>Yemen, natural</span></h3>
+      <p class="bean-notes">Dried fig, dark chocolate and warm spice. Made for the moka pot and for milk.</p>
+      <div><div class="roast-meter" role="img" aria-label="Roast level 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><span class="roast-label">Medium dark</span></div>
+      <div class="bean-price">78<small>250 g, SAR</small></div>
+    </article>
+  </div>
+</section>
+
+<section id="brew">
+  <div class="container">
+    <div class="section-header">
+      <h2>How much coffee do you need?</h2>
+      <p>Choose your brewer and how many cups you are making. We will tell you what to weigh out.</p>
+    </div>
+    <div class="brew-grid">
+      <form id="brew-form" onsubmit="return false">
+        <fieldset>
+          <legend>Brewer</legend>
+          <div class="brewer-options">
+            <input type="radio" name="method" id="m-v60" value="v60" checked><label for="m-v60">V60</label>
+            <input type="radio" name="method" id="m-fp" value="fp"><label for="m-fp">French press</label>
+            <input type="radio" name="method" id="m-cb" value="cb"><label for="m-cb">Cold brew</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend><label for="cups">Cups (250 ml each)</label></legend>
+          <div class="cups-row">
+            <input type="range" id="cups" min="1" max="8" value="2">
+            <output id="cups-out" for="cups">2</output>
+          </div>
+        </fieldset>
+      </form>
+      <div class="brew-result" aria-live="polite">
+        <dl>
+          <div><dt>Ground coffee</dt><dd><b id="o-coffee">31</b><span>g</span></dd></div>
+          <div><dt>Water</dt><dd><b id="o-water">500</b><span>ml</span></dd></div>
+        </dl>
+        <p class="brew-instructions" id="o-how"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="visit" class="visit-section">
+  <div class="container">
+    <div class="visit-grid">
+      <div>
+        <h2>Come early. Stay for the second cup.</h2>
+        <p class="address">Corniche Road, Al Khobar<br>Eastern Province, Saudi Arabia</p>
+        <p class="small-note">Sample address. Replace with the real location.</p>
+        <a class="btn btn--solid" href="https://wa.me/966500000000" rel="noopener">Order on WhatsApp</a>
+        <p class="small-note">Replies within a few minutes during opening hours.</p>
+      </div>
+      <div>
+        <ul class="hours-list" id="hours">
+          <li data-d="6"><span>Saturday</span><span>7:00 to 23:00</span></li>
+          <li data-d="0"><span>Sunday</span><span>7:00 to 23:00</span></li>
+          <li data-d="1"><span>Monday</span><span>7:00 to 23:00</span></li>
+          <li data-d="2"><span>Tuesday</span><span>7:00 to 23:00</span></li>
+          <li data-d="3"><span>Wednesday</span><span>7:00 to 23:00</span></li>
+          <li data-d="4"><span>Thursday</span><span>7:00 to 24:00</span></li>
+          <li data-d="5"><span>Friday</span><span>13:00 to 24:00</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <span>Duha Coffee Roasters is a fictional café made as a web design sample.</span>
+    <span>Instagram @duha.coffee (sample)</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* Opening hours, read in Riyadh time */
+  var H={0:[7,23],1:[7,23],2:[7,23],3:[7,23],4:[7,24],5:[13,24],6:[7,23]};
+  var names=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  function riyadh(){
+    var p=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Riyadh",weekday:"long",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date());
+    var o={};p.forEach(function(x){o[x.type]=x.value});
+    return {d:names.indexOf(o.weekday),h:(+o.hour%24)+(+o.minute)/60};
+  }
+  var now=riyadh(),el=document.getElementById("open-status"),t=H[now.d];
+  function fmt(h){return (h%24)+":00"}
+  if(now.h>=t[0]&&now.h<t[1]){
+    el.className="open-status open-status--open";
+    el.innerHTML='<span class="status-dot"></span><b>Open now</b> until '+fmt(t[1]);
+  }else{
+    var nd=now.h<t[0]?now.d:(now.d+1)%7,nt=H[nd];
+    el.className="open-status";
+    el.innerHTML='<span class="status-dot"></span><b>Closed now</b>, opens '+(now.h<t[0]?"today":"tomorrow")+" at "+fmt(nt[0]);
+  }
+  var li=document.querySelector('#hours li[data-d="'+now.d+'"]');
+  if(li)li.className="today";
+
+  /* Brew calculator */
+  var M={v60:{r:16,how:"Rinse the filter, bloom with twice the coffee's weight in water for 30 seconds, then pour in slow circles. Aim to finish in about 3 minutes."},
+         fp:{r:15,how:"Add everything, stir once, and wait 4 minutes. Press slowly and pour right away so it does not turn bitter."},
+         cb:{r:8,how:"This makes a concentrate. Steep coarse grounds in the fridge for 14 hours, strain, then mix 1 part concentrate with 1 part water or milk."}};
+  var cups=document.getElementById("cups"),out=document.getElementById("cups-out");
+  function calc(){
+    var m=document.querySelector('input[name=method]:checked').value,n=+cups.value,w=n*250;
+    out.textContent=n;
+    document.getElementById("o-water").textContent=w;
+    document.getElementById("o-coffee").textContent=Math.round(w/M[m].r);
+    document.getElementById("o-how").textContent=M[m].how;
+  }
+  document.getElementById("brew-form").addEventListener("input",calc);
+  calc();
+})();
+</script>
+</body>
+</html>

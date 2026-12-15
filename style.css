@@ -1,0 +1,182 @@
+@font-face{font-family:"Bricolage Grotesque";font-weight:600;font-display:swap;src:url(fonts/bricolage-grotesque-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Bricolage Grotesque";font-weight:800;font-display:swap;src:url(fonts/bricolage-grotesque-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Newsreader";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/newsreader-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Newsreader";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/newsreader-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Newsreader";font-weight:400;font-style:italic;font-display:swap;src:url(fonts/newsreader-latin-400-italic.woff2) format("woff2")}
+
+/* ── Design tokens ── */
+:root{
+  --bg:#2a1713;           /* espresso — page background */
+  --surface:#3a221c;      /* raised areas */
+  --text:#f7f5f2;         /* cool off-white — main text */
+  --muted:#cbbfb8;        /* secondary text */
+  --accent:#d2382b;       /* buttons, big elements */
+  --line:#4d3029;         /* dividers */
+  --font-heading:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --font-body:"Newsreader",Georgia,"Times New Roman",serif;
+  --wrap:1180px;
+  --pad:clamp(20px,5vw,56px);
+}
+
+/* ── Base reset ── */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:19px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
+h1,h2,h3{font-family:var(--font-heading);margin:0;line-height:1.02;letter-spacing:-.025em}
+p{margin:0}
+
+/* ── Layout ── */
+.container{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--pad)}
+
+/* ── Accessibility skip link ── */
+.skip-link{position:absolute;left:-999px;top:8px;background:var(--accent);color:var(--text);padding:10px 14px;z-index:10;font-family:var(--font-heading);font-weight:600}
+.skip-link:focus{left:8px}
+
+/* ── Sample notice banner ── */
+.sample-notice{background:var(--accent);color:var(--text);font-family:var(--font-heading);font-weight:600;font-size:14px;text-align:center;padding:7px var(--pad)}
+
+/* ── Site header ── */
+.site-header{background:var(--surface);color:var(--text)}
+.site-header .container{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:22px}
+
+/* ── Logo ── */
+.logo{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+.logo b{font-family:var(--font-heading);font-weight:800;font-size:28px;letter-spacing:-.03em}
+.logo i{font-size:16px;opacity:.75}
+
+/* ── Main nav ── */
+.main-nav{display:flex;gap:30px;font-family:var(--font-heading);font-weight:600;font-size:16px}
+.main-nav a{text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+.main-nav a:hover{border-color:var(--accent)}
+.main-nav .order-btn{background:var(--accent);color:var(--text);padding:9px 18px;border-radius:999px;border:0}
+.main-nav .order-btn:hover{background:#e04535}
+
+/* ── Hero ── */
+.hero{background:var(--bg);color:var(--text);overflow:hidden}
+.hero .container{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,5vw,72px);align-items:end;padding-top:clamp(28px,4.5vw,64px);padding-bottom:0}
+.hero h1{font-weight:800;font-size:clamp(44px,6.8vw,94px);line-height:.95;letter-spacing:-.045em;max-width:10.5em}
+.hero-tagline{margin-top:22px;max-width:30em;font-size:clamp(19px,2vw,22px);color:var(--muted)}
+.hero-actions{margin-top:28px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+
+/* ── Buttons ── */
+.btn{display:inline-block;font-family:var(--font-heading);font-weight:600;font-size:17px;text-decoration:none;padding:15px 26px;border-radius:999px;border:2px solid var(--accent);transition:background .2s,color .2s}
+.btn--solid{background:var(--accent);color:var(--text)}
+.btn--solid:hover{background:#e04535;border-color:#e04535}
+.btn--outline{color:var(--text)}
+.btn--outline:hover{background:var(--accent);color:var(--text)}
+
+/* ── Open/closed status ── */
+.open-status{margin-top:26px;font-size:17px;color:var(--muted);min-height:1.6em}
+.open-status b{font-family:var(--font-heading);font-weight:600;color:var(--text)}
+.open-status .status-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#6b5248;margin-right:9px;vertical-align:1px}
+.open-status--open .status-dot{background:#7bd88f}
+
+/* ── Hero coffee illustration ── */
+.hero-art{align-self:end;justify-self:end;width:min(100%,430px)}
+.hero-art svg{width:100%;height:auto}
+.hero-gap{height:clamp(28px,4vw,56px)}
+
+/* ── Drip animation ── */
+.liquid{transform-box:fill-box;transform-origin:bottom;animation:fill 7s cubic-bezier(.3,.6,.4,1) .6s both}
+@keyframes fill{from{transform:scaleY(.02)}to{transform:scaleY(1)}}
+.drop{animation:drip 1.7s cubic-bezier(.5,0,.9,.6) infinite;opacity:0}
+.drop--delayed{animation-delay:.85s}
+@keyframes drip{0%{transform:translateY(0);opacity:0}10%{opacity:1}85%{opacity:1}100%{transform:translateY(190px);opacity:0}}
+
+/* ── Generic section ── */
+section{padding-block:clamp(56px,8vw,112px)}
+.section-header{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,5vw,72px);align-items:end;margin-bottom:clamp(32px,5vw,64px)}
+.section-header h2{font-weight:800;font-size:clamp(36px,5.4vw,68px);max-width:10em}
+.section-header p{color:var(--muted);max-width:32em;font-size:20px}
+
+/* ── Menu section ── */
+.menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px)}
+.menu-grid h3{font-weight:600;font-size:24px;letter-spacing:-.01em;padding-bottom:14px;border-bottom:3px solid var(--text);margin-bottom:6px}
+.menu-grid ul{list-style:none;margin:0;padding:0}
+.menu-grid li{padding:14px 0 12px}
+.menu-row{display:flex;align-items:baseline;gap:10px}
+.item-name{font-family:var(--font-heading);font-weight:600;font-size:19px;letter-spacing:-.01em}
+.price-dots{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px);min-width:16px}
+.item-price{font-family:var(--font-heading);font-weight:600;font-variant-numeric:tabular-nums;font-size:19px}
+.menu-grid li small{display:block;font-style:italic;color:var(--muted);font-size:17px;margin-top:3px;max-width:26em}
+.menu-note{margin-top:34px;color:var(--muted);font-size:16px}
+
+/* ── Beans section ── */
+.beans-section{background:var(--surface)}
+.bean-card{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) auto auto;gap:clamp(16px,3vw,40px);align-items:center;padding-block:30px;border-top:1px solid var(--line)}
+.bean-card:last-of-type{border-bottom:1px solid var(--line)}
+.bean-card h3{font-weight:800;font-size:clamp(28px,3.4vw,42px)}
+.bean-card h3 span{display:block;font-family:var(--font-body);font-style:italic;font-weight:400;font-size:18px;letter-spacing:0;margin-top:8px;color:var(--muted)}
+.bean-notes{font-size:20px}
+.roast-meter{display:flex;gap:4px}
+.roast-meter i{width:18px;height:26px;border-radius:3px;background:var(--line)}
+.roast-meter i.on{background:var(--text)}
+.roast-label{display:block;font-size:15px;color:var(--muted);margin-top:6px}
+.bean-price{font-family:var(--font-heading);font-weight:800;font-size:26px;text-align:right;font-variant-numeric:tabular-nums}
+.bean-price small{display:block;font-family:var(--font-body);font-weight:400;font-size:15px;color:var(--muted)}
+
+/* ── Brew calculator section ── */
+.brew-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:start}
+fieldset{border:0;margin:0 0 30px;padding:0}
+legend{font-family:var(--font-heading);font-weight:600;font-size:18px;padding:0;margin-bottom:12px}
+.brewer-options{display:flex;flex-wrap:wrap;gap:10px}
+.brewer-options input{position:absolute;opacity:0;pointer-events:none}
+.brewer-options label{font-family:var(--font-heading);font-weight:600;font-size:17px;padding:11px 20px;border:2px solid var(--muted);border-radius:999px;cursor:pointer;transition:background .15s,color .15s}
+.brewer-options input:checked+label{background:var(--accent);color:var(--text);border-color:var(--accent)}
+.brewer-options input:focus-visible+label{outline:3px solid var(--accent);outline-offset:3px}
+.cups-row{display:flex;align-items:center;gap:20px}
+.cups-row output{font-family:var(--font-heading);font-weight:800;font-size:44px;min-width:2ch;letter-spacing:-.03em}
+input[type=range]{flex:1;accent-color:var(--accent);height:28px}
+.brew-result{background:var(--surface);color:var(--text);border-radius:22px;padding:clamp(26px,4vw,44px)}
+.brew-result dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.brew-result dt{font-size:16px;color:var(--muted)}
+.brew-result dd{margin:4px 0 0;font-family:var(--font-heading);font-weight:800;font-size:clamp(40px,5.2vw,64px);letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.brew-result dd span{font-size:.4em;font-weight:600;letter-spacing:0;margin-left:5px;color:var(--accent)}
+.brew-instructions{margin-top:30px;padding-top:22px;border-top:1px solid var(--line);font-size:18px;color:var(--muted)}
+
+/* ── Visit section ── */
+.visit-section{background:var(--surface);color:var(--text)}
+.visit-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,88px)}
+.visit-section h2{font-weight:800;font-size:clamp(36px,5.4vw,68px);margin-bottom:30px;max-width:8em}
+.hours-list{margin:0;padding:0;list-style:none;font-size:20px}
+.hours-list li{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid var(--line)}
+.hours-list li:first-child{border-top:1px solid var(--line)}
+.hours-list span:last-child{font-family:var(--font-heading);font-weight:600;font-variant-numeric:tabular-nums}
+.hours-list li.today{color:var(--accent)}
+.address{font-size:22px;line-height:1.45;max-width:20em}
+.address+.address{margin-top:22px}
+.visit-section .btn{margin-top:30px}
+.visit-section .small-note{margin-top:16px;color:var(--muted);font-size:16px}
+
+/* ── Footer ── */
+footer{background:var(--bg);color:var(--muted);font-size:15px;padding-block:28px;border-top:1px solid var(--line)}
+footer .container{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px}
+
+/* ── Responsive: tablet ── */
+@media (max-width:900px){
+  .hero .container,.section-header,.brew-grid,.visit-grid{grid-template-columns:1fr}
+  .hero-art{justify-self:center;width:min(78%,340px);margin-top:10px}
+  .menu-grid{grid-template-columns:1fr}
+  .bean-card{grid-template-columns:1fr auto;row-gap:14px}
+  .bean-notes{grid-column:1/-1;order:3}
+  .main-nav a:not(.order-btn){display:none}
+}
+
+/* ── Responsive: mobile ── */
+@media (max-width:520px){
+  body{font-size:18px}
+  .logo i{display:none}
+  .bean-card{grid-template-columns:1fr}
+  .bean-price{text-align:left}
+  .brew-result dl{gap:20px}
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .liquid,.drop{animation:none}
+  .drop{opacity:0}
+}
