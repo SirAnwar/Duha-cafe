@@ -1,8 +1,8 @@
-@font-face{font-family:"Bricolage Grotesque";font-weight:600;font-display:swap;src:url(fonts/bricolage-grotesque-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:"Bricolage Grotesque";font-weight:800;font-display:swap;src:url(fonts/bricolage-grotesque-latin-800-normal.woff2) format("woff2")}
-@font-face{font-family:"Newsreader";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/newsreader-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Newsreader";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/newsreader-latin-500-normal.woff2) format("woff2")}
-@font-face{font-family:"Newsreader";font-weight:400;font-style:italic;font-display:swap;src:url(fonts/newsreader-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Bricolage Grotesque";font-weight:600;font-display:swap;src:url(../fonts/bricolage-grotesque-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Bricolage Grotesque";font-weight:800;font-display:swap;src:url(../fonts/bricolage-grotesque-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Newsreader";font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/newsreader-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Newsreader";font-weight:500;font-style:normal;font-display:swap;src:url(../fonts/newsreader-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Newsreader";font-weight:400;font-style:italic;font-display:swap;src:url(../fonts/newsreader-latin-400-italic.woff2) format("woff2")}
 
 /* ── Design tokens ── */
 :root{
@@ -10,7 +10,9 @@
   --surface:#3a221c;      /* raised areas */
   --text:#f7f5f2;         /* cool off-white — main text */
   --muted:#cbbfb8;        /* secondary text */
-  --accent:#d2382b;       /* buttons, big elements */
+  --accent:#c8352a;       /* buttons, big elements (white text 4.8:1) */
+  --accent-hover:#a82a20; /* button hover, darker so white text stays readable */
+  --accent-text:#ff6b5e;  /* accent used as text or focus ring on dark backgrounds */
   --line:#4d3029;         /* dividers */
   --font-heading:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
   --font-body:"Newsreader",Georgia,"Times New Roman",serif;
@@ -24,7 +26,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:19px;line-height:1.55;-webkit-font-smoothing:antialiased}
 img,svg{display:block;max-width:100%}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
+:focus-visible{outline:3px solid var(--accent-text);outline-offset:3px;border-radius:2px}
 h1,h2,h3{font-family:var(--font-heading);margin:0;line-height:1.02;letter-spacing:-.025em}
 p{margin:0}
 
@@ -52,7 +54,7 @@ p{margin:0}
 .main-nav a{text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
 .main-nav a:hover{border-color:var(--accent)}
 .main-nav .order-btn{background:var(--accent);color:var(--text);padding:9px 18px;border-radius:999px;border:0}
-.main-nav .order-btn:hover{background:#e04535}
+.main-nav .order-btn:hover{background:var(--accent-hover)}
 
 /* ── Hero ── */
 .hero{background:var(--bg);color:var(--text);overflow:hidden}
@@ -64,7 +66,7 @@ p{margin:0}
 /* ── Buttons ── */
 .btn{display:inline-block;font-family:var(--font-heading);font-weight:600;font-size:17px;text-decoration:none;padding:15px 26px;border-radius:999px;border:2px solid var(--accent);transition:background .2s,color .2s}
 .btn--solid{background:var(--accent);color:var(--text)}
-.btn--solid:hover{background:#e04535;border-color:#e04535}
+.btn--solid:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
 .btn--outline{color:var(--text)}
 .btn--outline:hover{background:var(--accent);color:var(--text)}
 
@@ -126,7 +128,7 @@ legend{font-family:var(--font-heading);font-weight:600;font-size:18px;padding:0;
 .brewer-options input{position:absolute;opacity:0;pointer-events:none}
 .brewer-options label{font-family:var(--font-heading);font-weight:600;font-size:17px;padding:11px 20px;border:2px solid var(--muted);border-radius:999px;cursor:pointer;transition:background .15s,color .15s}
 .brewer-options input:checked+label{background:var(--accent);color:var(--text);border-color:var(--accent)}
-.brewer-options input:focus-visible+label{outline:3px solid var(--accent);outline-offset:3px}
+.brewer-options input:focus-visible+label{outline:3px solid var(--accent-text);outline-offset:3px}
 .cups-row{display:flex;align-items:center;gap:20px}
 .cups-row output{font-family:var(--font-heading);font-weight:800;font-size:44px;min-width:2ch;letter-spacing:-.03em}
 input[type=range]{flex:1;accent-color:var(--accent);height:28px}
@@ -134,7 +136,7 @@ input[type=range]{flex:1;accent-color:var(--accent);height:28px}
 .brew-result dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:26px}
 .brew-result dt{font-size:16px;color:var(--muted)}
 .brew-result dd{margin:4px 0 0;font-family:var(--font-heading);font-weight:800;font-size:clamp(40px,5.2vw,64px);letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
-.brew-result dd span{font-size:.4em;font-weight:600;letter-spacing:0;margin-left:5px;color:var(--accent)}
+.brew-result dd span{font-size:.4em;font-weight:600;letter-spacing:0;margin-left:5px;color:var(--accent-text)}
 .brew-instructions{margin-top:30px;padding-top:22px;border-top:1px solid var(--line);font-size:18px;color:var(--muted)}
 
 /* ── Visit section ── */
@@ -145,7 +147,7 @@ input[type=range]{flex:1;accent-color:var(--accent);height:28px}
 .hours-list li{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid var(--line)}
 .hours-list li:first-child{border-top:1px solid var(--line)}
 .hours-list span:last-child{font-family:var(--font-heading);font-weight:600;font-variant-numeric:tabular-nums}
-.hours-list li.today{color:var(--accent)}
+.hours-list li.today{color:var(--accent-text)}
 .address{font-size:22px;line-height:1.45;max-width:20em}
 .address+.address{margin-top:22px}
 .visit-section .btn{margin-top:30px}

@@ -6,7 +6,7 @@
 <title>Duha Coffee Roasters | Slow coffee in Al Khobar</title>
 <meta name="description" content="Small-batch roasts, filter coffee and saffron gahwa in Al Khobar. Design sample for a fictional café.">
 <link rel="preload" href="fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <a class="skip-link" href="#menu">Skip to menu</a>
@@ -201,44 +201,6 @@
   </div>
 </footer>
 
-<script>
-(function(){
-  /* Opening hours, read in Riyadh time */
-  var H={0:[7,23],1:[7,23],2:[7,23],3:[7,23],4:[7,24],5:[13,24],6:[7,23]};
-  var names=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-  function riyadh(){
-    var p=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Riyadh",weekday:"long",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date());
-    var o={};p.forEach(function(x){o[x.type]=x.value});
-    return {d:names.indexOf(o.weekday),h:(+o.hour%24)+(+o.minute)/60};
-  }
-  var now=riyadh(),el=document.getElementById("open-status"),t=H[now.d];
-  function fmt(h){return (h%24)+":00"}
-  if(now.h>=t[0]&&now.h<t[1]){
-    el.className="open-status open-status--open";
-    el.innerHTML='<span class="status-dot"></span><b>Open now</b> until '+fmt(t[1]);
-  }else{
-    var nd=now.h<t[0]?now.d:(now.d+1)%7,nt=H[nd];
-    el.className="open-status";
-    el.innerHTML='<span class="status-dot"></span><b>Closed now</b>, opens '+(now.h<t[0]?"today":"tomorrow")+" at "+fmt(nt[0]);
-  }
-  var li=document.querySelector('#hours li[data-d="'+now.d+'"]');
-  if(li)li.className="today";
-
-  /* Brew calculator */
-  var M={v60:{r:16,how:"Rinse the filter, bloom with twice the coffee's weight in water for 30 seconds, then pour in slow circles. Aim to finish in about 3 minutes."},
-         fp:{r:15,how:"Add everything, stir once, and wait 4 minutes. Press slowly and pour right away so it does not turn bitter."},
-         cb:{r:8,how:"This makes a concentrate. Steep coarse grounds in the fridge for 14 hours, strain, then mix 1 part concentrate with 1 part water or milk."}};
-  var cups=document.getElementById("cups"),out=document.getElementById("cups-out");
-  function calc(){
-    var m=document.querySelector('input[name=method]:checked').value,n=+cups.value,w=n*250;
-    out.textContent=n;
-    document.getElementById("o-water").textContent=w;
-    document.getElementById("o-coffee").textContent=Math.round(w/M[m].r);
-    document.getElementById("o-how").textContent=M[m].how;
-  }
-  document.getElementById("brew-form").addEventListener("input",calc);
-  calc();
-})();
-</script>
+<script type="module" src="js/main.js"></script>
 </body>
 </html>
