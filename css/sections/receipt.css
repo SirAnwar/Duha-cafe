@@ -1,0 +1,102 @@
+/* ── Receipt ──
+   Shows inside the cart after the order is sent on WhatsApp.
+   The paper look comes from the design's board 08. */
+
+.receipt-view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  padding-top: var(--space-8);
+}
+
+.receipt {
+  padding: 26px 24px 22px;
+  border-radius: 6px;
+  background: var(--paper);
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.25);
+  color: var(--accent-ink);
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.receipt__head {
+  text-align: center;
+}
+
+.receipt__brand {
+  font: 800 20px var(--font-heading);
+  letter-spacing: var(--tracking-heading);
+}
+
+.receipt__address {
+  font-size: 14px;
+}
+
+/* The dashed lines between the parts */
+.receipt__rule {
+  margin: var(--space-16) 0;
+  border: 0;
+  border-top: 1.5px dashed var(--paper-line);
+}
+
+.receipt__rows,
+.receipt__lines {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.receipt__row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-12);
+}
+
+.receipt__row dd {
+  margin: 0;
+  text-align: end;
+}
+
+.receipt__row--total {
+  margin-top: 6px;
+  font: 800 20px var(--font-heading);
+}
+
+.receipt__thanks {
+  font-size: 14px;
+  text-align: center;
+}
+
+/* ── Printing: only the receipt goes on the paper ── */
+@media print {
+  html {
+    overflow: visible !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .receipt,
+  .receipt * {
+    visibility: visible;
+  }
+
+  .cart,
+  .cart::backdrop {
+    max-height: none;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .receipt {
+    position: fixed;
+    inset: 0 auto auto 0;
+    width: 80mm; /* the width of a café receipt printer */
+    box-shadow: none;
+  }
+}

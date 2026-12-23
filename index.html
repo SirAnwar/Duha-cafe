@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="css/sections/hero.css">
 <link rel="stylesheet" href="css/sections/menu.css">
 <link rel="stylesheet" href="css/sections/cart.css">
+<link rel="stylesheet" href="css/sections/receipt.css">
 </head>
 <body>
 <a class="skip-link" href="#menu">Skip to menu</a>
@@ -273,7 +274,7 @@
     <div class="cart__handle" aria-hidden="true"></div>
     <div class="cart__head">
       <div>
-        <h2 class="heading cart__title" id="cart-title">Your order</h2>
+        <h2 class="heading cart__title" id="cart-title" tabindex="-1">Your order</h2>
         <p class="cart__summary" id="cart-summary">0 items · pickup at Al Corniche</p>
       </div>
       <button class="icon-button" type="button" id="cart-close" aria-label="Close order">
@@ -319,6 +320,39 @@
           Order on WhatsApp
         </a>
         <p class="cart__note">Opens WhatsApp with your order ready to send. Pay at pickup.</p>
+      </div>
+    </div>
+
+    <!-- After sending: the receipt. js/receipt.js fills it -->
+    <div class="receipt-view" id="cart-receipt" hidden>
+      <article class="receipt" id="receipt" aria-label="Receipt">
+        <header class="receipt__head">
+          <p class="receipt__brand">Duha Coffee Roasters</p>
+          <p class="receipt__address">Al Corniche · Al Khobar</p>
+        </header>
+        <hr class="receipt__rule">
+        <dl class="receipt__rows">
+          <div class="receipt__row"><dt>Order</dt><dd id="receipt-number"></dd></div>
+          <div class="receipt__row"><dt>Date</dt><dd id="receipt-date"></dd></div>
+          <div class="receipt__row"><dt>Name</dt><dd id="receipt-name"></dd></div>
+          <div class="receipt__row"><dt>Pickup</dt><dd id="receipt-pickup"></dd></div>
+        </dl>
+        <hr class="receipt__rule">
+        <ul class="receipt__lines" id="receipt-lines"></ul>
+        <hr class="receipt__rule">
+        <dl class="receipt__rows">
+          <div class="receipt__row"><dt>Subtotal (excl. VAT)</dt><dd id="receipt-subtotal"></dd></div>
+          <div class="receipt__row"><dt>VAT 15%</dt><dd id="receipt-vat"></dd></div>
+          <div class="receipt__row receipt__row--total"><dt>Total</dt><dd>SAR <span id="receipt-total"></span></dd></div>
+        </dl>
+        <hr class="receipt__rule">
+        <p class="receipt__thanks">Thank you! Show this at the counter and pay at pickup.</p>
+      </article>
+
+      <div class="cart__actions">
+        <button class="btn btn--solid btn--block" type="button" id="receipt-print">Print receipt</button>
+        <button class="btn btn--outline btn--block" type="button" id="receipt-new">Start a new order</button>
+        <button class="btn btn--ghost btn--block" type="button" id="receipt-back">Back to order</button>
       </div>
     </div>
   </div>

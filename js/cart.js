@@ -4,6 +4,7 @@
 
 import { escapeHtml } from "./menu.js";
 import { summarizeOrder, buildWhatsAppLink, createOrderNumber, formatMoney } from "./order.js";
+import { renderReceipt } from "./receipt.js";
 
 const STORAGE_KEY = "duha-cart";
 const TOAST_TIME = 3000; // milliseconds
@@ -12,7 +13,7 @@ const MINUS_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" 
 const PLUS_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 
 const menuItems = new Map(); // id → { id, name, price }
-const cart = loadCart();     // { items: { id: quantity }, name, time, number }
+const cart = loadCart();     // { items: { id: quantity }, name, time, number, sentAt }
 let toastTimer;
 let lastAddedId = null;
 
@@ -81,8 +82,36 @@ export function initCart(menu) {
     }
 
     cart.number ??= createOrderNumber(); // sending the same order again keeps its number
+    cart.sentAt = Date.now();
     saveCart();
     event.currentTarget.href = buildWhatsAppLink(cart, menuItems);
+
+    // Show the receipt after the browser has followed the link
+    setTimeout(() => {
+      render();
+      document.getElementById("cart-title").focus();
+      announce(`Order ${cart.number} sent. Your receipt is ready.`);
+    });
+  });
+
+  // The buttons under the receipt
+  document.getElementById("receipt-print").addEventListener("click", () => window.print());
+
+  document.getElementById("receipt-back").addEventListener("click", () => {
+    cart.sentAt = null; // the order stays, so it can be sent again
+    saveCart();
+    render();
+    document.getElementById("cart-title").focus();
+  });
+
+  document.getElementById("receipt-new").addEventListener("click", () => {
+    cart.items = {};
+    cart.number = null;
+    cart.sentAt = null;
+    saveCart();
+    render();
+    dialog.querySelector("[data-cart-close]").focus();
+    announce("New order started");
   });
 
   document.querySelectorAll("[data-pickup-time]").forEach((chip) => {
@@ -110,6 +139,7 @@ function addItem(id) {
 
   cart.items[id] = (cart.items[id] ?? 0) + 1;
   cart.number = null; // a changed order gets a new number when it is sent
+  cart.sentAt = null;
   lastAddedId = id;
   saveCart();
   render();
@@ -120,6 +150,7 @@ function changeQuantity(id, change) {
   const quantity = (cart.items[id] ?? 0) + change;
   const name = menuItems.get(id).name;
   cart.number = null;
+  cart.sentAt = null;
 
   if (quantity > 0) {
     cart.items[id] = quantity;
@@ -148,9 +179,15 @@ function render() {
   document.getElementById("order-bar-summary").textContent = `${countText} · SAR ${formatMoney(total)}`;
 
   // The cart itself
-  document.getElementById("cart-summary").textContent = `${countText} · pickup at Al Corniche`;
+  const isSent = Boolean(cart.sentAt) && count > 0;
+  document.getElementById("cart-title").textContent = isSent ? "Order sent" : "Your order";
+  document.getElementById("cart-summary").textContent = isSent
+    ? `Order ${cart.number} · pickup at Al Corniche`
+    : `${countText} · pickup at Al Corniche`;
   document.getElementById("cart-empty").hidden = count > 0;
-  document.getElementById("cart-filled").hidden = count === 0;
+  document.getElementById("cart-filled").hidden = count === 0 || isSent;
+  document.getElementById("cart-receipt").hidden = !isSent;
+  if (isSent) renderReceipt(cart, menuItems);
   document.getElementById("cart-lines").innerHTML = lines.map(renderLine).join("");
   document.getElementById("cart-subtotal").textContent = formatMoney(subtotal);
   document.getElementById("cart-vat").textContent = formatMoney(vat);
@@ -218,7 +255,7 @@ function announce(message) {
 
 // ── Saving in the browser ──
 function loadCart() {
-  const empty = { items: {}, name: "", time: "asap", number: null };
+  const empty = { items: {}, name: "", time: "asap", number: null, sentAt: null };
 
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
