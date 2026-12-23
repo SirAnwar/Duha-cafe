@@ -26,6 +26,8 @@ export async function initMenu() {
       jumpNav.querySelectorAll(".tabs__tab"),
       columns.querySelectorAll(".menu__category")
     );
+
+    return menu; // js/cart.js needs the names and prices
   } catch (error) {
     console.error(error);
     columns.innerHTML =
@@ -70,7 +72,8 @@ function renderJumpLink(category) {
 
 // Turns the characters that mean something in HTML into plain text.
 // The menu will come from the server later, so a name like "<b>" must show as text.
-function escapeHtml(text) {
+// js/cart.js uses it too.
+export function escapeHtml(text) {
   return String(text)
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")

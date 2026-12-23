@@ -1,0 +1,219 @@
+// ── Cart ──
+// Keeps the order, shows it in a dialog, and saves it in the browser.
+// The browser keeps only ids and quantities. Prices always come from the menu file.
+
+import { escapeHtml } from "./menu.js";
+
+const STORAGE_KEY = "duha-cart";
+const TOAST_TIME = 3000; // milliseconds
+
+const MINUS_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>';
+const PLUS_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+
+const menuItems = new Map(); // id → { id, name, price }
+const cart = loadCart();     // { items: { id: quantity }, name, time }
+let toastTimer;
+let lastAddedId = null;
+
+export function initCart(menu) {
+  if (!menu) return; // the menu did not load, so there is nothing to order
+
+  menu.categories.forEach((category) => {
+    category.items.forEach((item) => menuItems.set(item.id, item));
+  });
+
+  // An item that left the menu, or a broken quantity, leaves the cart
+  Object.entries(cart.items).forEach(([id, quantity]) => {
+    if (!menuItems.has(id) || !Number.isInteger(quantity) || quantity < 1) delete cart.items[id];
+  });
+
+  const dialog = document.getElementById("cart");
+  const closeButton = document.getElementById("cart-close");
+  const lines = document.getElementById("cart-lines");
+
+  // Open and close
+  document.getElementById("cart-open").addEventListener("click", () => dialog.showModal());
+  document.getElementById("order-bar-open").addEventListener("click", () => dialog.showModal());
+  closeButton.addEventListener("click", () => dialog.close());
+  dialog.querySelector("[data-cart-close]").addEventListener("click", () => dialog.close());
+
+  // A click on the dark area around the cart closes it
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  // Add from the menu. The buttons are built by js/menu.js, so we listen on their parent.
+  document.getElementById("menu-columns").addEventListener("click", (event) => {
+    const button = event.target.closest(".menu-item__button");
+    if (button) addItem(button.dataset.itemId);
+  });
+
+  // Plus and minus inside the cart
+  lines.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-change]");
+    if (!button) return;
+
+    const { itemId, change } = button.dataset;
+    changeQuantity(itemId, Number(change));
+
+    // The list was rebuilt, so the focus goes back to the same button (or to Close)
+    const sameButton = lines.querySelector(`[data-item-id="${CSS.escape(itemId)}"][data-change="${change}"]`);
+    (sameButton ?? closeButton).focus();
+  });
+
+  // Pickup name and time
+  const nameInput = document.getElementById("pickup-name");
+  nameInput.value = cart.name;
+  nameInput.addEventListener("input", () => {
+    cart.name = nameInput.value;
+    saveCart();
+  });
+
+  document.querySelectorAll("[data-pickup-time]").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      cart.time = chip.dataset.pickupTime;
+      saveCart();
+      renderPickupTime();
+    });
+  });
+
+  // The toast: Undo, and it waits while the mouse or the keyboard is on it
+  const toast = document.getElementById("toast");
+  document.getElementById("toast-undo").addEventListener("click", () => {
+    if (lastAddedId) changeQuantity(lastAddedId, -1);
+    hideToast();
+  });
+  ["mouseenter", "focusin"].forEach((type) => toast.addEventListener(type, () => clearTimeout(toastTimer)));
+  ["mouseleave", "focusout"].forEach((type) => toast.addEventListener(type, startToastTimer));
+
+  render();
+}
+
+function addItem(id) {
+  if (!menuItems.has(id)) return;
+
+  cart.items[id] = (cart.items[id] ?? 0) + 1;
+  lastAddedId = id;
+  saveCart();
+  render();
+  showToast(`${menuItems.get(id).name} added`);
+}
+
+function changeQuantity(id, change) {
+  const quantity = (cart.items[id] ?? 0) + change;
+  const name = menuItems.get(id).name;
+
+  if (quantity > 0) {
+    cart.items[id] = quantity;
+    announce(`${name}, ${quantity}`);
+  } else {
+    delete cart.items[id];
+    announce(`${name} removed`);
+  }
+
+  saveCart();
+  render();
+}
+
+function render() {
+  const lines = Object.entries(cart.items).map(([id, quantity]) => ({ ...menuItems.get(id), quantity }));
+  const count = lines.reduce((sum, line) => sum + line.quantity, 0);
+  const total = lines.reduce((sum, line) => sum + line.price * line.quantity, 0);
+  const vat = (total * 15) / 115; // the menu prices already include 15% VAT
+  const countText = count === 1 ? "1 item" : `${count} items`;
+
+  // The button in the header
+  const badge = document.getElementById("cart-count");
+  badge.textContent = count;
+  badge.hidden = count === 0;
+  document.getElementById("cart-open").setAttribute("aria-label", `Your order, ${countText}`);
+
+  // The bar at the bottom of narrow screens
+  document.getElementById("order-bar").hidden = count === 0;
+  document.getElementById("order-bar-summary").textContent = `${countText} · SAR ${formatMoney(total)}`;
+
+  // The cart itself
+  document.getElementById("cart-summary").textContent = `${countText} · pickup at Al Corniche`;
+  document.getElementById("cart-empty").hidden = count > 0;
+  document.getElementById("cart-filled").hidden = count === 0;
+  document.getElementById("cart-lines").innerHTML = lines.map(renderLine).join("");
+  document.getElementById("cart-subtotal").textContent = formatMoney(total - vat);
+  document.getElementById("cart-vat").textContent = formatMoney(vat);
+  document.getElementById("cart-total").textContent = formatMoney(total);
+
+  renderPickupTime();
+}
+
+function renderLine(line) {
+  const name = escapeHtml(line.name);
+  const id = escapeHtml(line.id);
+  const minusLabel = line.quantity === 1 ? `Remove ${name}` : `Decrease ${name}`;
+
+  return `
+    <li class="cart__line">
+      <div>
+        <p class="cart__line-name">${name}</p>
+        <p class="cart__line-unit">${formatMoney(line.price)} each</p>
+      </div>
+      <p class="cart__line-total">${formatMoney(line.price * line.quantity)}</p>
+      <div class="stepper">
+        <button class="stepper__button" type="button" data-item-id="${id}" data-change="-1" aria-label="${minusLabel}">${MINUS_ICON}</button>
+        <span class="stepper__value">${line.quantity}</span>
+        <button class="stepper__button" type="button" data-item-id="${id}" data-change="1" aria-label="Increase ${name}">${PLUS_ICON}</button>
+      </div>
+    </li>`;
+}
+
+function renderPickupTime() {
+  document.querySelectorAll("[data-pickup-time]").forEach((chip) => {
+    const isActive = chip.dataset.pickupTime === cart.time;
+    chip.classList.toggle("chip--active", isActive);
+    chip.setAttribute("aria-pressed", String(isActive));
+  });
+}
+
+// ── Toast and screen reader messages ──
+function showToast(message) {
+  document.getElementById("toast-text").textContent = message;
+  document.getElementById("toast").hidden = false;
+  announce(message);
+  startToastTimer();
+}
+
+function startToastTimer() {
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(hideToast, TOAST_TIME);
+}
+
+function hideToast() {
+  document.getElementById("toast").hidden = true;
+}
+
+// A hidden line that screen readers read out loud when it changes
+function announce(message) {
+  document.getElementById("cart-announcer").textContent = message;
+}
+
+// ── Saving in the browser ──
+function loadCart() {
+  const empty = { items: {}, name: "", time: "asap" };
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    return { ...empty, ...saved, items: { ...saved?.items } };
+  } catch {
+    return empty;
+  }
+}
+
+function saveCart() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+  } catch {
+    // Private mode or full storage: the cart still works until a refresh
+  }
+}
+
+function formatMoney(amount) {
+  return amount.toFixed(2);
+}

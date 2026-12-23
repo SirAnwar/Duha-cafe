@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="css/sections/header.css">
 <link rel="stylesheet" href="css/sections/hero.css">
 <link rel="stylesheet" href="css/sections/menu.css">
+<link rel="stylesheet" href="css/sections/cart.css">
 </head>
 <body>
 <a class="skip-link" href="#menu">Skip to menu</a>
@@ -41,9 +42,9 @@
         العربية
       </button>
       <button class="lang-button lang-button--square site-header__mobile-only" type="button" lang="ar" aria-label="التبديل إلى العربية">ع</button>
-      <button class="icon-button" type="button" aria-label="Your order, 0 items">
+      <button class="icon-button" type="button" id="cart-open" aria-label="Your order, 0 items" aria-haspopup="dialog" aria-controls="cart">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
-        <span class="icon-button__count" hidden>0</span>
+        <span class="icon-button__count" id="cart-count" hidden>0</span>
       </button>
       <a class="btn btn--solid btn--small site-header__desktop-only" href="https://wa.me/966500000000" rel="noopener">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5 5.3 15A8 8 0 1 1 9 18.7z"/><path d="M9.2 8.7c.3 1.9 2.3 4 4.2 4.6l1.2-1.1 1.9.9-.4 1.6c-3.6.3-7.2-3.2-7.4-6.9l1.6-.4.8 1.9z"/></svg>
@@ -265,6 +266,78 @@
     <span>Instagram @duha.coffee (sample)</span>
   </div>
 </footer>
+
+<!-- The cart: js/cart.js fills it -->
+<dialog class="cart" id="cart" aria-labelledby="cart-title">
+  <div class="cart__panel">
+    <div class="cart__handle" aria-hidden="true"></div>
+    <div class="cart__head">
+      <div>
+        <h2 class="heading cart__title" id="cart-title">Your order</h2>
+        <p class="cart__summary" id="cart-summary">0 items · pickup at Al Corniche</p>
+      </div>
+      <button class="icon-button" type="button" id="cart-close" aria-label="Close order">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+
+    <div class="cart__empty" id="cart-empty">
+      <svg class="cart__empty-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M9 3.5c-.8 1 .8 2 0 3M12.5 3.5c-.8 1 .8 2 0 3"/></svg>
+      <h3 class="heading cart__empty-title">Your order is empty</h3>
+      <p class="cart__empty-text">Pick a drink from the menu, and it will show up here.</p>
+      <a class="btn btn--solid btn--block" href="#menu" data-cart-close>Browse the menu</a>
+    </div>
+
+    <div id="cart-filled" hidden>
+      <ul class="cart__lines" id="cart-lines"></ul>
+
+      <div class="cart__pickup">
+        <div>
+          <label class="field__label" for="pickup-name">Name for pickup</label>
+          <input class="field__input" id="pickup-name" type="text" autocomplete="given-name" maxlength="40">
+        </div>
+        <div>
+          <span class="field__label" id="pickup-time-label">Pickup time</span>
+          <div class="cart__times" role="group" aria-labelledby="pickup-time-label">
+            <button class="chip" type="button" data-pickup-time="asap" aria-pressed="true">ASAP · ~10 min</button>
+            <button class="chip" type="button" data-pickup-time="20" aria-pressed="false">In 20 min</button>
+            <button class="chip" type="button" data-pickup-time="40" aria-pressed="false">In 40 min</button>
+          </div>
+        </div>
+      </div>
+
+      <dl class="cart__totals">
+        <div class="cart__total-row"><dt>Subtotal (excl. VAT)</dt><dd id="cart-subtotal">0.00</dd></div>
+        <div class="cart__total-row"><dt>VAT 15%</dt><dd id="cart-vat">0.00</dd></div>
+        <div class="cart__total-row cart__total-row--grand"><dt>Total</dt><dd>SAR <span id="cart-total">0.00</span></dd></div>
+      </dl>
+
+      <div class="cart__actions">
+        <a class="btn btn--solid btn--block" href="https://wa.me/966500000000" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5 5.3 15A8 8 0 1 1 9 18.7z"/><path d="M9.2 8.7c.3 1.9 2.3 4 4.2 4.6l1.2-1.1 1.9.9-.4 1.6c-3.6.3-7.2-3.2-7.4-6.9l1.6-.4.8 1.9z"/></svg>
+          Order on WhatsApp
+        </a>
+        <p class="cart__note">Opens WhatsApp with your order ready to send. Pay at pickup.</p>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- Fixed at the bottom of the screen: the toast and, on phones, the order bar -->
+<div class="cart-dock">
+  <div class="toast" id="toast" hidden>
+    <span class="toast__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+    <span id="toast-text"></span>
+    <button class="toast__action" type="button" id="toast-undo">Undo</button>
+  </div>
+  <div class="order-bar" id="order-bar" hidden>
+    <span class="order-bar__summary" id="order-bar-summary"></span>
+    <button class="btn btn--small order-bar__button" type="button" id="order-bar-open" aria-haspopup="dialog" aria-controls="cart">View order</button>
+  </div>
+</div>
+
+<!-- Screen readers read this line out loud when it changes -->
+<p class="visually-hidden" id="cart-announcer" aria-live="polite"></p>
 
 <script type="module" src="js/main.js"></script>
 </body>

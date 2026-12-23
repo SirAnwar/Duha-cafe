@@ -431,14 +431,28 @@
   color: var(--muted);
 }
 
-.menu-item__button:is(:hover, :focus-visible) .menu-item__add {
+/* Keyboard focus always. Mouse hover only on devices that have a mouse,
+   because a phone keeps the hover color after a tap. */
+.menu-item__button:focus-visible .menu-item__add {
   border-color: var(--accent);
   background: var(--accent);
   color: var(--accent-ink);
 }
 
-.menu-item__button:is(:hover, :focus-visible) .menu-item__name {
+.menu-item__button:focus-visible .menu-item__name {
   color: var(--accent);
+}
+
+@media (hover: hover) {
+  .menu-item__button:hover .menu-item__add {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .menu-item__button:hover .menu-item__name {
+    color: var(--accent);
+  }
 }
 
 .menu-item__note {
@@ -516,7 +530,13 @@
 .toast__action,
 .toast__action:hover {
   margin-inline-start: var(--space-8);
+  padding: 0;
+  border: 0;
+  background: none;
   color: var(--bg);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
 }
 
 /* ── Floating order bar: sticks to the bottom on a phone (step 25) ── */

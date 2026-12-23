@@ -1,0 +1,247 @@
+/* ── Cart ──
+   Narrow screens: a sheet that slides up from the bottom.
+   Wide screens: a drawer that slides in from the right. */
+
+.cart {
+  width: 100%;
+  max-width: none;
+  max-height: calc(100dvh - 56px);
+  margin: auto 0 0;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid var(--line-2);
+  border-radius: 24px 24px 0 0;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.cart::backdrop {
+  background: rgb(15 7 5 / 0.66);
+}
+
+.cart[open] {
+  animation: cart-slide-up 0.25s var(--ease-out);
+}
+
+@keyframes cart-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+
+/* The page behind the cart stops scrolling */
+html:has(.cart[open]) {
+  overflow: hidden;
+}
+
+.cart__panel {
+  display: flex;
+  flex-direction: column;
+  padding: 10px var(--page-padding) 24px;
+}
+
+/* The small bar at the top of the sheet */
+.cart__handle {
+  width: 44px;
+  height: 5px;
+  margin: 0 auto var(--space-16);
+  border-radius: 9px;
+  background: var(--line-2);
+}
+
+.cart__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+  padding-bottom: var(--space-8);
+}
+
+.cart__title {
+  font-size: 28px;
+}
+
+.cart__summary {
+  color: var(--muted);
+  font: 600 14px var(--font-heading);
+}
+
+/* ── Lines ── */
+.cart__lines {
+  padding: 0;
+  list-style: none;
+}
+
+.cart__line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-8) var(--space-12);
+  align-items: center;
+  padding: var(--space-16) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.cart__line-name {
+  font: 600 17px/1.3 var(--font-heading);
+}
+
+.cart__line-unit {
+  color: var(--muted);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cart__line-total {
+  font: 600 17px var(--font-heading);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.cart__line .stepper {
+  justify-self: start;
+}
+
+/* ── Pickup details ── */
+.cart__pickup {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.cart__times {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+/* ── Totals ── */
+.cart__totals {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 20px 0;
+}
+
+.cart__total-row {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.cart__total-row dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.cart__total-row--grand {
+  margin-top: 6px;
+  color: var(--text);
+  font: 800 22px var(--font-heading);
+}
+
+.cart__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cart__note {
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* ── Empty cart ── */
+.cart__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-12);
+  padding: 40px 8px 24px;
+  text-align: center;
+}
+
+.cart__empty-icon {
+  color: var(--muted);
+}
+
+.cart__empty-title {
+  font-size: 26px;
+}
+
+.cart__empty-text {
+  max-width: 280px;
+  margin-bottom: var(--space-12);
+  color: var(--muted);
+  font-size: 17px;
+}
+
+/* ── Toast and order bar, fixed at the bottom of the screen ── */
+.cart-dock {
+  position: fixed;
+  inset-inline: var(--page-padding);
+  bottom: var(--space-16);
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.cart-dock > * {
+  pointer-events: auto;
+}
+
+.order-bar {
+  width: 100%;
+}
+
+/* Room at the end of the page, so the bar does not cover the footer */
+@media (max-width: 1099px) {
+  body:has(.order-bar:not([hidden])) {
+    padding-bottom: 88px;
+  }
+}
+
+/* ── Wide screens: a drawer on the right ── */
+@media (min-width: 1100px) {
+  .cart {
+    width: 460px;
+    height: 100dvh;
+    max-height: none;
+    margin: 0 0 0 auto;
+    border-top: 0;
+    border-left: 1px solid var(--line-2);
+    border-radius: 0;
+  }
+
+  .cart[open] {
+    animation-name: cart-slide-in;
+  }
+
+  .cart__panel {
+    padding: 28px 32px;
+  }
+
+  .cart__handle {
+    display: none;
+  }
+
+  /* The header button is enough on a computer */
+  .order-bar {
+    display: none;
+  }
+}
+
+@keyframes cart-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+}
