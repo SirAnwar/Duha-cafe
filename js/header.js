@@ -40,28 +40,34 @@ function initMobileMenu() {
 function initActiveLink() {
   const links = document.querySelectorAll(".site-nav__link, .mobile-menu__link");
   const pageParts = document.querySelectorAll("main > *");
+  watchActiveLinks(links, pageParts);
+}
 
-  // Watches a thin band near the middle of the screen:
-  // the part of the page inside it is the one being read.
+// Watches a thin band near the middle of the screen: the part inside it
+// is the one being read, so its link gets colored.
+// js/menu.js uses it too, for the category links.
+export function watchActiveLinks(links, parts) {
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) setActiveLink(links, entry.target.id);
     });
   }, { rootMargin: "-40% 0px -55% 0px" });
 
-  pageParts.forEach((part) => observer.observe(part));
+  parts.forEach((part) => observer.observe(part));
 }
 
 // The hero has no id, so no link is colored while it is on screen
-function setActiveLink(links, sectionId) {
+function setActiveLink(links, partId) {
   links.forEach((link) => {
-    const isActive = sectionId !== "" && link.hash === `#${sectionId}`;
-    const baseClass = link.classList[0]; // "site-nav__link" or "mobile-menu__link"
+    const isActive = partId !== "" && link.hash === `#${partId}`;
+    const baseClass = link.classList[0]; // e.g. "site-nav__link" or "tabs__tab"
 
     link.classList.toggle(`${baseClass}--active`, isActive);
 
     if (isActive) {
       link.setAttribute("aria-current", "true");
+      // In a row that scrolls sideways, brings the link into view
+      link.parentElement.scrollLeft = link.offsetLeft - 20;
     } else {
       link.removeAttribute("aria-current");
     }

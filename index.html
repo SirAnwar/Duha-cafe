@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/sections/header.css">
 <link rel="stylesheet" href="css/sections/hero.css">
+<link rel="stylesheet" href="css/sections/menu.css">
 </head>
 <body>
 <a class="skip-link" href="#menu">Skip to menu</a>
@@ -147,42 +148,25 @@
   </div>
 </div>
 
-<section id="menu">
+<section id="menu" class="section menu">
   <div class="container">
-    <div class="section-header">
-      <h2>Brewed to order, baked this morning.</h2>
-      <p>Every drink is made while you wait. Oat or almond milk costs nothing extra.</p>
+    <div class="section__head">
+      <div>
+        <p class="eyebrow">The menu</p>
+        <h2 class="heading heading--section">Poured to order</h2>
+      </div>
+      <p class="menu__intro">Prices in SAR, VAT included. Tap an item to add it to your order.</p>
     </div>
-    <div class="menu-grid">
-      <div>
-        <h3>Espresso bar</h3>
-        <ul>
-          <li><div class="menu-row"><span class="item-name">Espresso</span><span class="price-dots"></span><span class="item-price">14</span></div></li>
-          <li><div class="menu-row"><span class="item-name">Flat white</span><span class="price-dots"></span><span class="item-price">19</span></div><small>Double shot, silky milk, 160 ml.</small></li>
-          <li><div class="menu-row"><span class="item-name">Cappuccino</span><span class="price-dots"></span><span class="item-price">18</span></div></li>
-          <li><div class="menu-row"><span class="item-name">Spanish latte</span><span class="price-dots"></span><span class="item-price">21</span></div><small>Condensed milk, a pinch of cardamom.</small></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Filter and cold</h3>
-        <ul>
-          <li><div class="menu-row"><span class="item-name">V60 pour-over</span><span class="price-dots"></span><span class="item-price">24</span></div><small>Single origin of the week, ask the barista.</small></li>
-          <li><div class="menu-row"><span class="item-name">Batch brew</span><span class="price-dots"></span><span class="item-price">12</span></div><small>Refills 8 SAR.</small></li>
-          <li><div class="menu-row"><span class="item-name">Cold brew</span><span class="price-dots"></span><span class="item-price">20</span></div><small>Steeped 14 hours, served over ice.</small></li>
-          <li><div class="menu-row"><span class="item-name">Iced spiced latte</span><span class="price-dots"></span><span class="item-price">22</span></div></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Gahwa and bites</h3>
-        <ul>
-          <li><div class="menu-row"><span class="item-name">Saffron gahwa pot</span><span class="price-dots"></span><span class="item-price">26</span></div><small>For two, with three Khalas dates.</small></li>
-          <li><div class="menu-row"><span class="item-name">Date and tahini toast</span><span class="price-dots"></span><span class="item-price">22</span></div></li>
-          <li><div class="menu-row"><span class="item-name">Cardamom croissant</span><span class="price-dots"></span><span class="item-price">17</span></div></li>
-          <li><div class="menu-row"><span class="item-name">Labneh and za'atar sandwich</span><span class="price-dots"></span><span class="item-price">28</span></div></li>
-        </ul>
-      </div>
-    </div>
-    <p class="menu-note">Prices in Saudi riyals, VAT included.</p>
+
+    <!-- js/menu.js builds these two from data/menu.json -->
+    <nav class="tabs menu__jump" id="menu-jump" aria-label="Menu sections"></nav>
+    <div class="menu__columns" id="menu-columns"></div>
+
+    <noscript>
+      <p class="menu__fallback">The menu needs JavaScript to show. You can still <a href="https://wa.me/966500000000">order on WhatsApp</a>.</p>
+    </noscript>
+
+    <p class="menu__extras">Oat, almond or lactose-free milk +3 · Extra shot +4 · Ask us about allergens.</p>
   </div>
 </section>
 

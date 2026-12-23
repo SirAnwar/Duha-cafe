@@ -1,0 +1,40 @@
+{
+  "categories": [
+    {
+      "id": "espresso-bar",
+      "name": "Espresso bar",
+      "items": [
+        { "id": "espresso", "name": "Espresso", "price": 11 },
+        { "id": "cortado", "name": "Cortado", "price": 15 },
+        { "id": "flat-white", "name": "Flat white", "price": 18, "note": "Double ristretto, silky milk" },
+        { "id": "spanish-latte", "name": "Spanish latte", "price": 21, "note": "Condensed milk — our house favourite" },
+        { "id": "cappuccino", "name": "Cappuccino", "price": 17 },
+        { "id": "saffron-latte", "name": "Saffron latte", "price": 23, "note": "Saffron & cardamom syrup, made in-house" }
+      ]
+    },
+    {
+      "id": "filter-and-cold",
+      "name": "Filter & cold",
+      "items": [
+        { "id": "v60", "name": "V60 of the day", "price": 22, "note": "Ask the bar for today’s origin" },
+        { "id": "chemex", "name": "Chemex for two", "price": 38 },
+        { "id": "iced-v60", "name": "Iced V60", "price": 23 },
+        { "id": "cold-brew", "name": "Cold brew", "price": 21, "note": "Steeped for 18 hours" },
+        { "id": "iced-spanish-latte", "name": "Iced Spanish latte", "price": 22 },
+        { "id": "espresso-tonic", "name": "Espresso tonic", "price": 24 }
+      ]
+    },
+    {
+      "id": "gahwa-and-bites",
+      "name": "Gahwa & bites",
+      "items": [
+        { "id": "gahwa-dallah", "name": "Saudi gahwa, dallah", "price": 25, "note": "Light roast with cardamom & saffron, served with dates" },
+        { "id": "gahwa-cup", "name": "Gahwa, single cup", "price": 8 },
+        { "id": "karak", "name": "Karak tea", "price": 10 },
+        { "id": "dates", "name": "Dates selection", "price": 14, "note": "Sukkari & khalas" },
+        { "id": "kleicha", "name": "Kleicha", "price": 12 },
+        { "id": "date-cake", "name": "Date cake slice", "price": 19 }
+      ]
+    }
+  ]
+}
