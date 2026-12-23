@@ -196,11 +196,18 @@ html:has(.mobile-menu[open]) {
   color: var(--muted);
 }
 
+/* The open badge and the language switch */
+.mobile-menu__details {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 28px var(--page-padding);
+}
+
 .mobile-menu__language {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 28px var(--page-padding);
 }
 
 .mobile-menu__label {

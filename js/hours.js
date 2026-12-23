@@ -13,6 +13,11 @@ const OPENING_HOURS = {
 
 const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
+// The badge says "Closing soon" this many minutes before closing
+const CLOSING_SOON_MINUTES = 60;
+
+const BADGE_STATES = ["badge--open", "badge--soon", "badge--closed"];
+
 // Returns today's day number and the current hour (with minutes as a fraction) in Riyadh.
 function getRiyadhNow() {
   const parts = new Intl.DateTimeFormat("en-US", {
@@ -34,31 +39,55 @@ function getRiyadhNow() {
   };
 }
 
+// 7 → "7:00 AM", 13 → "1:00 PM", 24 → "12:00 AM"
 function formatHour(hour) {
-  return (hour % 24) + ":00";
+  const hourOfDay = hour % 24;
+  const period = hourOfDay < 12 ? "AM" : "PM";
+  const clockHour = hourOfDay % 12 === 0 ? 12 : hourOfDay % 12;
+  return `${clockHour}:00 ${period}`;
+}
+
+// Works out what the badge says right now: its color and its text
+function getStatus(now) {
+  const [opensAt, closesAt] = OPENING_HOURS[now.day];
+  const isOpen = now.hour >= opensAt && now.hour < closesAt;
+
+  if (isOpen) {
+    const minutesLeft = Math.round((closesAt - now.hour) * 60);
+
+    if (minutesLeft <= CLOSING_SOON_MINUTES) {
+      return { state: "badge--soon", text: `Closing soon · ${minutesLeft} min` };
+    }
+    return { state: "badge--open", text: `Open now · until ${formatHour(closesAt)}` };
+  }
+
+  const isBeforeOpening = now.hour < opensAt;
+  const nextDay = isBeforeOpening ? now.day : (now.day + 1) % 7;
+  const nextOpensAt = OPENING_HOURS[nextDay][0];
+  return { state: "badge--closed", text: `Closed · opens ${formatHour(nextOpensAt)}` };
+}
+
+function updateHours() {
+  const now = getRiyadhNow();
+  const status = getStatus(now);
+
+  // The hero and the mobile menu both have a badge
+  document.querySelectorAll("[data-open-badge]").forEach((badge) => {
+    badge.classList.remove(...BADGE_STATES);
+    badge.classList.add(status.state);
+    badge.querySelector(".badge__text").textContent = status.text;
+    badge.hidden = false;
+  });
+
+  // Highlights today in the opening hours list
+  document.querySelectorAll("#hours li").forEach((row) => {
+    row.classList.toggle("today", row.dataset.d === String(now.day));
+  });
 }
 
 export function initHours() {
-  const now = getRiyadhNow();
-  const statusElement = document.getElementById("open-status");
-  const [opensAt, closesAt] = OPENING_HOURS[now.day];
+  updateHours();
 
-  if (now.hour >= opensAt && now.hour < closesAt) {
-    statusElement.className = "open-status open-status--open";
-    statusElement.innerHTML =
-      '<span class="status-dot"></span><b>Open now</b> until ' + formatHour(closesAt);
-  } else {
-    const isBeforeOpening = now.hour < opensAt;
-    const nextDay = isBeforeOpening ? now.day : (now.day + 1) % 7;
-    const nextOpensAt = OPENING_HOURS[nextDay][0];
-    statusElement.className = "open-status";
-    statusElement.innerHTML =
-      '<span class="status-dot"></span><b>Closed now</b>, opens ' +
-      (isBeforeOpening ? "today" : "tomorrow") +
-      " at " +
-      formatHour(nextOpensAt);
-  }
-
-  const todayRow = document.querySelector('#hours li[data-d="' + now.day + '"]');
-  if (todayRow) todayRow.className = "today";
+  // Every minute, so the "Closing soon" minutes count down
+  setInterval(updateHours, 60 * 1000);
 }

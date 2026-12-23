@@ -1,0 +1,145 @@
+/* ── Hero ──
+   Wide screens: the text on the left, the drawing on the right.
+   Narrow screens: the text, then the drawing, then the three facts. */
+
+.hero {
+  padding-block: clamp(32px, 4vw + 14px, 72px) var(--section-space);
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-areas:
+    "main"
+    "art"
+    "facts";
+  row-gap: var(--space-24);
+}
+
+.hero__main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  grid-area: main;
+}
+
+.hero__title {
+  max-width: 680px;
+  font-size: clamp(46px, 3.6vw + 20px, 72px);
+}
+
+.hero__actions {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: var(--space-12);
+  margin-top: var(--space-8);
+}
+
+.hero__art {
+  display: flex;
+  justify-content: center;
+  grid-area: art;
+}
+
+.hero__art svg {
+  width: min(100%, 320px);
+  height: auto;
+}
+
+.hero__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  grid-area: facts;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: var(--text-small);
+}
+
+.hero__fact {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.hero__fact svg {
+  flex: none;
+}
+
+@media (min-width: 900px) {
+  .hero__inner {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    grid-template-areas:
+      "main art"
+      "facts art";
+    column-gap: var(--space-64);
+    row-gap: 40px;
+  }
+
+  .hero__main {
+    align-self: end;
+    gap: var(--space-24);
+  }
+
+  .hero__actions {
+    flex-direction: row;
+    align-self: flex-start;
+    margin-top: var(--space-12);
+  }
+
+  .hero__art {
+    align-self: center;
+  }
+
+  .hero__art svg {
+    width: min(100%, 460px);
+  }
+
+  .hero__facts {
+    align-self: start;
+    gap: 12px 28px;
+  }
+}
+
+/* ── The drawing moves for 5 seconds, then rests ──
+   Moving for longer would need a pause button. */
+.hero__stream {
+  animation: hero-stream 0.8s linear 6;
+}
+
+@keyframes hero-stream {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+
+.hero__steam {
+  animation: hero-steam 2s var(--ease-out) 2;
+}
+
+.hero__steam--late {
+  animation-delay: 0.5s;
+}
+
+@keyframes hero-steam {
+  0% {
+    opacity: 0.7;
+    transform: translateY(0);
+  }
+  70% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  71% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 0.7;
+    transform: translateY(0);
+  }
+}

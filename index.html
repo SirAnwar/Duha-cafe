@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="css/components.css">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/sections/header.css">
+<link rel="stylesheet" href="css/sections/hero.css">
 </head>
 <body>
 <a class="skip-link" href="#menu">Skip to menu</a>
@@ -75,11 +76,14 @@
     <a class="mobile-menu__link" href="#visit">Visit<svg class="mobile-menu__arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </nav>
 
-  <div class="mobile-menu__language">
-    <span class="mobile-menu__label">Language</span>
-    <div class="segmented" role="group" aria-label="Language">
-      <button class="segmented__option segmented__option--active" type="button" aria-pressed="true">English</button>
-      <button class="segmented__option" type="button" lang="ar" aria-pressed="false">العربية</button>
+  <div class="mobile-menu__details">
+    <p class="badge" data-open-badge hidden><span class="badge__dot"></span><span class="badge__text"></span></p>
+    <div class="mobile-menu__language">
+      <span class="mobile-menu__label">Language</span>
+      <div class="segmented" role="group" aria-label="Language">
+        <button class="segmented__option segmented__option--active" type="button" aria-pressed="true">English</button>
+        <button class="segmented__option" type="button" lang="ar" aria-pressed="false">العربية</button>
+      </div>
     </div>
   </div>
 
@@ -93,43 +97,54 @@
 
 <main>
 <div class="hero">
-  <div class="container">
-    <div>
-      <h1>Slow coffee for the middle of the morning.</h1>
-      <p class="hero-tagline">We roast small batches in Al Khobar, brew every cup to order, and pour saffron gahwa the way our grandmothers did, from a pot, with dates.</p>
-      <div class="hero-actions">
-        <a class="btn btn--solid" href="#menu">See the menu</a>
-        <a class="btn btn--outline" href="https://wa.me/966500000000" rel="noopener">Order on WhatsApp</a>
+  <div class="container hero__inner">
+    <div class="hero__main">
+      <p class="badge" data-open-badge hidden><span class="badge__dot"></span><span class="badge__text"></span></p>
+      <p class="eyebrow">Specialty roastery · Al Khobar</p>
+      <h1 class="heading hero__title">Slow coffee for bright mornings.</h1>
+      <p class="lead-text">Single-origin beans roasted every Sunday, poured by hand — and Saudi gahwa with cardamom and saffron, the way you grew up with it.</p>
+      <div class="hero__actions">
+        <a class="btn btn--solid" href="https://wa.me/966500000000" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5 5.3 15A8 8 0 1 1 9 18.7z"/><path d="M9.2 8.7c.3 1.9 2.3 4 4.2 4.6l1.2-1.1 1.9.9-.4 1.6c-3.6.3-7.2-3.2-7.4-6.9l1.6-.4.8 1.9z"/></svg>
+          Order on WhatsApp
+        </a>
+        <a class="btn btn--outline" href="#menu">See the menu</a>
       </div>
-      <p class="open-status" id="open-status" aria-live="polite"></p>
     </div>
 
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 440 560" role="img" focusable="false">
-        <defs>
-          <clipPath id="glass"><path d="M188 262H252V300C252 316 318 336 318 410V500Q318 524 294 524H146Q122 524 122 500V410C122 336 188 316 188 300Z"/></clipPath>
-        </defs>
+    <div class="hero__art" aria-hidden="true">
+      <svg width="420" height="460" viewBox="0 0 420 460" fill="none" focusable="false">
+        <circle cx="210" cy="250" r="196" fill="#3a221c"/>
+        <circle cx="210" cy="250" r="196" stroke="#4d3029" stroke-width="1.5"/>
+        <!-- kettle spout and the water it pours -->
+        <path d="M392 52c-34-6-58 6-74 26l-20 22" stroke="#cbbfb8" stroke-width="7" stroke-linecap="round"/>
+        <path d="M298 100c-26 12-56 22-84 24" stroke="#e3a54a" stroke-width="2.5" stroke-linecap="round"/>
         <!-- dripper -->
-        <path d="M96 56H344L276 214H164Z" fill="#e8b33a"/>
-        <path d="M150 70L196 206M220 70V206M290 70L244 206" stroke="#12281e" stroke-opacity=".22" stroke-width="3" fill="none"/>
-        <rect x="102" y="44" width="236" height="18" rx="9" fill="#f3c764"/>
-        <rect x="204" y="214" width="32" height="26" rx="4" fill="#c8922a"/>
-        <!-- drops -->
-        <circle class="drop" cx="220" cy="246" r="5" fill="#8a5230"/>
-        <circle class="drop drop--delayed" cx="220" cy="246" r="5" fill="#8a5230"/>
+        <path d="M118 124h184l-54 102h-76z" fill="#45291f" stroke="#f7f5f2" stroke-width="3" stroke-linejoin="round"/>
+        <ellipse cx="210" cy="124" rx="92" ry="12" fill="#6b4030" stroke="#f7f5f2" stroke-width="3"/>
+        <path d="M160 142l24 70M210 140v76M260 142l-24 70" stroke="#6b4a40" stroke-width="2"/>
+        <rect x="156" y="226" width="108" height="14" rx="5" fill="#45291f" stroke="#f7f5f2" stroke-width="3"/>
+        <!-- coffee stream: it flows for 5 seconds -->
+        <path class="hero__stream" d="M210 244v14" stroke="#e3a54a" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 7"/>
         <!-- carafe -->
-        <g clip-path="url(#glass)">
-          <rect x="100" y="250" width="240" height="290" fill="#ffffff" fill-opacity=".05"/>
-          <rect class="liquid" x="100" y="360" width="240" height="170" fill="#8a5230"/>
-        </g>
-        <path d="M188 262H252V300C252 316 318 336 318 410V500Q318 524 294 524H146Q122 524 122 500V410C122 336 188 316 188 300Z" fill="none" stroke="#edf0e8" stroke-width="4" stroke-linejoin="round"/>
-        <rect x="176" y="250" width="88" height="14" rx="7" fill="#edf0e8"/>
-        <!-- ground -->
-        <rect x="60" y="536" width="320" height="14" rx="7" fill="#e8b33a"/>
+        <path d="M162 270h96l-2 22c52 30 58 120-46 128-104-8-98-98-46-128z" fill="#3a221c" stroke="#f7f5f2" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M126 360c8 34 40 52 84 54 44-2 76-20 84-54z" fill="#7a4a35"/>
+        <rect x="162" y="288" width="96" height="16" rx="4" fill="#8a5a3c"/>
+        <!-- steam: it rises for 5 seconds -->
+        <path class="hero__steam" d="M88 150c-10-12 10-20 0-34" stroke="#cbbfb8" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+        <path class="hero__steam hero__steam--late" d="M66 176c-10-12 10-20 0-34" stroke="#cbbfb8" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+        <!-- beans -->
+        <g fill="#e3a54a"><ellipse cx="330" cy="330" rx="13" ry="9" transform="rotate(-30 330 330)"/><ellipse cx="356" cy="356" rx="13" ry="9" transform="rotate(20 356 356)"/><ellipse cx="318" cy="372" rx="13" ry="9" transform="rotate(60 318 372)"/></g>
+        <g stroke="#2a1713" stroke-width="2" stroke-linecap="round"><path d="M322 335c6-2 11-6 15-11"/><path d="M349 352c5 3 10 6 15 6"/><path d="M314 365c2 5 5 10 9 14"/></g>
       </svg>
     </div>
+
+    <ul class="hero__facts">
+      <li class="hero__fact"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M9 3.5c-.8 1 .8 2 0 3M12.5 3.5c-.8 1 .8 2 0 3"/></svg>Roasted every Sunday</li>
+      <li class="hero__fact"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Pickup in about 10 min</li>
+      <li class="hero__fact"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Al Corniche, Al Khobar</li>
+    </ul>
   </div>
-  <div class="hero-gap"></div>
 </div>
 
 <section id="menu">

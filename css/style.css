@@ -5,31 +5,6 @@
 /* ── Sample notice banner ── */
 .sample-notice{background:var(--accent);color:var(--accent-ink);font-family:var(--font-heading);font-weight:600;font-size:14px;text-align:center;padding:7px var(--page-padding)}
 
-/* ── Hero ── */
-.hero{background:var(--bg);color:var(--text);overflow:hidden}
-.hero .container{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,5vw,72px);align-items:end;padding-top:clamp(28px,4.5vw,64px);padding-bottom:0}
-.hero h1{font-weight:800;font-size:clamp(44px,6.8vw,94px);line-height:.95;letter-spacing:-.045em;max-width:10.5em}
-.hero-tagline{margin-top:22px;max-width:30em;font-size:clamp(19px,2vw,22px);color:var(--muted)}
-.hero-actions{margin-top:28px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-
-/* ── Open/closed status ── */
-.open-status{margin-top:26px;font-size:17px;color:var(--muted);min-height:1.6em}
-.open-status b{font-family:var(--font-heading);font-weight:600;color:var(--text)}
-.open-status .status-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#6b5248;margin-right:9px;vertical-align:1px}
-.open-status--open .status-dot{background:#7bd88f}
-
-/* ── Hero coffee illustration ── */
-.hero-art{align-self:end;justify-self:end;width:min(100%,430px)}
-.hero-art svg{width:100%;height:auto}
-.hero-gap{height:clamp(28px,4vw,56px)}
-
-/* ── Drip animation ── */
-.liquid{transform-box:fill-box;transform-origin:bottom;animation:fill 7s cubic-bezier(.3,.6,.4,1) .6s both}
-@keyframes fill{from{transform:scaleY(.02)}to{transform:scaleY(1)}}
-.drop{animation:drip 1.7s cubic-bezier(.5,0,.9,.6) infinite;opacity:0}
-.drop--delayed{animation-delay:.85s}
-@keyframes drip{0%{transform:translateY(0);opacity:0}10%{opacity:1}85%{opacity:1}100%{transform:translateY(190px);opacity:0}}
-
 /* ── Generic section ── */
 section{padding-block:clamp(56px,8vw,112px)}
 .section-header{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,5vw,72px);align-items:end;margin-bottom:clamp(32px,5vw,64px)}
@@ -101,8 +76,7 @@ footer .container{display:flex;flex-wrap:wrap;justify-content:space-between;gap:
 
 /* ── Responsive: tablet ── */
 @media (max-width:900px){
-  .hero .container,.section-header,.brew-grid,.visit-grid{grid-template-columns:1fr}
-  .hero-art{justify-self:center;width:min(78%,340px);margin-top:10px}
+  .section-header,.brew-grid,.visit-grid{grid-template-columns:1fr}
   .menu-grid{grid-template-columns:1fr}
   .bean-card{grid-template-columns:1fr auto;row-gap:14px}
   .bean-notes{grid-column:1/-1;order:3}
@@ -113,10 +87,4 @@ footer .container{display:flex;flex-wrap:wrap;justify-content:space-between;gap:
   .bean-card{grid-template-columns:1fr}
   .bean-price{text-align:left}
   .brew-result dl{gap:20px}
-}
-
-/* ── Reduced motion ── */
-@media (prefers-reduced-motion:reduce){
-  .liquid,.drop{animation:none}
-  .drop{opacity:0}
 }
