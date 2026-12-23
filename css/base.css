@@ -72,6 +72,11 @@ a:hover {
 
 /* ── Helpers ── */
 
+/* The hidden attribute always wins, even over a class that sets display */
+[hidden] {
+  display: none !important;
+}
+
 /* Hidden on screen, still read by screen readers */
 .visually-hidden {
   position: absolute;
@@ -87,7 +92,7 @@ a:hover {
   position: absolute;
   top: 8px;
   inset-inline-start: -999px;
-  z-index: 10;
+  z-index: 30; /* above the sticky header */
   padding: 10px 14px;
   border-radius: var(--radius-input);
   background: var(--accent);

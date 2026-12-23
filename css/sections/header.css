@@ -1,0 +1,246 @@
+/* ── Header ──
+   Sticks to the top of the screen.
+   Wide screens: logo, links, language, order, WhatsApp.
+   Narrow screens: logo, "ع", order, and a button that opens the mobile menu. */
+
+:root {
+  --header-height: 68px;
+}
+
+@media (min-width: 1100px) {
+  :root {
+    --header-height: 88px;
+  }
+}
+
+/* A link jumps to its section without hiding the top under the header */
+html {
+  scroll-padding-top: var(--header-height);
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-24);
+  height: var(--header-height);
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+/* ── Logo ── */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.logo:hover {
+  color: var(--text);
+}
+
+.logo__mark {
+  flex: none;
+  color: var(--accent);
+}
+
+.logo__text {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo__name {
+  font: 800 25px/1 var(--font-heading);
+  letter-spacing: -0.03em;
+}
+
+.logo__tagline {
+  margin-top: 4px;
+  font: 600 9.5px/1 var(--font-heading);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ── Links (wide screens only) ── */
+.site-nav {
+  display: none;
+  gap: 36px;
+}
+
+.site-nav__link {
+  padding: 12px 0;
+  border-bottom: 2px solid transparent;
+  color: var(--text);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 16px;
+  text-decoration: none;
+}
+
+.site-nav__link:hover {
+  color: var(--accent);
+}
+
+/* The section the customer is reading (set by js/header.js) */
+.site-nav__link--active {
+  border-bottom-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ── Wide or narrow screen ── */
+.site-header__desktop-only {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .site-nav {
+    display: flex;
+  }
+
+  .site-header__actions {
+    gap: var(--space-12);
+  }
+
+  .site-header__desktop-only {
+    display: inline-flex;
+  }
+
+  .site-header__mobile-only {
+    display: none;
+  }
+}
+
+/* ── Mobile menu: a dialog that covers the whole screen ── */
+.mobile-menu {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.mobile-menu[open] {
+  display: flex;
+  flex-direction: column;
+  animation: fade-in 0.2s var(--ease-out);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The page behind the menu stops scrolling */
+html:has(.mobile-menu[open]) {
+  overflow: hidden;
+}
+
+.mobile-menu__top {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height);
+  padding-inline: var(--page-padding);
+  border-bottom: 1px solid var(--line);
+}
+
+.mobile-menu__nav {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-16) var(--page-padding) 0;
+}
+
+.mobile-menu__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-16) 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 34px;
+  line-height: 1.04;
+  letter-spacing: var(--tracking-heading);
+  text-decoration: none;
+}
+
+.mobile-menu__link:hover,
+.mobile-menu__link--active {
+  color: var(--accent);
+}
+
+.mobile-menu__arrow {
+  flex: none;
+  color: var(--muted);
+}
+
+.mobile-menu__language {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px var(--page-padding);
+}
+
+.mobile-menu__label {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.mobile-menu__bottom {
+  margin-top: auto;
+  padding: var(--space-24) var(--page-padding) 28px;
+}
+
+/* ── Two-option switch: English | العربية (works from step 28.7) ── */
+.segmented {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-pill);
+}
+
+.segmented__option {
+  min-width: 40px;
+  height: 36px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--muted);
+  font: 600 14px var(--font-heading);
+  cursor: pointer;
+}
+
+.segmented__option[lang="ar"] {
+  font-family: var(--font-heading-ar);
+}
+
+.segmented__option--active {
+  background: var(--surface-2);
+  color: var(--text);
+}

@@ -2,27 +2,8 @@
    The old sections. Each one moves to css/sections/ when we rebuild it.
    When this file is empty, we delete it. */
 
-/* Until the header is rebuilt (step 24.2): keep the nav links white */
-.logo,.main-nav a{color:inherit}
-
 /* ── Sample notice banner ── */
 .sample-notice{background:var(--accent);color:var(--accent-ink);font-family:var(--font-heading);font-weight:600;font-size:14px;text-align:center;padding:7px var(--page-padding)}
-
-/* ── Site header ── */
-.site-header{background:var(--surface);color:var(--text)}
-.site-header .container{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:22px}
-
-/* ── Logo ── */
-.logo{display:flex;align-items:baseline;gap:10px;text-decoration:none}
-.logo b{font-family:var(--font-heading);font-weight:800;font-size:28px;letter-spacing:-.03em}
-.logo i{font-size:16px;opacity:.75}
-
-/* ── Main nav ── */
-.main-nav{display:flex;gap:30px;font-family:var(--font-heading);font-weight:600;font-size:16px}
-.main-nav a{text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
-.main-nav a:hover{border-color:var(--accent)}
-.main-nav .order-btn{background:var(--accent);color:var(--accent-ink);padding:9px 18px;border-radius:999px;border:0}
-.main-nav .order-btn:hover{background:var(--accent-hover)}
 
 /* ── Hero ── */
 .hero{background:var(--bg);color:var(--text);overflow:hidden}
@@ -125,12 +106,10 @@ footer .container{display:flex;flex-wrap:wrap;justify-content:space-between;gap:
   .menu-grid{grid-template-columns:1fr}
   .bean-card{grid-template-columns:1fr auto;row-gap:14px}
   .bean-notes{grid-column:1/-1;order:3}
-  .main-nav a:not(.order-btn){display:none}
 }
 
 /* ── Responsive: mobile ── */
 @media (max-width:520px){
-  .logo i{display:none}
   .bean-card{grid-template-columns:1fr}
   .bean-price{text-align:left}
   .brew-result dl{gap:20px}
