@@ -1,0 +1,82 @@
+/* ── Design tokens ──
+   Every color, font, size and spacing value of the site lives here.
+   Source: the "00 Components & tokens" board of the design.
+   Change a value here and it changes everywhere. */
+
+:root {
+  /* Backgrounds */
+  --bg: #2a1713;            /* page background */
+  --surface: #3a221c;       /* cards, drawers */
+  --surface-2: #45291f;     /* hover, disabled buttons */
+  --placeholder: #4a2d25;   /* empty photo slot */
+
+  /* Lines */
+  --line: #4d3029;          /* dividers */
+  --line-2: #6b4a40;        /* borders, outlines */
+  --line-strong: #8a6a5e;   /* outline button border */
+
+  /* Text */
+  --text: #f7f5f2;          /* main text, 15.6:1 on --bg */
+  --muted: #cbbfb8;         /* secondary text, 9.6:1 on --bg */
+  --text-disabled: #8f7a72; /* text on a disabled button */
+
+  /* Accent: saffron */
+  --accent: #e3a54a;        /* buttons, links, highlights, 7.9:1 on --bg */
+  --accent-hover: #eeb864;  /* solid button on hover */
+  --accent-ink: #2a1713;    /* text on top of the accent */
+  --link-hover: #f0c27e;    /* link on hover */
+
+  /* Status */
+  --ok: #86d3a2;            /* open, collected */
+  --info: #9cc2f5;          /* preparing */
+  --danger: #f08a7e;        /* closed, cancelled, errors */
+  --ok-ink: #2e7d4f;        /* check icon on the light toast */
+
+  /* Receipt paper (steps 26 and 27) */
+  --paper: #fbf8f3;
+  --paper-line: #b9a79e;
+  --printer-slot: #140a08;
+
+  /* Fonts */
+  --font-heading: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-heading-ar: "Readex Pro", Tahoma, sans-serif;  /* files arrive in step 28.7 */
+  --font-body-ar: "Noto Naskh Arabic", Tahoma, serif;   /* files arrive in step 28.7 */
+
+  /* Type sizes: they shrink smoothly on small screens */
+  --text-display: clamp(48px, 5.4vw + 8px, 84px);
+  --text-section: clamp(36px, 2.6vw + 15px, 52px);
+  --text-minor: 24px;
+  --text-lead: clamp(18px, 0.3vw + 16px, 20px);
+  --text-body: 18px;
+  --text-small: 15px;
+  --text-eyebrow: 13px;
+
+  /* Letter spacing (Arabic needs 0, set in step 28.7) */
+  --tracking-heading: -0.025em;
+  --tracking-eyebrow: 0.14em;
+
+  /* Spacing scale */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+
+  /* Page layout: 120px side padding at 1440px wide, 20px on a phone */
+  --page-max: 1440px;
+  --page-padding: clamp(20px, 10vw - 24px, 120px);
+  --section-space: clamp(64px, 7.8vw, 112px);
+
+  /* Corners */
+  --radius-card: 20px;
+  --radius-input: 12px;
+  --radius-pill: 999px;
+
+  /* Shadow and motion */
+  --shadow-float: 0 12px 32px rgb(0 0 0 / 0.35);
+  --ease-out: cubic-bezier(0.22, 0.8, 0.25, 1);
+}
