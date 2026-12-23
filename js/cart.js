@@ -3,6 +3,7 @@
 // The browser keeps only ids and quantities. Prices always come from the menu file.
 
 import { escapeHtml } from "./menu.js";
+import { summarizeOrder, buildWhatsAppLink, createOrderNumber, formatMoney } from "./order.js";
 
 const STORAGE_KEY = "duha-cart";
 const TOAST_TIME = 3000; // milliseconds
@@ -11,7 +12,7 @@ const MINUS_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" 
 const PLUS_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 
 const menuItems = new Map(); // id → { id, name, price }
-const cart = loadCart();     // { items: { id: quantity }, name, time }
+const cart = loadCart();     // { items: { id: quantity }, name, time, number }
 let toastTimer;
 let lastAddedId = null;
 
@@ -67,6 +68,21 @@ export function initCart(menu) {
   nameInput.addEventListener("input", () => {
     cart.name = nameInput.value;
     saveCart();
+    if (cart.name.trim()) showNameError(false);
+  });
+
+  // Send on WhatsApp. The link is built at the moment of the click, so it has the latest order.
+  document.getElementById("cart-whatsapp").addEventListener("click", (event) => {
+    if (!cart.name.trim()) {
+      event.preventDefault(); // stay here: the café needs a name to call at pickup
+      showNameError(true);
+      nameInput.focus();
+      return;
+    }
+
+    cart.number ??= createOrderNumber(); // sending the same order again keeps its number
+    saveCart();
+    event.currentTarget.href = buildWhatsAppLink(cart, menuItems);
   });
 
   document.querySelectorAll("[data-pickup-time]").forEach((chip) => {
@@ -93,6 +109,7 @@ function addItem(id) {
   if (!menuItems.has(id)) return;
 
   cart.items[id] = (cart.items[id] ?? 0) + 1;
+  cart.number = null; // a changed order gets a new number when it is sent
   lastAddedId = id;
   saveCart();
   render();
@@ -102,6 +119,7 @@ function addItem(id) {
 function changeQuantity(id, change) {
   const quantity = (cart.items[id] ?? 0) + change;
   const name = menuItems.get(id).name;
+  cart.number = null;
 
   if (quantity > 0) {
     cart.items[id] = quantity;
@@ -116,10 +134,7 @@ function changeQuantity(id, change) {
 }
 
 function render() {
-  const lines = Object.entries(cart.items).map(([id, quantity]) => ({ ...menuItems.get(id), quantity }));
-  const count = lines.reduce((sum, line) => sum + line.quantity, 0);
-  const total = lines.reduce((sum, line) => sum + line.price * line.quantity, 0);
-  const vat = (total * 15) / 115; // the menu prices already include 15% VAT
+  const { lines, count, total, vat, subtotal } = summarizeOrder(cart.items, menuItems);
   const countText = count === 1 ? "1 item" : `${count} items`;
 
   // The button in the header
@@ -137,7 +152,7 @@ function render() {
   document.getElementById("cart-empty").hidden = count > 0;
   document.getElementById("cart-filled").hidden = count === 0;
   document.getElementById("cart-lines").innerHTML = lines.map(renderLine).join("");
-  document.getElementById("cart-subtotal").textContent = formatMoney(total - vat);
+  document.getElementById("cart-subtotal").textContent = formatMoney(subtotal);
   document.getElementById("cart-vat").textContent = formatMoney(vat);
   document.getElementById("cart-total").textContent = formatMoney(total);
 
@@ -155,7 +170,7 @@ function renderLine(line) {
         <p class="cart__line-name">${name}</p>
         <p class="cart__line-unit">${formatMoney(line.price)} each</p>
       </div>
-      <p class="cart__line-total">${formatMoney(line.price * line.quantity)}</p>
+      <p class="cart__line-total">${formatMoney(line.lineTotal)}</p>
       <div class="stepper">
         <button class="stepper__button" type="button" data-item-id="${id}" data-change="-1" aria-label="${minusLabel}">${MINUS_ICON}</button>
         <span class="stepper__value">${line.quantity}</span>
@@ -170,6 +185,13 @@ function renderPickupTime() {
     chip.classList.toggle("chip--active", isActive);
     chip.setAttribute("aria-pressed", String(isActive));
   });
+}
+
+function showNameError(isShown) {
+  const input = document.getElementById("pickup-name");
+  input.classList.toggle("field__input--error", isShown);
+  input.setAttribute("aria-invalid", String(isShown));
+  document.getElementById("pickup-name-error").hidden = !isShown;
 }
 
 // ── Toast and screen reader messages ──
@@ -196,7 +218,7 @@ function announce(message) {
 
 // ── Saving in the browser ──
 function loadCart() {
-  const empty = { items: {}, name: "", time: "asap" };
+  const empty = { items: {}, name: "", time: "asap", number: null };
 
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
@@ -212,8 +234,4 @@ function saveCart() {
   } catch {
     // Private mode or full storage: the cart still works until a refresh
   }
-}
-
-function formatMoney(amount) {
-  return amount.toFixed(2);
 }
