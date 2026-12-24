@@ -2,7 +2,7 @@
 // Loads the coffee beans from data/beans.json and builds one row for each bag.
 // The Add button puts the bag in the order (js/cart.js listens for it).
 
-import { escapeHtml, plusIcon } from "./html.js";
+import { escapeHtml, plusIcon, quantityStepper } from "./html.js";
 
 // At step 59 this becomes the address of the beans on the server
 const BEANS_URL = "data/beans.json";
@@ -26,12 +26,13 @@ export async function initBeans() {
 }
 
 function renderBean(bean) {
+  const id = escapeHtml(bean.id);
   const name = escapeHtml(bean.name);
   const roastName = escapeHtml(bean.roastName);
   const price = Number(bean.price);
 
   return `
-    <article class="bean">
+    <article class="bean" data-add-slot="${id}">
       <div class="bean__title">
         <h3 class="bean__name">${name}</h3>
         <p class="bean__origin">${escapeHtml(bean.origin)}</p>
@@ -47,7 +48,8 @@ function renderBean(bean) {
       </div>
       <div class="bean__buy">
         <p class="bean__price">${price} SAR<span class="bean__size">${escapeHtml(bean.size)} bag</span></p>
-        <button class="btn btn--outline btn--small bean__add" type="button" data-item-id="${escapeHtml(bean.id)}" aria-label="Add ${name}, ${price} SAR">${plusIcon(16)}Add</button>
+        <button class="btn btn--outline btn--small bean__add" type="button" data-item-id="${id}" data-add-button aria-label="Add ${name}, ${price} SAR">${plusIcon(16)}Add</button>
+        ${quantityStepper(id, name)}
       </div>
     </article>`;
 }

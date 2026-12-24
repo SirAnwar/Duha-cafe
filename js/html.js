@@ -12,6 +12,17 @@ export function escapeHtml(text) {
     .replaceAll("'", "&#39;");
 }
 
+// The − 1 + control that shows instead of an Add button once the item is in the order.
+// id and name must already be escaped. js/cart.js shows it, hides it and sets the number.
+export function quantityStepper(id, name, { iconSize = 16, compact = false } = {}) {
+  return `
+    <div class="stepper${compact ? " stepper--compact" : ""}" role="group" aria-label="Quantity of ${name}" hidden>
+      <button class="stepper__button" type="button" data-item-id="${id}" data-change="-1" aria-label="Remove ${name}">${minusIcon(iconSize)}</button>
+      <span class="stepper__value">0</span>
+      <button class="stepper__button" type="button" data-item-id="${id}" data-change="1" aria-label="Increase ${name}">${plusIcon(iconSize)}</button>
+    </div>`;
+}
+
 // The plus and minus icons, at the size each place needs (in px)
 export function plusIcon(size) {
   return icon(size, "M12 5v14M5 12h14");

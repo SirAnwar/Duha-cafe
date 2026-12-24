@@ -85,6 +85,15 @@
   content: " / ";
 }
 
+/* The rule for every add button: gold on hover, the text and + stay dark */
+@media (hover: hover) {
+  .bean__add:hover {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+}
+
 /* From 900px: rows between lines, like a price list */
 @media (min-width: 900px) {
   .beans__list {

@@ -65,6 +65,7 @@
 
 .sweet-card__footer {
   display: flex;
+  flex-wrap: wrap; /* on a narrow card the stepper drops under the price */
   align-items: center;
   justify-content: space-between;
   gap: var(--space-8);
@@ -83,6 +84,17 @@
   color: var(--accent-ink);
 }
 
+/* The stepper is light too, like the button it replaces */
+.sweet-card .stepper {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--accent-ink);
+}
+
+.sweet-card .stepper__button {
+  color: var(--accent-ink);
+}
+
 /* The photo grows a little inside its frame: with the mouse, or with the keyboard on the button */
 .sweet-card:focus-within .sweet-card__photo {
   transform: scale(1.05);
@@ -96,6 +108,7 @@
   .sweet-card__add:hover {
     border-color: var(--accent);
     background: var(--accent);
+    color: var(--accent-ink); /* without this, the icon button's own hover paints the + gold on gold */
   }
 }
 

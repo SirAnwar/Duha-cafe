@@ -284,11 +284,16 @@
   cursor: pointer;
 }
 
-.stepper__button:hover {
-  background: var(--surface-2);
+/* The rule for every add, + and − button: gold on hover, the sign stays dark and visible */
+@media (hover: hover) {
+  .stepper__button:hover {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
 }
 
 .stepper__value {
+  display: inline-block;
   min-width: 22px;
   text-align: center;
   font-family: var(--font-heading);
@@ -382,8 +387,59 @@
 }
 
 /* ── Menu item: the whole row is one button that adds the item ── */
+/* A smaller stepper for tight places: menu rows and photo cards */
+.stepper--compact {
+  height: 36px;
+}
+
+.stepper--compact .stepper__button {
+  width: 34px;
+  height: 34px;
+}
+
+/* The new number slides in: from below when it goes up, from above when it goes down.
+   Reduced motion turns it off (css/base.css). */
+.stepper__value--up {
+  animation: stepper-up 0.25s var(--ease-out);
+}
+
+.stepper__value--down {
+  animation: stepper-down 0.25s var(--ease-out);
+}
+
+@keyframes stepper-up {
+  from {
+    opacity: 0;
+    transform: translateY(70%);
+  }
+}
+
+@keyframes stepper-down {
+  from {
+    opacity: 0;
+    transform: translateY(-70%);
+  }
+}
+
 .menu-item {
   list-style: none;
+}
+
+/* The row button, and the stepper next to it once the drink is in the order */
+.menu-item__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.menu-item__row .menu-item__button {
+  flex: 1;
+  min-width: 0;
+}
+
+/* With the stepper showing, the + inside the row is not needed */
+.menu-item:has(.stepper:not([hidden])) .menu-item__add {
+  display: none;
 }
 
 .menu-item__button {

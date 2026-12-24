@@ -53,13 +53,29 @@ export function initCart(menu, sweets, beans) {
   // Add from the sweets cards (built by js/sweets.js)
   document.getElementById("sweets-grid")?.addEventListener("click", (event) => {
     const button = event.target.closest(".sweet-card__add");
-    if (button) addItem(button.dataset.itemId);
+    if (button) addAndFocusStepper(button.dataset.itemId);
   });
 
   // Add a bag of beans (built by js/beans.js)
   document.getElementById("beans-list").addEventListener("click", (event) => {
     const button = event.target.closest(".bean__add");
-    if (button) addItem(button.dataset.itemId);
+    if (button) addAndFocusStepper(button.dataset.itemId);
+  });
+
+  // The − and + that show on the page once an item is in the order
+  document.querySelector("main").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-add-slot] [data-change]");
+    if (!button) return;
+
+    const { itemId, change } = button.dataset;
+    changeQuantity(itemId, Number(change));
+
+    // Back at 0 the stepper hides: the focus goes to the Add button (or the menu row)
+    const slot = findSlot(itemId);
+    const target = cart.items[itemId]
+      ? slot.querySelector(`[data-change="${change}"]`)
+      : slot.querySelector("[data-add-button], .menu-item__button");
+    target.focus();
   });
 
   // The grind of a bag of beans, inside the cart
@@ -86,6 +102,7 @@ export function initCart(menu, sweets, beans) {
     // The list was rebuilt, so the focus goes back to the same button (or to Close)
     const sameButton = lines.querySelector(`[data-item-id="${CSS.escape(itemId)}"][data-change="${change}"]`);
     (sameButton ?? closeButton).focus();
+    sameButton?.parentElement.querySelector(".stepper__value").classList.add(Number(change) > 0 ? "stepper__value--up" : "stepper__value--down");
   });
 
   // Pickup name and time
@@ -169,7 +186,21 @@ function addItem(id) {
   lastAddedId = id;
   saveCart();
   render();
-  showToast(`${menuItems.get(id).name} added`);
+
+  // The toast shows the first time only. After that the number on the page says it.
+  const { name } = menuItems.get(id);
+  if (cart.items[id] === 1) showToast(`${name} added`);
+  else announce(`${name}, ${cart.items[id]}`);
+}
+
+// The Add button hides once the item is in the order, so the focus moves to its +
+function addAndFocusStepper(id) {
+  addItem(id);
+  findSlot(id)?.querySelector('[data-change="1"]').focus();
+}
+
+function findSlot(id) {
+  return document.querySelector(`[data-add-slot="${CSS.escape(id)}"]`);
 }
 
 function changeQuantity(id, change) {
@@ -220,6 +251,37 @@ function render() {
   document.getElementById("cart-total").textContent = formatMoney(total);
 
   renderPickupTime();
+  renderSlots();
+}
+
+// On the page: the Add button for items not in the order, the − 1 + for the others
+function renderSlots() {
+  document.querySelectorAll("[data-add-slot]").forEach((slot) => {
+    const id = slot.dataset.addSlot;
+    const quantity = cart.items[id] ?? 0;
+    const stepper = slot.querySelector(".stepper");
+    const wasShown = !stepper.hidden;
+    const name = menuItems.get(id)?.name ?? "";
+
+    stepper.hidden = quantity === 0;
+    const addButton = slot.querySelector("[data-add-button]");
+    if (addButton) addButton.hidden = quantity > 0;
+
+    stepper.querySelector('[data-change="-1"]').setAttribute("aria-label", quantity === 1 ? `Remove ${name}` : `Decrease ${name}`);
+    setStepperValue(stepper.querySelector(".stepper__value"), quantity, wasShown);
+  });
+}
+
+// The new number slides in: from below when it goes up, from above when it goes down
+function setStepperValue(element, value, animate) {
+  const old = Number(element.textContent);
+  if (old === value) return;
+
+  element.textContent = value;
+  if (!animate) return;
+  element.classList.remove("stepper__value--up", "stepper__value--down");
+  void element.offsetWidth; // makes the browser notice the removal, so the animation can run again
+  element.classList.add(value > old ? "stepper__value--up" : "stepper__value--down");
 }
 
 function renderLine(line) {

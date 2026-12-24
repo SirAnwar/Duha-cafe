@@ -2,7 +2,7 @@
 // Loads the menu from data/menu.json and builds the buttons.
 // On narrow screens, colors the link of the category being read.
 
-import { escapeHtml, plusIcon } from "./html.js";
+import { escapeHtml, plusIcon, quantityStepper } from "./html.js";
 import { watchActiveLinks } from "./header.js";
 
 // At step 59 this becomes the address of the menu on the server
@@ -50,17 +50,21 @@ function renderCategory(category, index) {
 function renderItem(item) {
   const name = escapeHtml(item.name);
   const price = Number(item.price);
+  const id = escapeHtml(item.id);
   const note = item.note ? `<p class="menu-item__note">${escapeHtml(item.note)}</p>` : "";
 
-  // The cart (step 25) finds the item by data-item-id
+  // The cart finds the item by data-item-id, and the stepper by data-add-slot
   return `
-    <li class="menu-item">
-      <button class="menu-item__button" type="button" data-item-id="${escapeHtml(item.id)}" aria-label="Add ${name}, ${price} SAR">
-        <span class="menu-item__name">${name}</span>
-        <span class="menu-item__dots"></span>
-        <span class="menu-item__price">${price}</span>
-        <span class="menu-item__add">${plusIcon(14)}</span>
-      </button>
+    <li class="menu-item" data-add-slot="${id}">
+      <div class="menu-item__row">
+        <button class="menu-item__button" type="button" data-item-id="${id}" aria-label="Add ${name}, ${price} SAR">
+          <span class="menu-item__name">${name}</span>
+          <span class="menu-item__dots"></span>
+          <span class="menu-item__price">${price}</span>
+          <span class="menu-item__add">${plusIcon(14)}</span>
+        </button>
+        ${quantityStepper(id, name, { iconSize: 14, compact: true })}
+      </div>
       ${note}
     </li>`;
 }
