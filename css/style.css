@@ -11,26 +11,6 @@ section{padding-block:clamp(56px,8vw,112px)}
 .section-header h2{font-weight:800;font-size:clamp(36px,5.4vw,68px);max-width:10em}
 .section-header p{color:var(--muted);max-width:32em;font-size:20px}
 
-
-/* ── Brew calculator section ── */
-.brew-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:start}
-fieldset{border:0;margin:0 0 30px;padding:0}
-legend{font-family:var(--font-heading);font-weight:600;font-size:18px;padding:0;margin-bottom:12px}
-.brewer-options{display:flex;flex-wrap:wrap;gap:10px}
-.brewer-options input{position:absolute;opacity:0;pointer-events:none}
-.brewer-options label{font-family:var(--font-heading);font-weight:600;font-size:17px;padding:11px 20px;border:2px solid var(--muted);border-radius:999px;cursor:pointer;transition:background .15s,color .15s}
-.brewer-options input:checked+label{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.brewer-options input:focus-visible+label{outline:3px solid var(--accent);outline-offset:3px}
-.cups-row{display:flex;align-items:center;gap:20px}
-.cups-row output{font-family:var(--font-heading);font-weight:800;font-size:44px;min-width:2ch;letter-spacing:-.03em}
-input[type=range]{flex:1;accent-color:var(--accent);height:28px}
-.brew-result{background:var(--surface);color:var(--text);border-radius:22px;padding:clamp(26px,4vw,44px)}
-.brew-result dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:26px}
-.brew-result dt{font-size:16px;color:var(--muted)}
-.brew-result dd{margin:4px 0 0;font-family:var(--font-heading);font-weight:800;font-size:clamp(40px,5.2vw,64px);letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
-.brew-result dd span{font-size:.4em;font-weight:600;letter-spacing:0;margin-left:5px;color:var(--accent)}
-.brew-instructions{margin-top:30px;padding-top:22px;border-top:1px solid var(--line);font-size:18px;color:var(--muted)}
-
 /* ── Visit section ── */
 .visit-section{background:var(--surface);color:var(--text)}
 .visit-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,88px)}
@@ -51,10 +31,6 @@ footer .container{display:flex;flex-wrap:wrap;justify-content:space-between;gap:
 
 /* ── Responsive: tablet ── */
 @media (max-width:900px){
-  .section-header,.brew-grid,.visit-grid{grid-template-columns:1fr}
+  .section-header,.visit-grid{grid-template-columns:1fr}
 }
 
-/* ── Responsive: mobile ── */
-@media (max-width:520px){
-  .brew-result dl{gap:20px}
-}

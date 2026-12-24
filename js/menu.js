@@ -2,13 +2,12 @@
 // Loads the menu from data/menu.json and builds the buttons.
 // On narrow screens, colors the link of the category being read.
 
+import { escapeHtml, plusIcon } from "./html.js";
 import { watchActiveLinks } from "./header.js";
 
 // At step 59 this becomes the address of the menu on the server
 const MENU_URL = "data/menu.json";
 
-const PLUS_ICON =
-  '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 
 export async function initMenu() {
   const columns = document.getElementById("menu-columns");
@@ -60,7 +59,7 @@ function renderItem(item) {
         <span class="menu-item__name">${name}</span>
         <span class="menu-item__dots"></span>
         <span class="menu-item__price">${price}</span>
-        <span class="menu-item__add">${PLUS_ICON}</span>
+        <span class="menu-item__add">${plusIcon(14)}</span>
       </button>
       ${note}
     </li>`;
@@ -70,14 +69,3 @@ function renderJumpLink(category) {
   return `<a class="tabs__tab" href="#menu-${escapeHtml(category.id)}">${escapeHtml(category.name)}</a>`;
 }
 
-// Turns the characters that mean something in HTML into plain text.
-// The menu will come from the server later, so a name like "<b>" must show as text.
-// js/cart.js uses it too.
-export function escapeHtml(text) {
-  return String(text)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
-}

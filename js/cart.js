@@ -2,15 +2,12 @@
 // Keeps the order, shows it in a dialog, and saves it in the browser.
 // The browser keeps only ids and quantities. Prices always come from the menu file.
 
-import { escapeHtml } from "./menu.js";
+import { escapeHtml, plusIcon, minusIcon } from "./html.js";
 import { summarizeOrder, buildWhatsAppLink, createOrderNumber, formatMoney, GRINDS } from "./order.js";
 import { renderReceipt, playPrintAnimation } from "./receipt.js";
 
 const STORAGE_KEY = "duha-cart";
 const TOAST_TIME = 3000; // milliseconds
-
-const MINUS_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>';
-const PLUS_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 
 const menuItems = new Map(); // id → { id, name, price }
 const cart = loadCart();     // { items: { id: quantity }, name, time, number, sentAt }
@@ -238,9 +235,9 @@ function renderLine(line) {
       </div>
       <p class="cart__line-total">${formatMoney(line.lineTotal)}</p>
       <div class="stepper">
-        <button class="stepper__button" type="button" data-item-id="${id}" data-change="-1" aria-label="${minusLabel}">${MINUS_ICON}</button>
+        <button class="stepper__button" type="button" data-item-id="${id}" data-change="-1" aria-label="${minusLabel}">${minusIcon(16)}</button>
         <span class="stepper__value">${line.quantity}</span>
-        <button class="stepper__button" type="button" data-item-id="${id}" data-change="1" aria-label="Increase ${name}">${PLUS_ICON}</button>
+        <button class="stepper__button" type="button" data-item-id="${id}" data-change="1" aria-label="Increase ${name}">${plusIcon(16)}</button>
       </div>
       ${line.grind ? renderGrind(line, id, name) : ""}
     </li>`;

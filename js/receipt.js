@@ -2,7 +2,7 @@
 // Fills the receipt that shows after the order is sent on WhatsApp.
 // It reads the same order as the WhatsApp message (js/order.js), so both always match.
 
-import { escapeHtml } from "./menu.js";
+import { escapeHtml } from "./html.js";
 import { summarizeOrder, formatMoney, lineName, PICKUP_TIMES } from "./order.js";
 
 // The café is in Riyadh's time zone, so the receipt uses it on every device

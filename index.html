@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="css/sections/menu.css">
 <link rel="stylesheet" href="css/sections/sweets.css">
 <link rel="stylesheet" href="css/sections/beans.css">
+<link rel="stylesheet" href="css/sections/brew.css">
 <link rel="stylesheet" href="css/sections/cart.css">
 <link rel="stylesheet" href="css/sections/receipt.css">
 </head>
@@ -204,36 +205,70 @@
   </div>
 </section>
 
-<section id="brew">
+<section id="brew" class="section brew">
   <div class="container">
-    <div class="section-header">
-      <h2>How much coffee do you need?</h2>
-      <p>Choose your brewer and how many cups you are making. We will tell you what to weigh out.</p>
+    <div class="section__head">
+      <div>
+        <p class="eyebrow">Brew guide</p>
+        <h2 class="heading heading--section">Dial it in at home</h2>
+      </div>
+      <p class="brew__intro">Pick a brewer and how many cups. We'll do the maths.</p>
     </div>
-    <div class="brew-grid">
-      <form id="brew-form" onsubmit="return false">
-        <fieldset>
-          <legend>Brewer</legend>
-          <div class="brewer-options">
-            <input type="radio" name="method" id="m-v60" value="v60" checked><label for="m-v60">V60</label>
-            <input type="radio" name="method" id="m-fp" value="fp"><label for="m-fp">French press</label>
-            <input type="radio" name="method" id="m-cb" value="cb"><label for="m-cb">Cold brew</label>
-          </div>
+
+    <div class="brew__layout">
+      <form class="brew__form" id="brew-form">
+        <fieldset class="brew__brewers">
+          <legend class="field__label">Brewer</legend>
+          <label class="brew__brewer">
+            <input type="radio" name="brewer" value="v60" checked>
+            <span class="brew__brewer-text"><span class="brew__brewer-name">V60</span><span class="brew__brewer-note">Clean, bright, tea-like</span></span>
+          </label>
+          <label class="brew__brewer">
+            <input type="radio" name="brewer" value="french-press">
+            <span class="brew__brewer-text"><span class="brew__brewer-name">French press</span><span class="brew__brewer-note">Full body, rich, forgiving</span></span>
+          </label>
+          <label class="brew__brewer">
+            <input type="radio" name="brewer" value="cold-brew">
+            <span class="brew__brewer-text"><span class="brew__brewer-name">Cold brew</span><span class="brew__brewer-note">Smooth concentrate, low acidity</span></span>
+          </label>
         </fieldset>
-        <fieldset>
-          <legend><label for="cups">Cups (250 ml each)</label></legend>
-          <div class="cups-row">
-            <input type="range" id="cups" min="1" max="8" value="2">
-            <output id="cups-out" for="cups">2</output>
+
+        <div>
+          <div class="brew__cups-head">
+            <label class="field__label" for="cups">Cups</label>
+            <output class="brew__cups-value" id="cups-out" for="cups">2 cups</output>
           </div>
-        </fieldset>
+          <input class="brew__range" id="cups" name="cups" type="range" min="1" max="8" step="1" value="2">
+          <div class="brew__ticks" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+        </div>
       </form>
-      <div class="brew-result" aria-live="polite">
-        <dl>
-          <div><dt>Ground coffee</dt><dd><b id="o-coffee">31</b><span>g</span></dd></div>
-          <div><dt>Water</dt><dd><b id="o-water">500</b><span>ml</span></dd></div>
-        </dl>
-        <p class="brew-instructions" id="o-how"></p>
+
+      <!-- js/brew.js fills the recipe -->
+      <div class="card brew__recipe">
+        <p class="eyebrow">Your recipe</p>
+        <div class="brew__amounts">
+          <div>
+            <p class="brew__amount"><span id="brew-coffee">31</span><span class="brew__unit">g</span></p>
+            <p class="brew__amount-label">coffee</p>
+          </div>
+          <div>
+            <p class="brew__amount"><span id="brew-water">500</span><span class="brew__unit">ml</span></p>
+            <p class="brew__amount-label">water</p>
+          </div>
+        </div>
+        <ul class="brew__facts">
+          <li class="brew__fact">Ratio <span id="brew-ratio">1:16</span></li>
+          <li class="brew__fact">Grind · <span id="brew-grind">Medium-fine</span></li>
+          <li class="brew__fact">Water · <span id="brew-temperature">93 °C</span></li>
+          <li class="brew__fact">Time · <span id="brew-time">3:00–3:30</span></li>
+        </ul>
+        <hr class="brew__rule">
+        <div>
+          <p class="field__label">How to brew</p>
+          <p class="brew__steps" id="brew-steps"></p>
+        </div>
+        <!-- Screen readers hear the new amounts once, after the slider stops -->
+        <p class="visually-hidden" id="brew-announcer" aria-live="polite"></p>
       </div>
     </div>
   </div>

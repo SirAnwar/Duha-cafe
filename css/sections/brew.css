@@ -1,0 +1,174 @@
+/* ── Brew calculator ──
+   Phones: the choices, then the recipe under them.
+   From 900px: the choices on the left, the recipe card on the right. */
+
+.brew__intro {
+  max-width: 520px;
+  color: var(--muted);
+  font-size: var(--text-lead);
+}
+
+.brew__layout {
+  display: grid;
+  gap: var(--space-32);
+  align-items: start;
+}
+
+.brew__form {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* ── Brewer: radio buttons shown as cards ── */
+.brew__brewers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.brew__brewers legend {
+  padding: 0;
+}
+
+.brew__brewer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  padding: 16px 18px;
+  border: 1.5px solid var(--line-2);
+  border-radius: 16px;
+  cursor: pointer;
+}
+
+.brew__brewer:has(:checked) {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+.brew__brewer input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.brew__brewer-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brew__brewer-name {
+  font: 600 18px var(--font-heading);
+}
+
+.brew__brewer-note {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* ── Cups: a slider with the numbers 1 to 8 under it ── */
+.brew__cups-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.brew__cups-value {
+  font: 600 18px var(--font-heading);
+}
+
+.brew__range {
+  width: 100%;
+  height: 44px; /* big enough to grab with a finger */
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.brew__ticks {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 4px;
+  color: var(--muted);
+  font: 600 13px var(--font-heading);
+}
+
+/* ── The recipe card ── */
+.brew__recipe {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  padding: var(--space-24);
+}
+
+.brew__amounts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-16);
+}
+
+.brew__amount {
+  font: 800 44px/1.04 var(--font-heading);
+  letter-spacing: var(--tracking-heading);
+  font-variant-numeric: tabular-nums; /* every digit has the same width, so the number does not shake while it counts */
+}
+
+.brew__unit {
+  margin-inline-start: 6px;
+  font-size: 20px;
+}
+
+.brew__amount-label {
+  color: var(--muted);
+  font: 600 15px var(--font-heading);
+}
+
+.brew__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.brew__fact {
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--muted) 13%, transparent);
+  color: var(--muted);
+  font: 600 14px/1.2 var(--font-heading);
+}
+
+.brew__rule {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.brew__steps {
+  font-size: 18px;
+}
+
+@media (min-width: 900px) {
+  .brew__layout {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 56px;
+  }
+
+  .brew__recipe {
+    padding: var(--space-32);
+  }
+
+  .brew__amount {
+    font-size: 56px;
+  }
+
+  .brew__unit {
+    font-size: 22px;
+  }
+}

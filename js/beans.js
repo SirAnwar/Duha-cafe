@@ -2,14 +2,12 @@
 // Loads the coffee beans from data/beans.json and builds one row for each bag.
 // The Add button puts the bag in the order (js/cart.js listens for it).
 
-import { escapeHtml } from "./menu.js";
+import { escapeHtml, plusIcon } from "./html.js";
 
 // At step 59 this becomes the address of the beans on the server
 const BEANS_URL = "data/beans.json";
 const ROAST_STEPS = 5; // the meter has 5 segments, from light to dark
 
-const PLUS_ICON =
-  '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 
 export async function initBeans() {
   const list = document.getElementById("beans-list");
@@ -49,7 +47,7 @@ function renderBean(bean) {
       </div>
       <div class="bean__buy">
         <p class="bean__price">${price} SAR<span class="bean__size">${escapeHtml(bean.size)} bag</span></p>
-        <button class="btn btn--outline btn--small bean__add" type="button" data-item-id="${escapeHtml(bean.id)}" aria-label="Add ${name}, ${price} SAR">${PLUS_ICON}Add</button>
+        <button class="btn btn--outline btn--small bean__add" type="button" data-item-id="${escapeHtml(bean.id)}" aria-label="Add ${name}, ${price} SAR">${plusIcon(16)}Add</button>
       </div>
     </article>`;
 }
