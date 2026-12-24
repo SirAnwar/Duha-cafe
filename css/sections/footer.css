@@ -1,0 +1,96 @@
+/* ── Footer ──
+   Phones: everything in one column.
+   From 900px: the logo and the tagline on the left, Instagram on the right. */
+
+.footer {
+  padding-block: 40px;
+  border-top: 1px solid var(--line);
+}
+
+.footer__top {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.footer__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* The line between the logo and the tagline shows on wide screens only */
+.footer__divider {
+  display: none;
+  width: 1px;
+  height: 32px;
+  background: var(--line);
+}
+
+.footer__tagline {
+  font-size: 20px;
+}
+
+.footer__social {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font: 600 17px var(--font-heading);
+}
+
+.footer__sample {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.footer__bottom {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin-top: var(--space-24);
+  padding-top: var(--space-24);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.footer__bottom a {
+  color: var(--text);
+}
+
+@media (hover: hover) {
+  .footer__bottom a:hover {
+    color: var(--accent);
+  }
+}
+
+@media (min-width: 900px) {
+  .footer {
+    padding-block: 48px 40px;
+  }
+
+  .footer__top {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-32);
+  }
+
+  .footer__brand {
+    flex-direction: row;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .footer__divider {
+    display: block;
+  }
+
+  .footer__bottom {
+    flex-direction: row;
+    justify-content: space-between;
+    margin-top: var(--space-32);
+  }
+}

@@ -12,8 +12,6 @@ section{padding-block:clamp(56px,8vw,112px)}
 .section-header p{color:var(--muted);max-width:32em;font-size:20px}
 
 /* ── Footer ── */
-footer{background:var(--bg);color:var(--muted);font-size:15px;padding-block:28px;border-top:1px solid var(--line)}
-footer .container{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px}
 
 /* ── Responsive: tablet ── */
 @media (max-width:900px){
