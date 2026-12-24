@@ -17,12 +17,14 @@ const cart = loadCart();     // { items: { id: quantity }, name, time, number, s
 let toastTimer;
 let lastAddedId = null;
 
-export function initCart(menu) {
+// sweets is optional: if its file did not load, the drinks can still be ordered
+export function initCart(menu, sweets) {
   if (!menu) return; // the menu did not load, so there is nothing to order
 
   menu.categories.forEach((category) => {
     category.items.forEach((item) => menuItems.set(item.id, item));
   });
+  sweets?.items.forEach((item) => menuItems.set(item.id, item));
 
   // An item that left the menu, or a broken quantity, leaves the cart
   Object.entries(cart.items).forEach(([id, quantity]) => {
@@ -47,6 +49,12 @@ export function initCart(menu) {
   // Add from the menu. The buttons are built by js/menu.js, so we listen on their parent.
   document.getElementById("menu-columns").addEventListener("click", (event) => {
     const button = event.target.closest(".menu-item__button");
+    if (button) addItem(button.dataset.itemId);
+  });
+
+  // Add from the sweets cards (built by js/sweets.js)
+  document.getElementById("sweets-grid")?.addEventListener("click", (event) => {
+    const button = event.target.closest(".sweet-card__add");
     if (button) addItem(button.dataset.itemId);
   });
 

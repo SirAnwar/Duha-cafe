@@ -1,0 +1,128 @@
+/* ── Sweets ──
+   Layout C from the design: the photo fills each card, the text sits on a dark fade.
+   Phones: 2 columns, no note. From 900px: 3 columns with the note. */
+
+.sweets__intro {
+  max-width: 520px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.sweets__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sweet-card {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-card);
+  background: var(--placeholder); /* shows while the photo loads */
+}
+
+.sweet-card__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease-out);
+}
+
+/* The dark fade at the bottom, so the light text is easy to read */
+.sweet-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(42 23 19 / 0) 40%, rgb(42 23 19 / 0.92) 100%);
+  pointer-events: none;
+}
+
+.sweet-card__body {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+}
+
+.sweet-card__name {
+  font: 600 16px/1.2 var(--font-heading);
+}
+
+.sweet-card__note {
+  display: none;
+  color: var(--text);
+  font-size: 16px;
+}
+
+.sweet-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.sweet-card__price {
+  color: var(--accent);
+  font: 600 15px var(--font-heading);
+}
+
+/* A light button, so it stands out on the photo */
+.sweet-card__add {
+  flex: none;
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--accent-ink);
+}
+
+/* The photo grows a little inside its frame: with the mouse, or with the keyboard on the button */
+.sweet-card:focus-within .sweet-card__photo {
+  transform: scale(1.05);
+}
+
+@media (hover: hover) {
+  .sweet-card:hover .sweet-card__photo {
+    transform: scale(1.05);
+  }
+
+  .sweet-card__add:hover {
+    border-color: var(--accent);
+    background: var(--accent);
+  }
+}
+
+@media (min-width: 900px) {
+  .sweets__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-24);
+  }
+
+  .sweet-card {
+    aspect-ratio: 4 / 5;
+  }
+
+  .sweet-card__body {
+    gap: var(--space-8);
+    padding: var(--space-24);
+  }
+
+  .sweet-card__name {
+    font-size: 24px;
+  }
+
+  .sweet-card__note {
+    display: block;
+  }
+
+  .sweet-card__price {
+    font-size: 18px;
+  }
+}

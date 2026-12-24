@@ -1,0 +1,10 @@
+{
+  "items": [
+    { "id": "pistachio-kunafa-cheesecake", "name": "Pistachio kunafa cheesecake", "note": "Kunafa crust, pistachio cream", "price": 29, "image": "pistachio-kunafa-cheesecake.webp" },
+    { "id": "date-tahini-cookie", "name": "Date & tahini cookie", "note": "Brown butter, Sukkari dates", "price": 12, "image": "date-tahini-cookie.webp" },
+    { "id": "saffron-basbousa", "name": "Saffron basbousa", "note": "Semolina, rose syrup, saffron", "price": 18, "image": "saffron-basbousa.webp" },
+    { "id": "cardamom-bun", "name": "Cardamom bun", "note": "Swedish-style knot, cardamom sugar", "price": 15, "image": "cardamom-bun.webp" },
+    { "id": "lotus-san-sebastian", "name": "Lotus San Sebastián", "note": "Burnt cheesecake, Lotus crumb", "price": 27, "image": "lotus-san-sebastian.webp" },
+    { "id": "zaatar-manakish", "name": "Za'atar manakish", "note": "Stone-oven baked every morning", "price": 21, "image": "zaatar-manakish.webp" }
+  ]
+}
