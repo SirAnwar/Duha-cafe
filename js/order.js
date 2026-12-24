@@ -11,11 +11,20 @@ export const PICKUP_TIMES = {
   40: "In 40 min",
 };
 
+// The grind choices for a bag of beans. The first one is the default.
+export const GRINDS = {
+  whole: "Whole bean",
+  filter: "Filter grind",
+  espresso: "Espresso grind",
+};
+
 // items: { id: quantity }. menuItems: a Map of id → { id, name, price }.
-export function summarizeOrder(items, menuItems) {
+// grinds: { id: "filter" }, only for bags of beans (the items with "grind": true).
+export function summarizeOrder(items, menuItems, grinds = {}) {
   const lines = Object.entries(items).map(([id, quantity]) => {
     const item = menuItems.get(id);
-    return { ...item, quantity, lineTotal: item.price * quantity };
+    const grind = item.grind ? (grinds[id] in GRINDS ? grinds[id] : "whole") : null;
+    return { ...item, quantity, grind, lineTotal: item.price * quantity };
   });
 
   const count = lines.reduce((sum, line) => sum + line.quantity, 0);
@@ -34,7 +43,7 @@ export function createOrderNumber() {
 
 // The text the café receives. *Stars* make bold text in WhatsApp.
 export function buildWhatsAppMessage(cart, menuItems) {
-  const { lines, total } = summarizeOrder(cart.items, menuItems);
+  const { lines, total } = summarizeOrder(cart.items, menuItems, cart.grinds);
   const pickupTime = PICKUP_TIMES[cart.time] ?? PICKUP_TIMES.asap;
 
   return [
@@ -42,7 +51,7 @@ export function buildWhatsAppMessage(cart, menuItems) {
     `Name: ${cart.name.trim()}`,
     `Pickup: ${pickupTime} · ${PICKUP_PLACE}`,
     "",
-    ...lines.map((line) => `${line.quantity} × ${line.name} — ${formatMoney(line.lineTotal)}`),
+    ...lines.map((line) => `${line.quantity} × ${lineName(line)} — ${formatMoney(line.lineTotal)}`),
     "",
     `*Total: SAR ${formatMoney(total)}*`,
     "VAT included · pay at pickup",
@@ -53,6 +62,11 @@ export function buildWhatsAppMessage(cart, menuItems) {
 export function buildWhatsAppLink(cart, menuItems) {
   const message = buildWhatsAppMessage(cart, menuItems);
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
+// "Ethiopia Guji (Filter grind)" for beans, the plain name for everything else
+export function lineName(line) {
+  return line.grind ? `${line.name} (${GRINDS[line.grind]})` : line.name;
 }
 
 export function formatMoney(amount) {

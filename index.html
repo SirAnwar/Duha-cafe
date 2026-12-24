@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="css/sections/hero.css">
 <link rel="stylesheet" href="css/sections/menu.css">
 <link rel="stylesheet" href="css/sections/sweets.css">
+<link rel="stylesheet" href="css/sections/beans.css">
 <link rel="stylesheet" href="css/sections/cart.css">
 <link rel="stylesheet" href="css/sections/receipt.css">
 </head>
@@ -188,31 +189,18 @@
   </div>
 </section>
 
-<section id="beans" class="beans-section">
+<section id="beans" class="section beans">
   <div class="container">
-    <div class="section-header">
-      <h2>Three beans on the shelf. Always fresh.</h2>
-      <p>Roasted every Tuesday and Friday. Each bag shows the roast date, and we ask you to finish it within five weeks.</p>
+    <div class="section__head">
+      <div>
+        <p class="eyebrow">Beans</p>
+        <h2 class="heading heading--section">Take the roastery home</h2>
+      </div>
+      <p class="beans__intro">Roasted on Sundays in small batches. Best within six weeks of roasting.</p>
     </div>
 
-    <article class="bean-card">
-      <h3>Guji<span>Ethiopia, washed</span></h3>
-      <p class="bean-notes">Jasmine, white peach and a long, clean finish. The one to start with if you like tea.</p>
-      <div><div class="roast-meter" role="img" aria-label="Roast level 2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div><span class="roast-label">Light</span></div>
-      <div class="bean-price">62<small>250 g, SAR</small></div>
-    </article>
-    <article class="bean-card">
-      <h3>Huila<span>Colombia, natural</span></h3>
-      <p class="bean-notes">Cocoa, red apple and brown sugar. Sweet and round, forgiving in any brewer.</p>
-      <div><div class="roast-meter" role="img" aria-label="Roast level 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><span class="roast-label">Medium</span></div>
-      <div class="bean-price">54<small>250 g, SAR</small></div>
-    </article>
-    <article class="bean-card">
-      <h3>Haraaz<span>Yemen, natural</span></h3>
-      <p class="bean-notes">Dried fig, dark chocolate and warm spice. Made for the moka pot and for milk.</p>
-      <div><div class="roast-meter" role="img" aria-label="Roast level 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><span class="roast-label">Medium dark</span></div>
-      <div class="bean-price">78<small>250 g, SAR</small></div>
-    </article>
+    <!-- js/beans.js builds the bags from data/beans.json -->
+    <div class="beans__list" id="beans-list"></div>
   </div>
 </section>
 

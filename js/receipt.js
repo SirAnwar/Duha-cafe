@@ -3,14 +3,14 @@
 // It reads the same order as the WhatsApp message (js/order.js), so both always match.
 
 import { escapeHtml } from "./menu.js";
-import { summarizeOrder, formatMoney, PICKUP_TIMES } from "./order.js";
+import { summarizeOrder, formatMoney, lineName, PICKUP_TIMES } from "./order.js";
 
 // The café is in Riyadh's time zone, so the receipt uses it on every device
 const dateFormat = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Riyadh" });
 const timeFormat = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Riyadh" });
 
 export function renderReceipt(cart, menuItems) {
-  const { lines, total, vat, subtotal } = summarizeOrder(cart.items, menuItems);
+  const { lines, total, vat, subtotal } = summarizeOrder(cart.items, menuItems, cart.grinds);
 
   setText("receipt-number", cart.number);
   setText("receipt-date", formatReceiptDate(new Date(cart.sentAt)));
@@ -39,7 +39,7 @@ export function formatReceiptDate(date) {
 function renderLine(line) {
   return `
     <li class="receipt__row">
-      <span>${line.quantity} × ${escapeHtml(line.name)}</span>
+      <span>${line.quantity} × ${escapeHtml(lineName(line))}</span>
       <span>${formatMoney(line.lineTotal)}</span>
     </li>`;
 }

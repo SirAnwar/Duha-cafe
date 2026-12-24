@@ -11,19 +11,6 @@ section{padding-block:clamp(56px,8vw,112px)}
 .section-header h2{font-weight:800;font-size:clamp(36px,5.4vw,68px);max-width:10em}
 .section-header p{color:var(--muted);max-width:32em;font-size:20px}
 
-/* ── Beans section ── */
-.beans-section{background:var(--surface)}
-.bean-card{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) auto auto;gap:clamp(16px,3vw,40px);align-items:center;padding-block:30px;border-top:1px solid var(--line)}
-.bean-card:last-of-type{border-bottom:1px solid var(--line)}
-.bean-card h3{font-weight:800;font-size:clamp(28px,3.4vw,42px)}
-.bean-card h3 span{display:block;font-family:var(--font-body);font-style:italic;font-weight:400;font-size:18px;letter-spacing:0;margin-top:8px;color:var(--muted)}
-.bean-notes{font-size:20px}
-.roast-meter{display:flex;gap:4px}
-.roast-meter i{width:18px;height:26px;border-radius:3px;background:var(--line)}
-.roast-meter i.on{background:var(--text)}
-.roast-label{display:block;font-size:15px;color:var(--muted);margin-top:6px}
-.bean-price{font-family:var(--font-heading);font-weight:800;font-size:26px;text-align:right;font-variant-numeric:tabular-nums}
-.bean-price small{display:block;font-family:var(--font-body);font-weight:400;font-size:15px;color:var(--muted)}
 
 /* ── Brew calculator section ── */
 .brew-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:start}
@@ -65,13 +52,9 @@ footer .container{display:flex;flex-wrap:wrap;justify-content:space-between;gap:
 /* ── Responsive: tablet ── */
 @media (max-width:900px){
   .section-header,.brew-grid,.visit-grid{grid-template-columns:1fr}
-  .bean-card{grid-template-columns:1fr auto;row-gap:14px}
-  .bean-notes{grid-column:1/-1;order:3}
 }
 
 /* ── Responsive: mobile ── */
 @media (max-width:520px){
-  .bean-card{grid-template-columns:1fr}
-  .bean-price{text-align:left}
   .brew-result dl{gap:20px}
 }

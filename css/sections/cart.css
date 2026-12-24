@@ -102,6 +102,14 @@ html:has(.cart[open]) {
   justify-self: start;
 }
 
+/* The grind chips under a bag of beans take the whole width of the line */
+.cart__grind {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
 /* ── Pickup details ── */
 .cart__pickup {
   display: flex;

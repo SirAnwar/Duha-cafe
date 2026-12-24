@@ -3,7 +3,7 @@
 // The browser keeps only ids and quantities. Prices always come from the menu file.
 
 import { escapeHtml } from "./menu.js";
-import { summarizeOrder, buildWhatsAppLink, createOrderNumber, formatMoney } from "./order.js";
+import { summarizeOrder, buildWhatsAppLink, createOrderNumber, formatMoney, GRINDS } from "./order.js";
 import { renderReceipt, playPrintAnimation } from "./receipt.js";
 
 const STORAGE_KEY = "duha-cart";
@@ -18,13 +18,14 @@ let toastTimer;
 let lastAddedId = null;
 
 // sweets is optional: if its file did not load, the drinks can still be ordered
-export function initCart(menu, sweets) {
+export function initCart(menu, sweets, beans) {
   if (!menu) return; // the menu did not load, so there is nothing to order
 
   menu.categories.forEach((category) => {
     category.items.forEach((item) => menuItems.set(item.id, item));
   });
   sweets?.items.forEach((item) => menuItems.set(item.id, item));
+  beans?.items.forEach((item) => menuItems.set(item.id, item));
 
   // An item that left the menu, or a broken quantity, leaves the cart
   Object.entries(cart.items).forEach(([id, quantity]) => {
@@ -56,6 +57,25 @@ export function initCart(menu, sweets) {
   document.getElementById("sweets-grid")?.addEventListener("click", (event) => {
     const button = event.target.closest(".sweet-card__add");
     if (button) addItem(button.dataset.itemId);
+  });
+
+  // Add a bag of beans (built by js/beans.js)
+  document.getElementById("beans-list").addEventListener("click", (event) => {
+    const button = event.target.closest(".bean__add");
+    if (button) addItem(button.dataset.itemId);
+  });
+
+  // The grind of a bag of beans, inside the cart
+  lines.addEventListener("click", (event) => {
+    const chip = event.target.closest("[data-grind]");
+    if (!chip) return;
+
+    const { itemId, grind } = chip.dataset;
+    cart.grinds[itemId] = grind;
+    cart.number = null; // a changed order gets a new number
+    saveCart();
+    render();
+    lines.querySelector(`[data-item-id="${CSS.escape(itemId)}"][data-grind="${grind}"]`)?.focus();
   });
 
   // Plus and minus inside the cart
@@ -174,7 +194,7 @@ function changeQuantity(id, change) {
 }
 
 function render() {
-  const { lines, count, total, vat, subtotal } = summarizeOrder(cart.items, menuItems);
+  const { lines, count, total, vat, subtotal } = summarizeOrder(cart.items, menuItems, cart.grinds);
   const countText = count === 1 ? "1 item" : `${count} items`;
 
   // The button in the header
@@ -222,7 +242,18 @@ function renderLine(line) {
         <span class="stepper__value">${line.quantity}</span>
         <button class="stepper__button" type="button" data-item-id="${id}" data-change="1" aria-label="Increase ${name}">${PLUS_ICON}</button>
       </div>
+      ${line.grind ? renderGrind(line, id, name) : ""}
     </li>`;
+}
+
+// Three chips under a bag of beans: Whole bean, Filter grind, Espresso grind
+function renderGrind(line, id, name) {
+  const chips = Object.entries(GRINDS).map(([value, label]) => {
+    const isActive = value === line.grind;
+    return `<button class="chip${isActive ? " chip--active" : ""}" type="button" data-item-id="${id}" data-grind="${value}" aria-pressed="${isActive}">${label}</button>`;
+  });
+
+  return `<div class="cart__grind" role="group" aria-label="Grind for ${name}">${chips.join("")}</div>`;
 }
 
 function renderPickupTime() {
@@ -264,11 +295,11 @@ function announce(message) {
 
 // ── Saving in the browser ──
 function loadCart() {
-  const empty = { items: {}, name: "", time: "asap", number: null, sentAt: null };
+  const empty = { items: {}, grinds: {}, name: "", time: "asap", number: null, sentAt: null };
 
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    return { ...empty, ...saved, items: { ...saved?.items } };
+    return { ...empty, ...saved, items: { ...saved?.items }, grinds: { ...saved?.grinds } };
   } catch {
     return empty;
   }

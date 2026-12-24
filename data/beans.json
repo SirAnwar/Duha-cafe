@@ -1,0 +1,37 @@
+{
+  "items": [
+    {
+      "id": "ethiopia-guji",
+      "name": "Ethiopia Guji",
+      "origin": "Hambela · Washed · Heirloom",
+      "notes": "Jasmine, white peach, bergamot",
+      "roast": 2,
+      "roastName": "Light",
+      "price": 78,
+      "size": "250 g",
+      "grind": true
+    },
+    {
+      "id": "colombia-huila",
+      "name": "Colombia Huila",
+      "origin": "La Plata · Pink Bourbon · Washed",
+      "notes": "Red apple, panela, cocoa nib",
+      "roast": 3,
+      "roastName": "Medium",
+      "price": 74,
+      "size": "250 g",
+      "grind": true
+    },
+    {
+      "id": "yemen-haraz",
+      "name": "Yemen Haraz",
+      "origin": "Bani Matar · Natural",
+      "notes": "Dried fig, cardamom, dark chocolate",
+      "roast": 4,
+      "roastName": "Medium-dark",
+      "price": 135,
+      "size": "250 g",
+      "grind": true
+    }
+  ]
+}
