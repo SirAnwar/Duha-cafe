@@ -4,7 +4,7 @@
 
 import { t } from "./i18n.js";
 
-export const WHATSAPP_NUMBER = "966500000000"; // the café's number (digits only, with the country code)
+export const WHATSAPP_NUMBER = "966553170700"; // the café's number (digits only, with the country code)
 const PICKUP_TIMES = ["asap", "20", "40"];
 
 // The grind choices for a bag of beans. The first one is the default.
