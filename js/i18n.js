@@ -96,6 +96,8 @@ function initLanguageButtons() {
 
   document.querySelectorAll("[data-lang-switch]").forEach((button) => {
     button.lang = other;
+    button.dataset.track = "switch-language"; // js/track.js counts it
+    button.dataset.trackTo = other;
     button.setAttribute("aria-label", other === "ar" ? "التبديل إلى العربية" : "Switch to English");
     const text = button.querySelector(".lang-button__text") ?? button;
     if (button.classList.contains("lang-button--square")) text.textContent = other === "ar" ? "ع" : "EN";
@@ -108,7 +110,11 @@ function initLanguageButtons() {
     const isCurrent = button.dataset.lang === lang;
     button.classList.toggle("segmented__option--active", isCurrent);
     button.setAttribute("aria-pressed", String(isCurrent));
-    if (!isCurrent) button.addEventListener("click", () => switchLanguage(button.dataset.lang));
+    if (!isCurrent) {
+      button.dataset.track = "switch-language";
+      button.dataset.trackTo = button.dataset.lang;
+      button.addEventListener("click", () => switchLanguage(button.dataset.lang));
+    }
   });
 }
 

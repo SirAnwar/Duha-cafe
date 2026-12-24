@@ -6,6 +6,7 @@ import { escapeHtml, plusIcon, minusIcon } from "./html.js";
 import { summarizeOrder, buildWhatsAppLink, createOrderNumber, formatMoney, GRINDS, grindText } from "./order.js";
 import { renderReceipt, playPrintAnimation } from "./receipt.js";
 import { t, plural, money } from "./i18n.js";
+import { track } from "./track.js";
 
 const STORAGE_KEY = "duha-cart";
 const TOAST_TIME = 3000; // milliseconds
@@ -119,6 +120,7 @@ export function initCart(menu, sweets, beans) {
   document.getElementById("cart-whatsapp").addEventListener("click", (event) => {
     if (!cart.name.trim()) {
       event.preventDefault(); // stay here: the café needs a name to call at pickup
+      track("order-missing-name");
       showNameError(true);
       nameInput.focus();
       return;
@@ -128,6 +130,10 @@ export function initCart(menu, sweets, beans) {
     cart.sentAt = Date.now();
     saveCart();
     event.currentTarget.href = buildWhatsAppLink(cart, menuItems);
+
+    // The ids and quantities only: never the customer's name
+    const { count, total } = summarizeOrder(cart.items, menuItems, cart.grinds);
+    track("order-sent", { number: cart.number, items: { ...cart.items }, count, total });
 
     // Show the receipt after the browser has followed the link
     setTimeout(() => {
@@ -186,6 +192,7 @@ function addItem(id) {
   cart.sentAt = null;
   lastAddedId = id;
   saveCart();
+  track("add-to-cart", { item: id, quantity: cart.items[id] });
   render();
 
   // The toast shows the first time only. After that the number on the page says it.
@@ -209,6 +216,8 @@ function changeQuantity(id, change) {
   const name = menuItems.get(id).name;
   cart.number = null;
   cart.sentAt = null;
+
+  track(quantity > 0 ? "change-quantity" : "remove-from-cart", { item: id, quantity: Math.max(quantity, 0) });
 
   if (quantity > 0) {
     cart.items[id] = quantity;
@@ -310,7 +319,7 @@ function renderLine(line) {
 function renderGrind(line, id, name) {
   const chips = GRINDS.map((value) => {
     const isActive = value === line.grind;
-    return `<button class="chip${isActive ? " chip--active" : ""}" type="button" data-item-id="${id}" data-grind="${value}" aria-pressed="${isActive}">${grindText(value)}</button>`;
+    return `<button class="chip${isActive ? " chip--active" : ""}" type="button" data-item-id="${id}" data-grind="${value}" data-track="grind" data-track-item="${id}" data-track-grind="${value}" aria-pressed="${isActive}">${grindText(value)}</button>`;
   });
 
   return `<div class="cart__grind" role="group" aria-label="${t("cart.grind", { name })}">${chips.join("")}</div>`;

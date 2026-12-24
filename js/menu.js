@@ -78,6 +78,6 @@ function renderItem(item) {
 }
 
 function renderJumpLink(category) {
-  return `<a class="tabs__tab" href="#menu-${escapeHtml(category.id)}">${escapeHtml(category.name)}</a>`;
+  return `<a class="tabs__tab" href="#menu-${escapeHtml(category.id)}" data-track="menu-section" data-track-section="${escapeHtml(category.id)}">${escapeHtml(category.name)}</a>`;
 }
 

@@ -7,10 +7,12 @@ import { initCart } from "./cart.js";
 import { initSweets } from "./sweets.js";
 import { initBeans } from "./beans.js";
 import { initFooter } from "./footer.js";
+import { initTracking } from "./track.js";
 
 // The texts first: every section builds its HTML in the chosen language
 await initLanguage();
 
+initTracking();
 initHeader();
 initHours();
 initBrew();

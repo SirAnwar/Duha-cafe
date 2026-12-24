@@ -4,6 +4,7 @@
 // The big numbers count up to their new value; with reduced motion they change at once.
 
 import { t, plural } from "./i18n.js";
+import { track } from "./track.js";
 
 // The texts are keys in data/i18n/en.json and ar.json, so they follow the language
 
@@ -81,6 +82,7 @@ function update({ isFirst = false } = {}) {
     clearTimeout(announceTimer);
     announceTimer = setTimeout(() => {
       document.getElementById("brew-announcer").textContent = t("brew.announce", { coffee, water });
+      track("brew", { brewer: brewerKey, cups }); // once, after the slider stops
     }, ANNOUNCE_DELAY);
   }
 }
