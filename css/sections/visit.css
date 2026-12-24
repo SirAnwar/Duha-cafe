@@ -1,0 +1,192 @@
+/* ── Visit ──
+   Phones: the address, the map and the buttons, then the opening hours.
+   From 900px: the address on the left, the hours card on the right. */
+
+.visit__inner {
+  display: grid;
+  gap: var(--space-48);
+  align-items: start;
+}
+
+.visit__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.visit__address {
+  display: flex;
+  gap: 14px;
+}
+
+.visit__pin {
+  flex: none;
+  margin-top: 3px;
+  color: var(--accent);
+}
+
+.visit__street {
+  font: 600 20px var(--font-heading);
+}
+
+.visit__city {
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.visit__note {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+/* ── The map: a drawing in the site's colors that opens Google Maps ── */
+.visit__map {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+
+.visit__map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.5s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .visit__map:hover svg {
+    transform: scale(1.03);
+  }
+}
+
+.map__land {
+  fill: var(--surface);
+}
+
+.map__sea {
+  fill: color-mix(in srgb, var(--info) 14%, var(--bg));
+}
+
+.map__road {
+  fill: none;
+  stroke: var(--line-2);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.map__road--main {
+  stroke: var(--line-strong);
+  stroke-width: 12;
+}
+
+.map__park {
+  fill: color-mix(in srgb, var(--ok) 16%, var(--surface));
+}
+
+.map__label {
+  fill: var(--muted);
+  font: 600 15px var(--font-heading);
+  letter-spacing: 0.08em;
+}
+
+.map__pin {
+  fill: var(--accent);
+}
+
+.map__pin-dot {
+  fill: var(--accent-ink);
+}
+
+.map__pin-label {
+  fill: var(--text);
+  font: 800 18px var(--font-heading);
+}
+
+.visit__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+}
+
+/* ── Opening hours ── */
+.visit__hours {
+  padding: var(--space-24);
+}
+
+.visit__hours-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+  margin-bottom: var(--space-12);
+}
+
+.visit__hours-title {
+  font: 600 22px var(--font-heading);
+}
+
+.visit__days {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.visit__day {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-12);
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 17px;
+}
+
+.visit__day-time {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.visit__day-note {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+  font-style: italic;
+}
+
+/* Today: a gold row that stands out from the list */
+.visit__day--today {
+  align-items: center;
+  margin: 4px -16px;
+  padding: 14px 16px;
+  border-bottom: 0;
+  border-radius: var(--radius-input);
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+  color: var(--accent);
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+
+.visit__day--today .visit__day-time {
+  color: var(--accent);
+}
+
+.visit__hours-note {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media (min-width: 900px) {
+  .visit__inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 80px;
+  }
+
+  .visit__hours {
+    padding: 28px;
+  }
+}

@@ -11,26 +11,12 @@ section{padding-block:clamp(56px,8vw,112px)}
 .section-header h2{font-weight:800;font-size:clamp(36px,5.4vw,68px);max-width:10em}
 .section-header p{color:var(--muted);max-width:32em;font-size:20px}
 
-/* ── Visit section ── */
-.visit-section{background:var(--surface);color:var(--text)}
-.visit-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,88px)}
-.visit-section h2{font-weight:800;font-size:clamp(36px,5.4vw,68px);margin-bottom:30px;max-width:8em}
-.hours-list{margin:0;padding:0;list-style:none;font-size:20px}
-.hours-list li{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid var(--line)}
-.hours-list li:first-child{border-top:1px solid var(--line)}
-.hours-list span:last-child{font-family:var(--font-heading);font-weight:600;font-variant-numeric:tabular-nums}
-.hours-list li.today{color:var(--accent)}
-.address{font-size:22px;line-height:1.45;max-width:20em}
-.address+.address{margin-top:22px}
-.visit-section .btn{margin-top:30px}
-.visit-section .small-note{margin-top:16px;color:var(--muted);font-size:16px}
-
 /* ── Footer ── */
 footer{background:var(--bg);color:var(--muted);font-size:15px;padding-block:28px;border-top:1px solid var(--line)}
 footer .container{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px}
 
 /* ── Responsive: tablet ── */
 @media (max-width:900px){
-  .section-header,.visit-grid{grid-template-columns:1fr}
+  .section-header{grid-template-columns:1fr}
 }
 

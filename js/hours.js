@@ -1,17 +1,21 @@
-// Opening hours, read in Riyadh time.
+// ── Opening hours ──
+// Read in Riyadh time, on every device.
 // Day numbers follow JavaScript: 0 = Sunday ... 6 = Saturday.
-// Each day is [opening hour, closing hour] on a 24-hour clock.
+// Each day is [opening, closing] in hours on a 24-hour clock: 6.5 = 6:30 AM.
+// A closing time over 24 is after midnight: 25 = 1:00 AM the next morning.
 const OPENING_HOURS = {
-  0: [7, 23],
-  1: [7, 23],
-  2: [7, 23],
-  3: [7, 23],
-  4: [7, 24],
-  5: [13, 24],
-  6: [7, 23],
+  0: [6.5, 24],
+  1: [6.5, 24],
+  2: [6.5, 24],
+  3: [6.5, 24],
+  4: [6.5, 25],
+  5: [13.5, 25],
+  6: [6.5, 24],
 };
 
 const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const WEEK_ORDER = [6, 0, 1, 2, 3, 4, 5]; // the Saudi week starts on Saturday
+const DAY_NOTES = { 5: "Opens after Jumu'ah" };
 
 // The badge says "Closing soon" this many minutes before closing
 const CLOSING_SOON_MINUTES = 60;
@@ -39,26 +43,33 @@ function getRiyadhNow() {
   };
 }
 
-// 7 → "7:00 AM", 13 → "1:00 PM", 24 → "12:00 AM"
-function formatHour(hour) {
-  const hourOfDay = hour % 24;
+// 6.5 → "6:30 AM", 13 → "1:00 PM", 24 → "12:00 AM", 25 → "1:00 AM"
+export function formatHour(hour) {
+  const hourOfDay = Math.floor(hour) % 24;
+  const minutes = Math.round((hour % 1) * 60);
   const period = hourOfDay < 12 ? "AM" : "PM";
   const clockHour = hourOfDay % 12 === 0 ? 12 : hourOfDay % 12;
-  return `${clockHour}:00 ${period}`;
+  return `${clockHour}:${String(minutes).padStart(2, "0")} ${period}`;
 }
 
 // Works out what the badge says right now: its color and its text
-function getStatus(now) {
+export function getStatus(now) {
+  const yesterday = (now.day + 6) % 7;
+  const [, yesterdayCloses] = OPENING_HOURS[yesterday];
   const [opensAt, closesAt] = OPENING_HOURS[now.day];
-  const isOpen = now.hour >= opensAt && now.hour < closesAt;
 
-  if (isOpen) {
-    const minutesLeft = Math.round((closesAt - now.hour) * 60);
+  // After midnight, yesterday may still be open (Thursday and Friday close at 1:00 AM)
+  let closingTime = null;
+  if (now.hour < yesterdayCloses - 24) closingTime = yesterdayCloses - 24;
+  else if (now.hour >= opensAt && now.hour < closesAt) closingTime = closesAt;
+
+  if (closingTime !== null) {
+    const minutesLeft = Math.round((closingTime - now.hour) * 60);
 
     if (minutesLeft <= CLOSING_SOON_MINUTES) {
       return { state: "badge--soon", text: `Closing soon · ${minutesLeft} min` };
     }
-    return { state: "badge--open", text: `Open now · until ${formatHour(closesAt)}` };
+    return { state: "badge--open", text: `Open now · until ${formatHour(closingTime)}` };
   }
 
   const isBeforeOpening = now.hour < opensAt;
@@ -71,7 +82,7 @@ function updateHours() {
   const now = getRiyadhNow();
   const status = getStatus(now);
 
-  // The hero and the mobile menu both have a badge
+  // The hero, the mobile menu and the visit section each have a badge
   document.querySelectorAll("[data-open-badge]").forEach((badge) => {
     badge.classList.remove(...BADGE_STATES);
     badge.classList.add(status.state);
@@ -79,15 +90,30 @@ function updateHours() {
     badge.hidden = false;
   });
 
-  // Highlights today in the opening hours list
-  document.querySelectorAll("#hours li").forEach((row) => {
-    row.classList.toggle("today", row.dataset.d === String(now.day));
-  });
+  renderWeek(now.day);
+}
+
+// The opening hours list in the visit section, with today highlighted
+function renderWeek(today) {
+  const list = document.getElementById("hours");
+  if (!list) return;
+
+  list.innerHTML = WEEK_ORDER.map((day) => {
+    const [opensAt, closesAt] = OPENING_HOURS[day];
+    const isToday = day === today;
+    const note = DAY_NOTES[day] ? `<span class="visit__day-note">${DAY_NOTES[day]}</span>` : "";
+
+    return `
+      <li class="visit__day${isToday ? " visit__day--today" : ""}"${isToday ? ' aria-current="date"' : ""}>
+        <span>${DAY_NAMES[day]}${isToday ? " · Today" : ""}${isToday ? "" : note}</span>
+        <span class="visit__day-time">${formatHour(opensAt)} – ${formatHour(closesAt)}</span>
+      </li>`;
+  }).join("");
 }
 
 export function initHours() {
   updateHours();
 
-  // Every minute, so the "Closing soon" minutes count down
+  // Every minute, so the "Closing soon" minutes count down and "Today" moves at midnight
   setInterval(updateHours, 60 * 1000);
 }
