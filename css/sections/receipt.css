@@ -70,6 +70,55 @@
   text-align: center;
 }
 
+/* ── The printer, and the paper that feeds out of it ── */
+.receipt-feed__printer {
+  position: relative;
+  z-index: 1;
+  height: 30px;
+  border: 1px solid var(--line-2);
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+
+/* The slot the paper comes out of */
+.receipt-feed__printer::after {
+  content: "";
+  position: absolute;
+  inset: 12px 24px auto;
+  height: 5px;
+  border-radius: 9px;
+  background: var(--printer-slot);
+}
+
+/* The paper starts under the slot. Anything above it stays hidden inside the printer. */
+.receipt-feed__paper {
+  margin: -14px 32px 0;
+  padding-bottom: 24px; /* room for the paper's shadow */
+  overflow: hidden;
+}
+
+.receipt-feed__paper .receipt {
+  border-radius: 0 0 6px 6px;
+}
+
+/* js/receipt.js adds this class once, right after the order is sent */
+.receipt-feed--printing .receipt {
+  animation: receipt-feed 1.8s steps(12) both;
+}
+
+@keyframes receipt-feed {
+  from {
+    transform: translateY(-100%);
+  }
+}
+
+/* Reduced motion: the receipt is there at once */
+@media (prefers-reduced-motion: reduce) {
+  .receipt-feed--printing .receipt {
+    animation: none;
+  }
+}
+
 /* ── Printing: only the receipt goes on the paper ── */
 @media print {
   html {

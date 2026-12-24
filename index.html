@@ -325,6 +325,9 @@
 
     <!-- After sending: the receipt. js/receipt.js fills it -->
     <div class="receipt-view" id="cart-receipt" hidden>
+      <div class="receipt-feed" id="receipt-feed">
+      <div class="receipt-feed__printer" aria-hidden="true"></div>
+      <div class="receipt-feed__paper">
       <article class="receipt" id="receipt" aria-label="Receipt">
         <header class="receipt__head">
           <p class="receipt__brand">Duha Coffee Roasters</p>
@@ -348,6 +351,8 @@
         <hr class="receipt__rule">
         <p class="receipt__thanks">Thank you! Show this at the counter and pay at pickup.</p>
       </article>
+      </div>
+      </div>
 
       <div class="cart__actions">
         <button class="btn btn--solid btn--block" type="button" id="receipt-print">Print receipt</button>

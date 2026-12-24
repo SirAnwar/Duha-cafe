@@ -22,6 +22,15 @@ export function renderReceipt(cart, menuItems) {
   setText("receipt-total", formatMoney(total));
 }
 
+// The paper feeds out of the printer in small jumps, like a real one.
+// Only right after sending: a refresh shows the receipt ready.
+export function playPrintAnimation() {
+  const feed = document.getElementById("receipt-feed");
+  feed.classList.remove("receipt-feed--printing");
+  void feed.offsetWidth; // makes the browser notice the removal, so the animation can start again
+  feed.classList.add("receipt-feed--printing");
+}
+
 // "23 Dec 2026 · 3:30 PM"
 export function formatReceiptDate(date) {
   return `${dateFormat.format(date)} · ${timeFormat.format(date)}`;

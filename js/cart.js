@@ -4,7 +4,7 @@
 
 import { escapeHtml } from "./menu.js";
 import { summarizeOrder, buildWhatsAppLink, createOrderNumber, formatMoney } from "./order.js";
-import { renderReceipt } from "./receipt.js";
+import { renderReceipt, playPrintAnimation } from "./receipt.js";
 
 const STORAGE_KEY = "duha-cart";
 const TOAST_TIME = 3000; // milliseconds
@@ -89,6 +89,7 @@ export function initCart(menu) {
     // Show the receipt after the browser has followed the link
     setTimeout(() => {
       render();
+      playPrintAnimation();
       document.getElementById("cart-title").focus();
       announce(`Order ${cart.number} sent. Your receipt is ready.`);
     });
