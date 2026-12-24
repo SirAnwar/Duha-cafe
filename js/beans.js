@@ -3,6 +3,7 @@
 // The Add button puts the bag in the order (js/cart.js listens for it).
 
 import { escapeHtml, plusIcon, quantityStepper } from "./html.js";
+import { t, localize, money } from "./i18n.js";
 
 // At step 59 this becomes the address of the beans on the server
 const BEANS_URL = "data/beans.json";
@@ -15,13 +16,14 @@ export async function initBeans() {
   try {
     const response = await fetch(BEANS_URL);
     if (!response.ok) throw new Error(`Beans request failed: ${response.status}`);
-    const beans = await response.json();
+    const data = await response.json();
+    const beans = { items: data.items.map((item) => localize(item, ["name", "origin", "notes", "roastName", "size"])) };
 
     list.innerHTML = beans.items.map(renderBean).join("");
     return beans; // js/cart.js needs the names and prices
   } catch (error) {
     console.error(error);
-    list.innerHTML = '<p class="menu__fallback">The beans did not load. Refresh the page, or order on WhatsApp.</p>';
+    list.innerHTML = `<p class="menu__fallback">${t("beans.error")}</p>`;
   }
 }
 
@@ -38,17 +40,17 @@ function renderBean(bean) {
         <p class="bean__origin">${escapeHtml(bean.origin)}</p>
       </div>
       <div class="bean__notes">
-        <p class="bean__label">Tasting notes</p>
+        <p class="bean__label">${t("beans.tasting")}</p>
         <p class="bean__notes-text">${escapeHtml(bean.notes)}</p>
       </div>
       <div class="bean__roast">
-        <p class="bean__label">Roast</p>
-        <div class="meter" role="img" aria-label="Roast level ${bean.roast} of ${ROAST_STEPS}, ${roastName}">${renderMeter(bean.roast)}</div>
+        <p class="bean__label">${t("beans.roast")}</p>
+        <div class="meter" role="img" aria-label="${t("beans.meter", { level: bean.roast, steps: ROAST_STEPS, name: roastName })}">${renderMeter(bean.roast)}</div>
         <p class="bean__roast-name">${roastName}</p>
       </div>
       <div class="bean__buy">
-        <p class="bean__price">${price} SAR<span class="bean__size">${escapeHtml(bean.size)} bag</span></p>
-        <button class="btn btn--outline btn--small bean__add" type="button" data-item-id="${id}" data-add-button aria-label="Add ${name}, ${price} SAR">${plusIcon(16)}Add</button>
+        <p class="bean__price">${money(price)}<span class="bean__size">${t("beans.bag", { size: escapeHtml(bean.size) })}</span></p>
+        <button class="btn btn--outline btn--small bean__add" type="button" data-item-id="${id}" data-add-button aria-label="${t("add.label", { name, price: t("price.spoken", { amount: price }) })}">${plusIcon(16)}${t("beans.add")}</button>
         ${quantityStepper(id, name)}
       </div>
     </article>`;

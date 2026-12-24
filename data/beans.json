@@ -2,35 +2,35 @@
   "items": [
     {
       "id": "ethiopia-guji",
-      "name": "Ethiopia Guji",
-      "origin": "Hambela · Washed · Heirloom",
-      "notes": "Jasmine, white peach, bergamot",
+      "name": { "en": "Ethiopia Guji", "ar": "إثيوبيا غوجي" },
+      "origin": { "en": "Hambela · Washed · Heirloom", "ar": "هامبيلا · مغسولة · هيرلوم" },
+      "notes": { "en": "Jasmine, white peach, bergamot", "ar": "ياسمين، خوخ أبيض، برغموت" },
       "roast": 2,
-      "roastName": "Light",
+      "roastName": { "en": "Light", "ar": "فاتح" },
       "price": 78,
-      "size": "250 g",
+      "size": { "en": "250 g", "ar": "250 غ" },
       "grind": true
     },
     {
       "id": "colombia-huila",
-      "name": "Colombia Huila",
-      "origin": "La Plata · Pink Bourbon · Washed",
-      "notes": "Red apple, panela, cocoa nib",
+      "name": { "en": "Colombia Huila", "ar": "كولومبيا ويلا" },
+      "origin": { "en": "La Plata · Pink Bourbon · Washed", "ar": "لا بلاتا · بوربون وردي · مغسولة" },
+      "notes": { "en": "Red apple, panela, cocoa nib", "ar": "تفاح أحمر، سكر بانيلا، حبيبات الكاكاو" },
       "roast": 3,
-      "roastName": "Medium",
+      "roastName": { "en": "Medium", "ar": "متوسط" },
       "price": 74,
-      "size": "250 g",
+      "size": { "en": "250 g", "ar": "250 غ" },
       "grind": true
     },
     {
       "id": "yemen-haraz",
-      "name": "Yemen Haraz",
-      "origin": "Bani Matar · Natural",
-      "notes": "Dried fig, cardamom, dark chocolate",
+      "name": { "en": "Yemen Haraz", "ar": "اليمن حراز" },
+      "origin": { "en": "Bani Matar · Natural", "ar": "بني مطر · مجففة طبيعياً" },
+      "notes": { "en": "Dried fig, cardamom, dark chocolate", "ar": "تين مجفف، هيل، شوكولاتة داكنة" },
       "roast": 4,
-      "roastName": "Medium-dark",
+      "roastName": { "en": "Medium-dark", "ar": "متوسط إلى داكن" },
       "price": 135,
-      "size": "250 g",
+      "size": { "en": "250 g", "ar": "250 غ" },
       "grind": true
     }
   ]

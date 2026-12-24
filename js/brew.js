@@ -3,34 +3,35 @@
 // ratio = how many ml of water for each 1 g of coffee.
 // The big numbers count up to their new value; with reduced motion they change at once.
 
+import { t, plural } from "./i18n.js";
+
+// The texts are keys in data/i18n/en.json and ar.json, so they follow the language
+
 const BREWERS = {
   v60: {
     cup: 250,
     ratio: 16,
-    grind: "Medium-fine",
+    grind: "brew.mediumFine",
     temperature: "93 °C",
     time: "3:00–3:30",
-    steps: (coffee, water) =>
-      `Rinse the paper filter with hot water and discard it. Add ${coffee} g of medium-fine coffee, then bloom with ${coffee * 2} g of water for 40 seconds. Pour the rest in slow circles, reaching ${water} g by 2:00. Let it drain; you should finish around 3:00–3:30.`,
+    steps: (coffee, water) => t("brew.stepsV60", { coffee, bloom: coffee * 2, water }),
   },
   "french-press": {
     cup: 250,
     ratio: 15,
-    grind: "Coarse",
+    grind: "brew.coarse",
     temperature: "95 °C",
     time: "4:00",
-    steps: (coffee, water) =>
-      `Add ${coffee} g of coarse coffee. Pour ${water} ml of water just off the boil and stir gently. Put the lid on and steep for 4 minutes. Break the crust, skim the foam, then press slowly and pour it all out so it doesn't over-extract.`,
+    steps: (coffee, water) => t("brew.stepsFrenchPress", { coffee, water }),
   },
   // A concentrate: each 150 ml cup is mixed 1:1 with water or milk
   "cold-brew": {
     cup: 150,
     ratio: 8,
-    grind: "Coarse",
-    temperature: "Cold",
-    time: "16–18 h",
-    steps: (coffee, water) =>
-      `Combine ${coffee} g of coarse coffee with ${water} ml of cold filtered water in a jar. Stir, cover and refrigerate for 16–18 hours. Strain through a paper filter, then serve over ice, diluted 1:1 with water or milk.`,
+    grind: "brew.coarse",
+    temperature: "brew.cold",
+    time: "brew.coldTime",
+    steps: (coffee, water) => t("brew.stepsColdBrew", { coffee, water }),
   },
 };
 
@@ -64,11 +65,11 @@ function update({ isFirst = false } = {}) {
   const water = cups * brewer.cup;
   const coffee = Math.round(water / brewer.ratio);
 
-  document.getElementById("cups-out").textContent = cups === 1 ? "1 cup" : `${cups} cups`;
+  document.getElementById("cups-out").textContent = plural("brew.cups", cups);
   document.getElementById("brew-ratio").textContent = `1:${brewer.ratio}`;
-  document.getElementById("brew-grind").textContent = brewer.grind;
-  document.getElementById("brew-temperature").textContent = brewer.temperature;
-  document.getElementById("brew-time").textContent = brewer.time;
+  document.getElementById("brew-grind").textContent = t(brewer.grind);
+  document.getElementById("brew-temperature").textContent = t(brewer.temperature); // "93 °C" has no key, so it stays as it is
+  document.getElementById("brew-time").textContent = t(brewer.time);
   document.getElementById("brew-steps").textContent = brewer.steps(coffee, water);
 
   // The first time, the numbers are just there. After that they count.
@@ -79,7 +80,7 @@ function update({ isFirst = false } = {}) {
     saveChoice({ brewer: brewerKey, cups });
     clearTimeout(announceTimer);
     announceTimer = setTimeout(() => {
-      document.getElementById("brew-announcer").textContent = `${coffee} g of coffee and ${water} ml of water`;
+      document.getElementById("brew-announcer").textContent = t("brew.announce", { coffee, water });
     }, ANNOUNCE_DELAY);
   }
 }

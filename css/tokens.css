@@ -40,8 +40,9 @@
   /* Fonts */
   --font-heading: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
   --font-body: "Newsreader", Georgia, "Times New Roman", serif;
-  --font-heading-ar: "Readex Pro", Tahoma, sans-serif;  /* files arrive in step 28.7 */
-  --font-body-ar: "Noto Naskh Arabic", Tahoma, serif;   /* files arrive in step 28.7 */
+  /* Arabic letters come from the first font, Latin letters and numbers from the English one (css/arabic.css) */
+  --font-heading-ar: "Readex Pro", "Bricolage Grotesque", Tahoma, sans-serif;
+  --font-body-ar: "Noto Naskh Arabic", "Newsreader", Tahoma, serif;
 
   /* Type sizes: they shrink smoothly on small screens */
   --text-display: clamp(48px, 5.4vw + 8px, 84px);

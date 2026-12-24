@@ -1,6 +1,8 @@
 // ── HTML helpers ──
 // Small pieces that several files use when they build HTML.
 
+import { t } from "./i18n.js";
+
 // Turns the characters that mean something in HTML into plain text.
 // The data will come from the server later, so a name like "<b>" must show as text.
 export function escapeHtml(text) {
@@ -16,10 +18,10 @@ export function escapeHtml(text) {
 // id and name must already be escaped. js/cart.js shows it, hides it and sets the number.
 export function quantityStepper(id, name, { iconSize = 16, compact = false } = {}) {
   return `
-    <div class="stepper${compact ? " stepper--compact" : ""}" role="group" aria-label="Quantity of ${name}" hidden>
-      <button class="stepper__button" type="button" data-item-id="${id}" data-change="-1" aria-label="Remove ${name}">${minusIcon(iconSize)}</button>
+    <div class="stepper${compact ? " stepper--compact" : ""}" role="group" aria-label="${t("stepper.group", { name })}" hidden>
+      <button class="stepper__button" type="button" data-item-id="${id}" data-change="-1" aria-label="${t("stepper.remove", { name })}">${minusIcon(iconSize)}</button>
       <span class="stepper__value">0</span>
-      <button class="stepper__button" type="button" data-item-id="${id}" data-change="1" aria-label="Increase ${name}">${plusIcon(iconSize)}</button>
+      <button class="stepper__button" type="button" data-item-id="${id}" data-change="1" aria-label="${t("stepper.increase", { name })}">${plusIcon(iconSize)}</button>
     </div>`;
 }
 

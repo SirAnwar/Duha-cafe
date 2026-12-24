@@ -4,6 +4,7 @@
 
 import { escapeHtml, plusIcon, quantityStepper } from "./html.js";
 import { watchActiveLinks } from "./header.js";
+import { t, localize } from "./i18n.js";
 
 // At step 59 this becomes the address of the menu on the server
 const MENU_URL = "data/menu.json";
@@ -16,7 +17,15 @@ export async function initMenu() {
   try {
     const response = await fetch(MENU_URL);
     if (!response.ok) throw new Error(`Menu request failed: ${response.status}`);
-    const menu = await response.json();
+    const data = await response.json();
+
+    // The names and notes in the chosen language, so the cart and the message use them too
+    const menu = {
+      categories: data.categories.map((category) => ({
+        ...localize(category, ["name"]),
+        items: category.items.map((item) => localize(item, ["name", "note"])),
+      })),
+    };
 
     columns.innerHTML = menu.categories.map(renderCategory).join("");
     jumpNav.innerHTML = menu.categories.map(renderJumpLink).join("");
@@ -29,8 +38,7 @@ export async function initMenu() {
     return menu; // js/cart.js needs the names and prices
   } catch (error) {
     console.error(error);
-    columns.innerHTML =
-      '<p class="menu__fallback">The menu did not load. Refresh the page, or order on WhatsApp.</p>';
+    columns.innerHTML = `<p class="menu__fallback">${t("menu.error")}</p>`;
   }
 }
 
@@ -57,7 +65,7 @@ function renderItem(item) {
   return `
     <li class="menu-item" data-add-slot="${id}">
       <div class="menu-item__row">
-        <button class="menu-item__button" type="button" data-item-id="${id}" aria-label="Add ${name}, ${price} SAR">
+        <button class="menu-item__button" type="button" data-item-id="${id}" aria-label="${t("add.label", { name, price: t("price.spoken", { amount: price }) })}">
           <span class="menu-item__name">${name}</span>
           <span class="menu-item__dots"></span>
           <span class="menu-item__price">${price}</span>

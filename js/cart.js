@@ -3,8 +3,9 @@
 // The browser keeps only ids and quantities. Prices always come from the menu file.
 
 import { escapeHtml, plusIcon, minusIcon } from "./html.js";
-import { summarizeOrder, buildWhatsAppLink, createOrderNumber, formatMoney, GRINDS } from "./order.js";
+import { summarizeOrder, buildWhatsAppLink, createOrderNumber, formatMoney, GRINDS, grindText } from "./order.js";
 import { renderReceipt, playPrintAnimation } from "./receipt.js";
+import { t, plural, money } from "./i18n.js";
 
 const STORAGE_KEY = "duha-cart";
 const TOAST_TIME = 3000; // milliseconds
@@ -133,7 +134,7 @@ export function initCart(menu, sweets, beans) {
       render();
       playPrintAnimation();
       document.getElementById("cart-title").focus();
-      announce(`Order ${cart.number} sent. Your receipt is ready.`);
+      announce(t("cart.sent", { number: cart.number }));
     });
   });
 
@@ -154,7 +155,7 @@ export function initCart(menu, sweets, beans) {
     saveCart();
     render();
     dialog.querySelector("[data-cart-close]").focus();
-    announce("New order started");
+    announce(t("cart.newOrder"));
   });
 
   document.querySelectorAll("[data-pickup-time]").forEach((chip) => {
@@ -189,8 +190,8 @@ function addItem(id) {
 
   // The toast shows the first time only. After that the number on the page says it.
   const { name } = menuItems.get(id);
-  if (cart.items[id] === 1) showToast(`${name} added`);
-  else announce(`${name}, ${cart.items[id]}`);
+  if (cart.items[id] === 1) showToast(t("cart.added", { name }));
+  else announce(t("cart.quantity", { name, quantity: cart.items[id] }));
 }
 
 // The Add button hides once the item is in the order, so the focus moves to its +
@@ -211,10 +212,10 @@ function changeQuantity(id, change) {
 
   if (quantity > 0) {
     cart.items[id] = quantity;
-    announce(`${name}, ${quantity}`);
+    announce(t("cart.quantity", { name, quantity }));
   } else {
     delete cart.items[id];
-    announce(`${name} removed`);
+    announce(t("cart.removed", { name }));
   }
 
   saveCart();
@@ -223,24 +224,24 @@ function changeQuantity(id, change) {
 
 function render() {
   const { lines, count, total, vat, subtotal } = summarizeOrder(cart.items, menuItems, cart.grinds);
-  const countText = count === 1 ? "1 item" : `${count} items`;
+  const countText = plural("cart.items", count);
 
   // The button in the header
   const badge = document.getElementById("cart-count");
   badge.textContent = count;
   badge.hidden = count === 0;
-  document.getElementById("cart-open").setAttribute("aria-label", `Your order, ${countText}`);
+  document.getElementById("cart-open").setAttribute("aria-label", t("cart.button", { count: countText }));
 
   // The bar at the bottom of narrow screens
   document.getElementById("order-bar").hidden = count === 0;
-  document.getElementById("order-bar-summary").textContent = `${countText} · SAR ${formatMoney(total)}`;
+  document.getElementById("order-bar-summary").innerHTML = `${countText} · ${money(formatMoney(total), "total")}`;
 
   // The cart itself
   const isSent = Boolean(cart.sentAt) && count > 0;
-  document.getElementById("cart-title").textContent = isSent ? "Order sent" : "Your order";
+  document.getElementById("cart-title").textContent = isSent ? t("cart.sentTitle") : t("cart.title");
   document.getElementById("cart-summary").textContent = isSent
-    ? `Order ${cart.number} · pickup at Al Corniche`
-    : `${countText} · pickup at Al Corniche`;
+    ? t("cart.sentSummary", { number: cart.number })
+    : t("cart.summary", { count: countText });
   document.getElementById("cart-empty").hidden = count > 0;
   document.getElementById("cart-filled").hidden = count === 0 || isSent;
   document.getElementById("cart-receipt").hidden = !isSent;
@@ -248,7 +249,7 @@ function render() {
   document.getElementById("cart-lines").innerHTML = lines.map(renderLine).join("");
   document.getElementById("cart-subtotal").textContent = formatMoney(subtotal);
   document.getElementById("cart-vat").textContent = formatMoney(vat);
-  document.getElementById("cart-total").textContent = formatMoney(total);
+  document.getElementById("cart-total").innerHTML = money(formatMoney(total), "total");
 
   renderPickupTime();
   renderSlots();
@@ -267,7 +268,7 @@ function renderSlots() {
     const addButton = slot.querySelector("[data-add-button]");
     if (addButton) addButton.hidden = quantity > 0;
 
-    stepper.querySelector('[data-change="-1"]').setAttribute("aria-label", quantity === 1 ? `Remove ${name}` : `Decrease ${name}`);
+    stepper.querySelector('[data-change="-1"]').setAttribute("aria-label", t(quantity === 1 ? "stepper.remove" : "stepper.decrease", { name }));
     setStepperValue(stepper.querySelector(".stepper__value"), quantity, wasShown);
   });
 }
@@ -287,19 +288,19 @@ function setStepperValue(element, value, animate) {
 function renderLine(line) {
   const name = escapeHtml(line.name);
   const id = escapeHtml(line.id);
-  const minusLabel = line.quantity === 1 ? `Remove ${name}` : `Decrease ${name}`;
+  const minusLabel = t(line.quantity === 1 ? "stepper.remove" : "stepper.decrease", { name });
 
   return `
     <li class="cart__line">
       <div>
         <p class="cart__line-name">${name}</p>
-        <p class="cart__line-unit">${formatMoney(line.price)} each</p>
+        <p class="cart__line-unit">${t("cart.each", { price: formatMoney(line.price) })}</p>
       </div>
       <p class="cart__line-total">${formatMoney(line.lineTotal)}</p>
       <div class="stepper">
         <button class="stepper__button" type="button" data-item-id="${id}" data-change="-1" aria-label="${minusLabel}">${minusIcon(16)}</button>
         <span class="stepper__value">${line.quantity}</span>
-        <button class="stepper__button" type="button" data-item-id="${id}" data-change="1" aria-label="Increase ${name}">${plusIcon(16)}</button>
+        <button class="stepper__button" type="button" data-item-id="${id}" data-change="1" aria-label="${t("stepper.increase", { name })}">${plusIcon(16)}</button>
       </div>
       ${line.grind ? renderGrind(line, id, name) : ""}
     </li>`;
@@ -307,12 +308,12 @@ function renderLine(line) {
 
 // Three chips under a bag of beans: Whole bean, Filter grind, Espresso grind
 function renderGrind(line, id, name) {
-  const chips = Object.entries(GRINDS).map(([value, label]) => {
+  const chips = GRINDS.map((value) => {
     const isActive = value === line.grind;
-    return `<button class="chip${isActive ? " chip--active" : ""}" type="button" data-item-id="${id}" data-grind="${value}" aria-pressed="${isActive}">${label}</button>`;
+    return `<button class="chip${isActive ? " chip--active" : ""}" type="button" data-item-id="${id}" data-grind="${value}" aria-pressed="${isActive}">${grindText(value)}</button>`;
   });
 
-  return `<div class="cart__grind" role="group" aria-label="Grind for ${name}">${chips.join("")}</div>`;
+  return `<div class="cart__grind" role="group" aria-label="${t("cart.grind", { name })}">${chips.join("")}</div>`;
 }
 
 function renderPickupTime() {

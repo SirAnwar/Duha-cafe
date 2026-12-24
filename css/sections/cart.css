@@ -217,15 +217,16 @@ html:has(.cart[open]) {
   }
 }
 
-/* ── Wide screens: a drawer on the right ── */
+/* ── Wide screens: a drawer on the right (on the left in Arabic) ── */
 @media (min-width: 1100px) {
   .cart {
     width: 460px;
     height: 100dvh;
     max-height: none;
-    margin: 0 0 0 auto;
+    margin-block: 0;
+    margin-inline: auto 0;
     border-top: 0;
-    border-left: 1px solid var(--line-2);
+    border-inline-start: 1px solid var(--line-2);
     border-radius: 0;
   }
 
@@ -250,6 +251,6 @@ html:has(.cart[open]) {
 @keyframes cart-slide-in {
   from {
     opacity: 0;
-    transform: translateX(40px);
+    transform: translateX(calc(40px * var(--direction, 1))); /* from the side the drawer is on */
   }
 }

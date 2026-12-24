@@ -1,29 +1,30 @@
 // ── Order ──
 // Turns the cart into an order: lines, totals, number and the WhatsApp message.
-// js/cart.js uses it now, and the receipt (step 26) will use it too.
+// js/cart.js and js/receipt.js use it, so the message and the receipt always match.
+
+import { t } from "./i18n.js";
 
 export const WHATSAPP_NUMBER = "966500000000"; // the café's number (digits only, with the country code)
-const PICKUP_PLACE = "Al Corniche";
-
-export const PICKUP_TIMES = {
-  asap: "ASAP (~10 min)",
-  20: "In 20 min",
-  40: "In 40 min",
-};
+const PICKUP_TIMES = ["asap", "20", "40"];
 
 // The grind choices for a bag of beans. The first one is the default.
-export const GRINDS = {
-  whole: "Whole bean",
-  filter: "Filter grind",
-  espresso: "Espresso grind",
-};
+export const GRINDS = ["whole", "filter", "espresso"];
+
+// "asap" → "ASAP (~10 min)" or "بأسرع وقت (~10 دقائق)"
+export function pickupTimeText(time) {
+  return t(`pickup.${PICKUP_TIMES.includes(time) ? time : "asap"}`);
+}
+
+export function grindText(grind) {
+  return t(`grind.${grind}`);
+}
 
 // items: { id: quantity }. menuItems: a Map of id → { id, name, price }.
 // grinds: { id: "filter" }, only for bags of beans (the items with "grind": true).
 export function summarizeOrder(items, menuItems, grinds = {}) {
   const lines = Object.entries(items).map(([id, quantity]) => {
     const item = menuItems.get(id);
-    const grind = item.grind ? (grinds[id] in GRINDS ? grinds[id] : "whole") : null;
+    const grind = item.grind ? (GRINDS.includes(grinds[id]) ? grinds[id] : GRINDS[0]) : null;
     return { ...item, quantity, grind, lineTotal: item.price * quantity };
   });
 
@@ -41,20 +42,20 @@ export function createOrderNumber() {
   return `#${String(digits).padStart(4, "0")}`;
 }
 
-// The text the café receives. *Stars* make bold text in WhatsApp.
+// The text the café receives, in the customer's language. *Stars* make bold text in WhatsApp.
 export function buildWhatsAppMessage(cart, menuItems) {
   const { lines, total } = summarizeOrder(cart.items, menuItems, cart.grinds);
-  const pickupTime = PICKUP_TIMES[cart.time] ?? PICKUP_TIMES.asap;
+  const time = pickupTimeText(cart.time);
 
   return [
-    `*New order ${cart.number}*`,
-    `Name: ${cart.name.trim()}`,
-    `Pickup: ${pickupTime} · ${PICKUP_PLACE}`,
+    t("message.title", { number: cart.number }),
+    t("message.name", { name: cart.name.trim() }),
+    t("message.pickup", { time, place: t("pickup.place") }),
     "",
     ...lines.map((line) => `${line.quantity} × ${lineName(line)} — ${formatMoney(line.lineTotal)}`),
     "",
-    `*Total: SAR ${formatMoney(total)}*`,
-    "VAT included · pay at pickup",
+    t("message.total", { amount: formatMoney(total) }),
+    t("message.footer"),
   ].join("\n");
 }
 
@@ -66,7 +67,7 @@ export function buildWhatsAppLink(cart, menuItems) {
 
 // "Ethiopia Guji (Filter grind)" for beans, the plain name for everything else
 export function lineName(line) {
-  return line.grind ? `${line.name} (${GRINDS[line.grind]})` : line.name;
+  return line.grind ? `${line.name} (${grindText(line.grind)})` : line.name;
 }
 
 export function formatMoney(amount) {

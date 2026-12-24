@@ -1,0 +1,75 @@
+/* ── Arabic ──
+   Only for the Arabic page (<html lang="ar" dir="rtl">).
+   Most of the layout flips by itself, because the other files use start and end instead of left and right. */
+
+/* The Arabic fonts. unicode-range: the browser downloads them only for Arabic letters,
+   so an English visitor never downloads them, and Latin letters and numbers keep the English fonts. */
+@font-face {
+  font-family: "Readex Pro";
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(../fonts/readex-pro-arabic-variable.woff2) format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+
+@font-face {
+  font-family: "Noto Naskh Arabic";
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(../fonts/noto-naskh-arabic-arabic-variable.woff2) format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+
+:root:lang(ar) {
+  --font-heading: var(--font-heading-ar);
+  --font-body: var(--font-body-ar);
+  --direction: -1; /* for movements written in px, like the cart sliding in */
+}
+
+/* Arabic letters join each other, so spacing between letters breaks the words,
+   and Arabic has no capital letters */
+:root:lang(ar) * {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+/* Arabic letters are taller, with dots above and below: the lines need more room */
+:root:lang(ar) body {
+  line-height: 1.75;
+}
+
+:root:lang(ar) :is(h1, h2, h3, h4, .heading) {
+  line-height: 1.3;
+}
+
+/* Arrows and the hero drawing face the other way */
+[dir="rtl"] .mobile-menu__arrow,
+[dir="rtl"] .hero__art svg {
+  transform: scaleX(-1);
+}
+
+/* The map is a picture of the place: it stays the same way round */
+[dir="rtl"] .visit__map svg {
+  direction: ltr;
+}
+
+/* The Saudi riyal sign, the size of the numbers next to it */
+.riyal {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.9em;
+  vertical-align: -0.08em;
+}
+
+/* While the Arabic texts arrive, the page is hidden, so it never flashes in English.
+   If the script fails, the page shows anyway after 2 seconds. */
+.is-translating body {
+  visibility: hidden;
+  animation: show-page 0s 2s forwards;
+}
+
+@keyframes show-page {
+  to {
+    visibility: visible;
+  }
+}

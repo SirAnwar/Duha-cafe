@@ -2,38 +2,38 @@
   "categories": [
     {
       "id": "espresso-bar",
-      "name": "Espresso bar",
+      "name": { "en": "Espresso bar", "ar": "بار الإسبريسو" },
       "items": [
-        { "id": "espresso", "name": "Espresso", "price": 11 },
-        { "id": "cortado", "name": "Cortado", "price": 15 },
-        { "id": "flat-white", "name": "Flat white", "price": 18, "note": "Double ristretto, silky milk" },
-        { "id": "spanish-latte", "name": "Spanish latte", "price": 21, "note": "Condensed milk — our house favourite" },
-        { "id": "cappuccino", "name": "Cappuccino", "price": 17 },
-        { "id": "saffron-latte", "name": "Saffron latte", "price": 23, "note": "Saffron & cardamom syrup, made in-house" }
+        { "id": "espresso", "name": { "en": "Espresso", "ar": "إسبريسو" }, "price": 11 },
+        { "id": "cortado", "name": { "en": "Cortado", "ar": "كورتادو" }, "price": 15 },
+        { "id": "flat-white", "name": { "en": "Flat white", "ar": "فلات وايت" }, "price": 18, "note": { "en": "Double ristretto, silky milk", "ar": "ريستريتو مزدوج مع حليب ناعم" } },
+        { "id": "spanish-latte", "name": { "en": "Spanish latte", "ar": "سبانش لاتيه" }, "price": 21, "note": { "en": "Condensed milk — our house favourite", "ar": "بالحليب المكثّف — المفضّل عندنا" } },
+        { "id": "cappuccino", "name": { "en": "Cappuccino", "ar": "كابتشينو" }, "price": 17 },
+        { "id": "saffron-latte", "name": { "en": "Saffron latte", "ar": "لاتيه بالزعفران" }, "price": 23, "note": { "en": "Saffron & cardamom syrup, made in-house", "ar": "شراب زعفران وهيل نحضّره بأنفسنا" } }
       ]
     },
     {
       "id": "filter-and-cold",
-      "name": "Filter & cold",
+      "name": { "en": "Filter & cold", "ar": "فلتر وبارد" },
       "items": [
-        { "id": "v60", "name": "V60 of the day", "price": 22, "note": "Ask the bar for today’s origin" },
-        { "id": "chemex", "name": "Chemex for two", "price": 38 },
-        { "id": "iced-v60", "name": "Iced V60", "price": 23 },
-        { "id": "cold-brew", "name": "Cold brew", "price": 21, "note": "Steeped for 18 hours" },
-        { "id": "iced-spanish-latte", "name": "Iced Spanish latte", "price": 22 },
-        { "id": "espresso-tonic", "name": "Espresso tonic", "price": 24 }
+        { "id": "v60", "name": { "en": "V60 of the day", "ar": "V60 اليوم" }, "price": 22, "note": { "en": "Ask the bar for today’s origin", "ar": "اسأل الباريستا عن محصول اليوم" } },
+        { "id": "chemex", "name": { "en": "Chemex for two", "ar": "كيمكس لشخصين" }, "price": 38 },
+        { "id": "iced-v60", "name": { "en": "Iced V60", "ar": "V60 مثلّج" }, "price": 23 },
+        { "id": "cold-brew", "name": { "en": "Cold brew", "ar": "كولد برو" }, "price": 21, "note": { "en": "Steeped for 18 hours", "ar": "منقوع لمدة 18 ساعة" } },
+        { "id": "iced-spanish-latte", "name": { "en": "Iced Spanish latte", "ar": "سبانش لاتيه مثلّج" }, "price": 22 },
+        { "id": "espresso-tonic", "name": { "en": "Espresso tonic", "ar": "إسبريسو تونك" }, "price": 24 }
       ]
     },
     {
       "id": "gahwa-and-bites",
-      "name": "Gahwa & bites",
+      "name": { "en": "Gahwa & bites", "ar": "قهوة عربية وضيافة" },
       "items": [
-        { "id": "gahwa-dallah", "name": "Saudi gahwa, dallah", "price": 25, "note": "Light roast with cardamom & saffron, served with dates" },
-        { "id": "gahwa-cup", "name": "Gahwa, single cup", "price": 8 },
-        { "id": "karak", "name": "Karak tea", "price": 10 },
-        { "id": "dates", "name": "Dates selection", "price": 14, "note": "Sukkari & khalas" },
-        { "id": "kleicha", "name": "Kleicha", "price": 12 },
-        { "id": "date-cake", "name": "Date cake slice", "price": 19 }
+        { "id": "gahwa-dallah", "name": { "en": "Saudi gahwa, dallah", "ar": "قهوة سعودية، دلّة" }, "price": 25, "note": { "en": "Light roast with cardamom & saffron, served with dates", "ar": "تحميص فاتح بالهيل والزعفران، تُقدَّم مع التمر" } },
+        { "id": "gahwa-cup", "name": { "en": "Gahwa, single cup", "ar": "قهوة سعودية، فنجال" }, "price": 8 },
+        { "id": "karak", "name": { "en": "Karak tea", "ar": "شاي كرك" }, "price": 10 },
+        { "id": "dates", "name": { "en": "Dates selection", "ar": "تشكيلة تمور" }, "price": 14, "note": { "en": "Sukkari & khalas", "ar": "سكري وخلاص" } },
+        { "id": "kleicha", "name": { "en": "Kleicha", "ar": "كليجا" }, "price": 12 },
+        { "id": "date-cake", "name": { "en": "Date cake slice", "ar": "قطعة كيك التمر" }, "price": 19 }
       ]
     }
   ]

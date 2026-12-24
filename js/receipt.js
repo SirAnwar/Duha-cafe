@@ -3,11 +3,13 @@
 // It reads the same order as the WhatsApp message (js/order.js), so both always match.
 
 import { escapeHtml } from "./html.js";
-import { summarizeOrder, formatMoney, lineName, PICKUP_TIMES } from "./order.js";
+import { summarizeOrder, formatMoney, lineName, pickupTimeText } from "./order.js";
+import { locale, money } from "./i18n.js";
 
 // The café is in Riyadh's time zone, so the receipt uses it on every device
-const dateFormat = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Riyadh" });
-const timeFormat = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Riyadh" });
+// English: "23 Dec 2026 · 3:30 PM". Arabic: "23 ديسمبر 2026 · 3:30 م".
+const dateFormat = new Intl.DateTimeFormat(locale === "en-US" ? "en-GB" : locale, { day: "numeric", month: locale === "en-US" ? "short" : "long", year: "numeric", timeZone: "Asia/Riyadh" });
+const timeFormat = new Intl.DateTimeFormat(locale, { hour: "numeric", minute: "2-digit", timeZone: "Asia/Riyadh" });
 
 export function renderReceipt(cart, menuItems) {
   const { lines, total, vat, subtotal } = summarizeOrder(cart.items, menuItems, cart.grinds);
@@ -15,11 +17,11 @@ export function renderReceipt(cart, menuItems) {
   setText("receipt-number", cart.number);
   setText("receipt-date", formatReceiptDate(new Date(cart.sentAt)));
   setText("receipt-name", cart.name.trim());
-  setText("receipt-pickup", PICKUP_TIMES[cart.time] ?? PICKUP_TIMES.asap);
+  setText("receipt-pickup", pickupTimeText(cart.time));
   document.getElementById("receipt-lines").innerHTML = lines.map(renderLine).join("");
   setText("receipt-subtotal", formatMoney(subtotal));
   setText("receipt-vat", formatMoney(vat));
-  setText("receipt-total", formatMoney(total));
+  document.getElementById("receipt-total").innerHTML = money(formatMoney(total), "total");
 }
 
 // The paper feeds out of the printer in small jumps, like a real one.
@@ -31,7 +33,6 @@ export function playPrintAnimation() {
   feed.classList.add("receipt-feed--printing");
 }
 
-// "23 Dec 2026 · 3:30 PM"
 export function formatReceiptDate(date) {
   return `${dateFormat.format(date)} · ${timeFormat.format(date)}`;
 }

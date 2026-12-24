@@ -13,9 +13,12 @@ const OPENING_HOURS = {
   6: [6.5, 24],
 };
 
+import { t, plural } from "./i18n.js";
+
+// The English names that Intl gives back, to know which day it is in Riyadh
 const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const WEEK_ORDER = [6, 0, 1, 2, 3, 4, 5]; // the Saudi week starts on Saturday
-const DAY_NOTES = { 5: "Opens after Jumu'ah" };
+const DAY_NOTES = { 5: "days.fridayNote" };
 
 // The badge says "Closing soon" this many minutes before closing
 const CLOSING_SOON_MINUTES = 60;
@@ -43,11 +46,11 @@ function getRiyadhNow() {
   };
 }
 
-// 6.5 → "6:30 AM", 13 → "1:00 PM", 24 → "12:00 AM", 25 → "1:00 AM"
+// 6.5 → "6:30 AM", 13 → "1:00 PM", 24 → "12:00 AM", 25 → "1:00 AM" (in Arabic: ص and م)
 export function formatHour(hour) {
   const hourOfDay = Math.floor(hour) % 24;
   const minutes = Math.round((hour % 1) * 60);
-  const period = hourOfDay < 12 ? "AM" : "PM";
+  const period = hourOfDay < 12 ? t("time.am") : t("time.pm");
   const clockHour = hourOfDay % 12 === 0 ? 12 : hourOfDay % 12;
   return `${clockHour}:${String(minutes).padStart(2, "0")} ${period}`;
 }
@@ -67,15 +70,15 @@ export function getStatus(now) {
     const minutesLeft = Math.round((closingTime - now.hour) * 60);
 
     if (minutesLeft <= CLOSING_SOON_MINUTES) {
-      return { state: "badge--soon", text: `Closing soon · ${minutesLeft} min` };
+      return { state: "badge--soon", text: t("badge.soon", { minutes: plural("minutes", minutesLeft) }) };
     }
-    return { state: "badge--open", text: `Open now · until ${formatHour(closingTime)}` };
+    return { state: "badge--open", text: t("badge.open", { time: formatHour(closingTime) }) };
   }
 
   const isBeforeOpening = now.hour < opensAt;
   const nextDay = isBeforeOpening ? now.day : (now.day + 1) % 7;
   const nextOpensAt = OPENING_HOURS[nextDay][0];
-  return { state: "badge--closed", text: `Closed · opens ${formatHour(nextOpensAt)}` };
+  return { state: "badge--closed", text: t("badge.closed", { time: formatHour(nextOpensAt) }) };
 }
 
 function updateHours() {
@@ -101,11 +104,11 @@ function renderWeek(today) {
   list.innerHTML = WEEK_ORDER.map((day) => {
     const [opensAt, closesAt] = OPENING_HOURS[day];
     const isToday = day === today;
-    const note = DAY_NOTES[day] ? `<span class="visit__day-note">${DAY_NOTES[day]}</span>` : "";
+    const note = DAY_NOTES[day] ? `<span class="visit__day-note">${t(DAY_NOTES[day])}</span>` : "";
 
     return `
       <li class="visit__day${isToday ? " visit__day--today" : ""}"${isToday ? ' aria-current="date"' : ""}>
-        <span>${DAY_NAMES[day]}${isToday ? " · Today" : ""}${isToday ? "" : note}</span>
+        <span>${t(`days.${day}`)}${isToday ? ` · ${t("days.today")}` : ""}${isToday ? "" : note}</span>
         <span class="visit__day-time">${formatHour(opensAt)} – ${formatHour(closesAt)}</span>
       </li>`;
   }).join("");

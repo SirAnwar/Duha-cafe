@@ -3,8 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  // Runs before the page shows, so an Arabic page never flashes in English or left to right.
+  // The language comes from the link (?lang=ar), then from the last visit, else English.
+  // js/i18n.js reads the result from <html lang>.
+  (function () {
+    var lang = new URLSearchParams(location.search).get("lang");
+    try {
+      if (lang !== "ar" && lang !== "en") lang = localStorage.getItem("duha-lang");
+    } catch (error) {}
+    if (lang !== "ar") return;
+    document.documentElement.lang = "ar";
+    document.documentElement.dir = "rtl";
+    document.documentElement.classList.add("is-translating"); // hidden until the Arabic texts arrive
+  })();
+</script>
 <title>Duha Coffee Roasters | Slow coffee in Al Khobar</title>
 <meta name="description" content="Small-batch roasts, filter coffee and saffron gahwa in Al Khobar. Design sample for a fictional café.">
+<!-- Tells search engines that the same page exists in Arabic -->
+<link rel="alternate" hreflang="en" href="https://duha-cafe.netlify.app/">
+<link rel="alternate" hreflang="ar" href="https://duha-cafe.netlify.app/?lang=ar">
+<link rel="alternate" hreflang="x-default" href="https://duha-cafe.netlify.app/">
 <link rel="preload" href="fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
@@ -20,77 +39,78 @@
 <link rel="stylesheet" href="css/sections/footer.css">
 <link rel="stylesheet" href="css/sections/cart.css">
 <link rel="stylesheet" href="css/sections/receipt.css">
+<link rel="stylesheet" href="css/arabic.css">
 </head>
 <body>
-<a class="skip-link" href="#menu">Skip to menu</a>
-<div class="sample-notice">Design sample for a fictional café. Not a real business.</div>
+<a class="skip-link" href="#menu" data-i18n="page.skip">Skip to menu</a>
+<div class="sample-notice" data-i18n="page.notice">Design sample for a fictional café. Not a real business.</div>
 
 <header class="site-header">
   <div class="container site-header__inner">
-    <a class="logo" href="#" aria-label="Duha Coffee Roasters, home">
+    <a class="logo" href="#" aria-label="Duha Coffee Roasters, home" data-i18n-label="logo.home">
       <svg class="logo__mark" width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M7 21a9 9 0 0 1 18 0"/><path d="M3 25.5h26"/><path d="M16 5.5v3M7.6 9l2 2M24.4 9l-2 2M3.5 16.5h2.8M25.7 16.5h2.8"/></svg>
       <span class="logo__text">
-        <span class="logo__name">Duha</span>
-        <span class="logo__tagline">Coffee Roasters</span>
+        <span class="logo__name" data-i18n="logo.name">Duha</span>
+        <span class="logo__tagline" data-i18n="logo.tagline">Coffee Roasters</span>
       </span>
     </a>
 
-    <nav class="site-nav" aria-label="Main">
-      <a class="site-nav__link" href="#menu">Menu</a>
-      <a class="site-nav__link" href="#beans">Beans</a>
-      <a class="site-nav__link" href="#brew">Brew guide</a>
-      <a class="site-nav__link" href="#visit">Visit</a>
+    <nav class="site-nav" aria-label="Main" data-i18n-label="nav.label">
+      <a class="site-nav__link" href="#menu" data-i18n="nav.menu">Menu</a>
+      <a class="site-nav__link" href="#beans" data-i18n="nav.beans">Beans</a>
+      <a class="site-nav__link" href="#brew" data-i18n="nav.brew">Brew guide</a>
+      <a class="site-nav__link" href="#visit" data-i18n="nav.visit">Visit</a>
     </nav>
 
     <div class="site-header__actions">
-      <button class="lang-button site-header__desktop-only" type="button" lang="ar" aria-label="التبديل إلى العربية">
+      <button class="lang-button site-header__desktop-only" type="button" lang="ar" aria-label="التبديل إلى العربية" data-lang-switch>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.1-3.6-8.5s1.2-6.2 3.6-8.5z"/></svg>
-        العربية
+        <span class="lang-button__text">العربية</span>
       </button>
-      <button class="lang-button lang-button--square site-header__mobile-only" type="button" lang="ar" aria-label="التبديل إلى العربية">ع</button>
+      <button class="lang-button lang-button--square site-header__mobile-only" type="button" lang="ar" aria-label="التبديل إلى العربية" data-lang-switch>ع</button>
       <button class="icon-button" type="button" id="cart-open" aria-label="Your order, 0 items" aria-haspopup="dialog" aria-controls="cart">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
         <span class="icon-button__count" id="cart-count" hidden>0</span>
       </button>
       <a class="btn btn--solid btn--small site-header__desktop-only" href="https://wa.me/966500000000" rel="noopener">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5 5.3 15A8 8 0 1 1 9 18.7z"/><path d="M9.2 8.7c.3 1.9 2.3 4 4.2 4.6l1.2-1.1 1.9.9-.4 1.6c-3.6.3-7.2-3.2-7.4-6.9l1.6-.4.8 1.9z"/></svg>
-        Order on WhatsApp
+        <span data-i18n="whatsapp.order">Order on WhatsApp</span>
       </a>
-      <button class="icon-button site-header__mobile-only" type="button" id="menu-open" aria-label="Open menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobile-menu">
+      <button class="icon-button site-header__mobile-only" type="button" id="menu-open" aria-label="Open menu" data-i18n-label="mobileMenu.open" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobile-menu">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
     </div>
   </div>
 </header>
 
-<dialog class="mobile-menu" id="mobile-menu" aria-label="Site navigation">
+<dialog class="mobile-menu" id="mobile-menu" aria-label="Site navigation" data-i18n-label="mobileMenu.label">
   <div class="mobile-menu__top">
-    <a class="logo" href="#" aria-label="Duha Coffee Roasters, home">
+    <a class="logo" href="#" aria-label="Duha Coffee Roasters, home" data-i18n-label="logo.home">
       <svg class="logo__mark" width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M7 21a9 9 0 0 1 18 0"/><path d="M3 25.5h26"/><path d="M16 5.5v3M7.6 9l2 2M24.4 9l-2 2M3.5 16.5h2.8M25.7 16.5h2.8"/></svg>
       <span class="logo__text">
-        <span class="logo__name">Duha</span>
-        <span class="logo__tagline">Coffee Roasters</span>
+        <span class="logo__name" data-i18n="logo.name">Duha</span>
+        <span class="logo__tagline" data-i18n="logo.tagline">Coffee Roasters</span>
       </span>
     </a>
-    <button class="icon-button" type="button" id="menu-close" aria-label="Close menu">
+    <button class="icon-button" type="button" id="menu-close" aria-label="Close menu" data-i18n-label="mobileMenu.close">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
     </button>
   </div>
 
-  <nav class="mobile-menu__nav" aria-label="Main">
-    <a class="mobile-menu__link" href="#menu">Menu<svg class="mobile-menu__arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    <a class="mobile-menu__link" href="#beans">Beans<svg class="mobile-menu__arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    <a class="mobile-menu__link" href="#brew">Brew guide<svg class="mobile-menu__arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    <a class="mobile-menu__link" href="#visit">Visit<svg class="mobile-menu__arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <nav class="mobile-menu__nav" aria-label="Main" data-i18n-label="nav.label">
+    <a class="mobile-menu__link" href="#menu"><span data-i18n="nav.menu">Menu</span><svg class="mobile-menu__arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="mobile-menu__link" href="#beans"><span data-i18n="nav.beans">Beans</span><svg class="mobile-menu__arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="mobile-menu__link" href="#brew"><span data-i18n="nav.brew">Brew guide</span><svg class="mobile-menu__arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="mobile-menu__link" href="#visit"><span data-i18n="nav.visit">Visit</span><svg class="mobile-menu__arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </nav>
 
   <div class="mobile-menu__details">
     <p class="badge" data-open-badge hidden><span class="badge__dot"></span><span class="badge__text"></span></p>
     <div class="mobile-menu__language">
-      <span class="mobile-menu__label">Language</span>
-      <div class="segmented" role="group" aria-label="Language">
-        <button class="segmented__option segmented__option--active" type="button" aria-pressed="true">English</button>
-        <button class="segmented__option" type="button" lang="ar" aria-pressed="false">العربية</button>
+      <span class="mobile-menu__label" data-i18n="mobileMenu.language">Language</span>
+      <div class="segmented" role="group" aria-label="Language" data-i18n-label="mobileMenu.language">
+        <button class="segmented__option segmented__option--active" type="button" lang="en" aria-pressed="true" data-lang="en">English</button>
+        <button class="segmented__option" type="button" lang="ar" aria-pressed="false" data-lang="ar">العربية</button>
       </div>
     </div>
   </div>
@@ -98,7 +118,7 @@
   <div class="mobile-menu__bottom">
     <a class="btn btn--solid btn--block" href="https://wa.me/966500000000" rel="noopener">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5 5.3 15A8 8 0 1 1 9 18.7z"/><path d="M9.2 8.7c.3 1.9 2.3 4 4.2 4.6l1.2-1.1 1.9.9-.4 1.6c-3.6.3-7.2-3.2-7.4-6.9l1.6-.4.8 1.9z"/></svg>
-      Order on WhatsApp
+      <span data-i18n="whatsapp.order">Order on WhatsApp</span>
     </a>
   </div>
 </dialog>
@@ -108,15 +128,15 @@
   <div class="container hero__inner">
     <div class="hero__main">
       <p class="badge" data-open-badge hidden><span class="badge__dot"></span><span class="badge__text"></span></p>
-      <p class="eyebrow">Specialty roastery · Al Khobar</p>
-      <h1 class="heading hero__title">Slow coffee for bright mornings.</h1>
-      <p class="lead-text">Single-origin beans roasted every Sunday, poured by hand — and Saudi gahwa with cardamom and saffron, the way you grew up with it.</p>
+      <p class="eyebrow" data-i18n="hero.eyebrow">Specialty roastery · Al Khobar</p>
+      <h1 class="heading hero__title" data-i18n="hero.title">Slow coffee for bright mornings.</h1>
+      <p class="lead-text" data-i18n="hero.lead">Single-origin beans roasted every Sunday, poured by hand — and Saudi gahwa with cardamom and saffron, the way you grew up with it.</p>
       <div class="hero__actions">
         <a class="btn btn--solid" href="https://wa.me/966500000000" rel="noopener">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5 5.3 15A8 8 0 1 1 9 18.7z"/><path d="M9.2 8.7c.3 1.9 2.3 4 4.2 4.6l1.2-1.1 1.9.9-.4 1.6c-3.6.3-7.2-3.2-7.4-6.9l1.6-.4.8 1.9z"/></svg>
-          Order on WhatsApp
+          <span data-i18n="whatsapp.order">Order on WhatsApp</span>
         </a>
-        <a class="btn btn--outline" href="#menu">See the menu</a>
+        <a class="btn btn--outline" href="#menu" data-i18n="hero.seeMenu">See the menu</a>
       </div>
     </div>
 
@@ -148,9 +168,9 @@
     </div>
 
     <ul class="hero__facts">
-      <li class="hero__fact"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M9 3.5c-.8 1 .8 2 0 3M12.5 3.5c-.8 1 .8 2 0 3"/></svg>Roasted every Sunday</li>
-      <li class="hero__fact"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Pickup in about 10 min</li>
-      <li class="hero__fact"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Al Corniche, Al Khobar</li>
+      <li class="hero__fact"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M9 3.5c-.8 1 .8 2 0 3M12.5 3.5c-.8 1 .8 2 0 3"/></svg><span data-i18n="hero.factRoast">Roasted every Sunday</span></li>
+      <li class="hero__fact"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span data-i18n="hero.factPickup">Pickup in about 10 min</span></li>
+      <li class="hero__fact"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-i18n="hero.factPlace">Al Corniche, Al Khobar</span></li>
     </ul>
   </div>
 </div>
@@ -159,21 +179,21 @@
   <div class="container">
     <div class="section__head">
       <div>
-        <p class="eyebrow">The menu</p>
-        <h2 class="heading heading--section">Poured to order</h2>
+        <p class="eyebrow" data-i18n="menu.eyebrow">The menu</p>
+        <h2 class="heading heading--section" data-i18n="menu.title">Poured to order</h2>
       </div>
-      <p class="menu__intro">Prices in SAR, VAT included. Tap an item to add it to your order.</p>
+      <p class="menu__intro" data-i18n="menu.intro">Prices in SAR, VAT included. Tap an item to add it to your order.</p>
     </div>
 
     <!-- js/menu.js builds these two from data/menu.json -->
-    <nav class="tabs menu__jump" id="menu-jump" aria-label="Menu sections"></nav>
+    <nav class="tabs menu__jump" id="menu-jump" aria-label="Menu sections" data-i18n-label="menu.sections"></nav>
     <div class="menu__columns" id="menu-columns"></div>
 
     <noscript>
       <p class="menu__fallback">The menu needs JavaScript to show. You can still <a href="https://wa.me/966500000000">order on WhatsApp</a>.</p>
     </noscript>
 
-    <p class="menu__extras">Oat, almond or lactose-free milk +3 · Extra shot +4 · Ask us about allergens.</p>
+    <p class="menu__extras" data-i18n="menu.extras">Oat, almond or lactose-free milk +3 · Extra shot +4 · Ask us about allergens.</p>
   </div>
 </section>
 
@@ -181,10 +201,10 @@
   <div class="container">
     <div class="section__head">
       <div>
-        <p class="eyebrow">Sweets &amp; bites</p>
-        <h2 class="heading heading--section">Something on the side</h2>
+        <p class="eyebrow" data-i18n="sweets.eyebrow">Sweets &amp; bites</p>
+        <h2 class="heading heading--section" data-i18n="sweets.title">Something on the side</h2>
       </div>
-      <p class="sweets__intro">Baked in-house every morning.</p>
+      <p class="sweets__intro" data-i18n="sweets.intro">Baked in-house every morning.</p>
     </div>
 
     <!-- js/sweets.js builds the cards from data/sweets.json -->
@@ -196,10 +216,10 @@
   <div class="container">
     <div class="section__head">
       <div>
-        <p class="eyebrow">Beans</p>
-        <h2 class="heading heading--section">Take the roastery home</h2>
+        <p class="eyebrow" data-i18n="beans.eyebrow">Beans</p>
+        <h2 class="heading heading--section" data-i18n="beans.title">Take the roastery home</h2>
       </div>
-      <p class="beans__intro">Roasted on Sundays in small batches. Best within six weeks of roasting.</p>
+      <p class="beans__intro" data-i18n="beans.intro">Roasted on Sundays in small batches. Best within six weeks of roasting.</p>
     </div>
 
     <!-- js/beans.js builds the bags from data/beans.json -->
@@ -211,33 +231,33 @@
   <div class="container">
     <div class="section__head">
       <div>
-        <p class="eyebrow">Brew guide</p>
-        <h2 class="heading heading--section">Dial it in at home</h2>
+        <p class="eyebrow" data-i18n="brew.eyebrow">Brew guide</p>
+        <h2 class="heading heading--section" data-i18n="brew.title">Dial it in at home</h2>
       </div>
-      <p class="brew__intro">Pick a brewer and how many cups. We'll do the maths.</p>
+      <p class="brew__intro" data-i18n="brew.intro">Pick a brewer and how many cups. We'll do the maths.</p>
     </div>
 
     <div class="brew__layout">
       <form class="brew__form" id="brew-form">
         <fieldset class="brew__brewers">
-          <legend class="field__label">Brewer</legend>
+          <legend class="field__label" data-i18n="brew.brewer">Brewer</legend>
           <label class="brew__brewer">
             <input type="radio" name="brewer" value="v60" checked>
-            <span class="brew__brewer-text"><span class="brew__brewer-name">V60</span><span class="brew__brewer-note">Clean, bright, tea-like</span></span>
+            <span class="brew__brewer-text"><span class="brew__brewer-name">V60</span><span class="brew__brewer-note" data-i18n="brew.v60Note">Clean, bright, tea-like</span></span>
           </label>
           <label class="brew__brewer">
             <input type="radio" name="brewer" value="french-press">
-            <span class="brew__brewer-text"><span class="brew__brewer-name">French press</span><span class="brew__brewer-note">Full body, rich, forgiving</span></span>
+            <span class="brew__brewer-text"><span class="brew__brewer-name" data-i18n="brew.frenchPress">French press</span><span class="brew__brewer-note" data-i18n="brew.frenchPressNote">Full body, rich, forgiving</span></span>
           </label>
           <label class="brew__brewer">
             <input type="radio" name="brewer" value="cold-brew">
-            <span class="brew__brewer-text"><span class="brew__brewer-name">Cold brew</span><span class="brew__brewer-note">Smooth concentrate, low acidity</span></span>
+            <span class="brew__brewer-text"><span class="brew__brewer-name" data-i18n="brew.coldBrew">Cold brew</span><span class="brew__brewer-note" data-i18n="brew.coldBrewNote">Smooth concentrate, low acidity</span></span>
           </label>
         </fieldset>
 
         <div>
           <div class="brew__cups-head">
-            <label class="field__label" for="cups">Cups</label>
+            <label class="field__label" for="cups" data-i18n="brew.cupsLabel">Cups</label>
             <output class="brew__cups-value" id="cups-out" for="cups">2 cups</output>
           </div>
           <input class="brew__range" id="cups" name="cups" type="range" min="1" max="8" step="1" value="2">
@@ -247,26 +267,26 @@
 
       <!-- js/brew.js fills the recipe -->
       <div class="card brew__recipe">
-        <p class="eyebrow">Your recipe</p>
+        <p class="eyebrow" data-i18n="brew.recipe">Your recipe</p>
         <div class="brew__amounts">
           <div>
-            <p class="brew__amount"><span id="brew-coffee">31</span><span class="brew__unit">g</span></p>
-            <p class="brew__amount-label">coffee</p>
+            <p class="brew__amount"><span id="brew-coffee">31</span><span class="brew__unit" data-i18n="brew.g">g</span></p>
+            <p class="brew__amount-label" data-i18n="brew.coffee">coffee</p>
           </div>
           <div>
-            <p class="brew__amount"><span id="brew-water">500</span><span class="brew__unit">ml</span></p>
-            <p class="brew__amount-label">water</p>
+            <p class="brew__amount"><span id="brew-water">500</span><span class="brew__unit" data-i18n="brew.ml">ml</span></p>
+            <p class="brew__amount-label" data-i18n="brew.water">water</p>
           </div>
         </div>
         <ul class="brew__facts">
-          <li class="brew__fact">Ratio <span id="brew-ratio">1:16</span></li>
-          <li class="brew__fact">Grind · <span id="brew-grind">Medium-fine</span></li>
-          <li class="brew__fact">Water · <span id="brew-temperature">93 °C</span></li>
-          <li class="brew__fact">Time · <span id="brew-time">3:00–3:30</span></li>
+          <li class="brew__fact"><span data-i18n="brew.ratio">Ratio</span> <span id="brew-ratio">1:16</span></li>
+          <li class="brew__fact"><span data-i18n="brew.grind">Grind ·</span> <span id="brew-grind">Medium-fine</span></li>
+          <li class="brew__fact"><span data-i18n="brew.temperature">Water ·</span> <span id="brew-temperature">93 °C</span></li>
+          <li class="brew__fact"><span data-i18n="brew.time">Time ·</span> <span id="brew-time">3:00–3:30</span></li>
         </ul>
         <hr class="brew__rule">
         <div>
-          <p class="field__label">How to brew</p>
+          <p class="field__label" data-i18n="brew.how">How to brew</p>
           <p class="brew__steps" id="brew-steps"></p>
         </div>
         <!-- Screen readers hear the new amounts once, after the slider stops -->
@@ -280,16 +300,16 @@
   <div class="container visit__inner">
     <div class="visit__info">
       <div>
-        <p class="eyebrow">Visit</p>
-        <h2 class="heading heading--section">Find us on the Corniche</h2>
+        <p class="eyebrow" data-i18n="visit.eyebrow">Visit</p>
+        <h2 class="heading heading--section" data-i18n="visit.title">Find us on the Corniche</h2>
       </div>
 
       <div class="visit__address">
         <svg class="visit__pin" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
         <div>
-          <p class="visit__street">Prince Turki St, Al Corniche</p>
-          <p class="visit__city">Al Khobar 34426, Saudi Arabia</p>
-          <p class="visit__note">Two minutes from the Corniche walkway. Free parking out front.</p>
+          <p class="visit__street" data-i18n="visit.street">Prince Turki St, Al Corniche</p>
+          <p class="visit__city" data-i18n="visit.city">Al Khobar 34426, Saudi Arabia</p>
+          <p class="visit__note" data-i18n="visit.note">Two minutes from the Corniche walkway. Free parking out front.</p>
         </div>
       </div>
 
@@ -302,12 +322,12 @@
           <path class="map__park" d="M300 40h90v70h-90z"/>
           <path class="map__road" d="M0 70h420M0 160h400M0 250h390M110 0v320M230 0v320M340 0v300"/>
           <path class="map__road map__road--main" d="M440 0c-30 50 5 110-25 160s-20 100-50 160"/>
-          <text class="map__label" x="505" y="170">ARABIAN GULF</text>
-          <text class="map__label" x="122" y="148">PRINCE TURKI ST</text>
+          <text class="map__label" x="505" y="170" data-i18n="visit.mapSea">ARABIAN GULF</text>
+          <text class="map__label" x="122" y="148" data-i18n="visit.mapStreet">PRINCE TURKI ST</text>
           <g transform="translate(330 150)">
             <path class="map__pin" d="M0 0c-14-16-22-27-22-38a22 22 0 0 1 44 0c0 11-8 22-22 38z"/>
             <circle class="map__pin-dot" cx="0" cy="-38" r="8"/>
-            <text class="map__pin-label" x="30" y="-30">Duha</text>
+            <text class="map__pin-label" x="30" y="-30" data-i18n="visit.mapPin">Duha</text>
           </g>
         </svg>
       </a>
@@ -315,23 +335,23 @@
       <div class="visit__actions">
         <a class="btn btn--solid" href="https://www.google.com/maps/search/?api=1&amp;query=Prince+Turki+St%2C+Al+Corniche%2C+Al+Khobar" target="_blank" rel="noopener">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-          Open in Google Maps
+          <span data-i18n="visit.maps">Open in Google Maps</span>
         </a>
         <a class="btn btn--outline" href="tel:+966500000000">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4h3l1.5 4-2 1.5a10 10 0 0 0 5.5 5.5L16 13l4 1.5v3A2 2 0 0 1 18 19.5 15.5 15.5 0 0 1 4.5 6a2 2 0 0 1 2-2z"/></svg>
-          Call +966 50 000 0000
+          <span><span data-i18n="visit.call">Call</span> <span dir="ltr">+966 50 000 0000</span></span>
         </a>
       </div>
     </div>
 
     <div class="card visit__hours">
       <div class="visit__hours-head">
-        <h3 class="visit__hours-title">Opening hours</h3>
+        <h3 class="visit__hours-title" data-i18n="visit.hours">Opening hours</h3>
         <p class="badge" data-open-badge hidden><span class="badge__dot" aria-hidden="true"></span><span class="badge__text"></span></p>
       </div>
       <!-- js/hours.js builds the week from its opening hours, with today highlighted -->
       <ul class="visit__days" id="hours"></ul>
-      <p class="visit__hours-note">Ramadan and Eid hours are posted here and on Instagram.</p>
+      <p class="visit__hours-note" data-i18n="visit.hoursNote">Ramadan and Eid hours are posted here and on Instagram.</p>
     </div>
   </div>
 </section>
@@ -341,28 +361,28 @@
   <div class="container">
     <div class="footer__top">
       <div class="footer__brand">
-        <a class="logo" href="#" aria-label="Duha Coffee Roasters, back to top" data-back-to-top>
+        <a class="logo" href="#" aria-label="Duha Coffee Roasters, back to top" data-i18n-label="logo.top" data-back-to-top>
           <svg class="logo__mark" width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M7 21a9 9 0 0 1 18 0"/><path d="M3 25.5h26"/><path d="M16 5.5v3M7.6 9l2 2M24.4 9l-2 2M3.5 16.5h2.8M25.7 16.5h2.8"/></svg>
           <span class="logo__text">
-            <span class="logo__name">Duha</span>
-            <span class="logo__tagline">Coffee Roasters</span>
+            <span class="logo__name" data-i18n="logo.name">Duha</span>
+            <span class="logo__tagline" data-i18n="logo.tagline">Coffee Roasters</span>
           </span>
         </a>
         <span class="footer__divider" aria-hidden="true"></span>
-        <p class="footer__tagline">Roasted in Al Khobar. Poured slowly.</p>
+        <p class="footer__tagline" data-i18n="footer.tagline">Roasted in Al Khobar. Poured slowly.</p>
       </div>
 
       <!-- The café is not real, so its Instagram is text, not a link -->
       <p class="footer__social">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r=".6"/></svg>
-        <span>Instagram @duha.roasters</span>
-        <span class="footer__sample">(sample)</span>
+        <span><span data-i18n="footer.instagram">Instagram</span> <span dir="ltr">@duha.roasters</span></span>
+        <span class="footer__sample" data-i18n="footer.sample">(sample)</span>
       </p>
     </div>
 
     <div class="footer__bottom">
-      <p>© <span id="footer-year">2026</span> Duha Coffee Roasters · A fictional café, made as a web design sample.</p>
-      <p>Site by <a href="https://github.com/SirAnwar" target="_blank" rel="noopener">Anwar Alassaf</a></p>
+      <p>© <span id="footer-year">2026</span> <span data-i18n="footer.copy">Duha Coffee Roasters · A fictional café, made as a web design sample.</span></p>
+      <p><span data-i18n="footer.by">Site by</span> <a href="https://github.com/SirAnwar" target="_blank" rel="noopener" data-i18n="footer.author">Anwar Alassaf</a></p>
     </div>
   </div>
 </footer>
@@ -376,16 +396,16 @@
         <h2 class="heading cart__title" id="cart-title" tabindex="-1">Your order</h2>
         <p class="cart__summary" id="cart-summary">0 items · pickup at Al Corniche</p>
       </div>
-      <button class="icon-button" type="button" id="cart-close" aria-label="Close order">
+      <button class="icon-button" type="button" id="cart-close" aria-label="Close order" data-i18n-label="cart.close">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
     </div>
 
     <div class="cart__empty" id="cart-empty">
       <svg class="cart__empty-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M9 3.5c-.8 1 .8 2 0 3M12.5 3.5c-.8 1 .8 2 0 3"/></svg>
-      <h3 class="heading cart__empty-title">Your order is empty</h3>
-      <p class="cart__empty-text">Pick a drink from the menu, and it will show up here.</p>
-      <a class="btn btn--solid btn--block" href="#menu" data-cart-close>Browse the menu</a>
+      <h3 class="heading cart__empty-title" data-i18n="cart.emptyTitle">Your order is empty</h3>
+      <p class="cart__empty-text" data-i18n="cart.emptyText">Pick a drink from the menu, and it will show up here.</p>
+      <a class="btn btn--solid btn--block" href="#menu" data-cart-close data-i18n="cart.browse">Browse the menu</a>
     </div>
 
     <div id="cart-filled" hidden>
@@ -393,32 +413,32 @@
 
       <div class="cart__pickup">
         <div>
-          <label class="field__label" for="pickup-name">Name for pickup</label>
+          <label class="field__label" for="pickup-name" data-i18n="pickup.name">Name for pickup</label>
           <input class="field__input" id="pickup-name" type="text" autocomplete="given-name" maxlength="40" aria-describedby="pickup-name-error">
-          <p class="field__error" id="pickup-name-error" hidden>Add a name, so we can call you at pickup.</p>
+          <p class="field__error" id="pickup-name-error" hidden data-i18n="pickup.nameError">Add a name, so we can call you at pickup.</p>
         </div>
         <div>
-          <span class="field__label" id="pickup-time-label">Pickup time</span>
+          <span class="field__label" id="pickup-time-label" data-i18n="pickup.time">Pickup time</span>
           <div class="cart__times" role="group" aria-labelledby="pickup-time-label">
-            <button class="chip" type="button" data-pickup-time="asap" aria-pressed="true">ASAP · ~10 min</button>
-            <button class="chip" type="button" data-pickup-time="20" aria-pressed="false">In 20 min</button>
-            <button class="chip" type="button" data-pickup-time="40" aria-pressed="false">In 40 min</button>
+            <button class="chip" type="button" data-pickup-time="asap" aria-pressed="true" data-i18n="pickup.chipAsap">ASAP · ~10 min</button>
+            <button class="chip" type="button" data-pickup-time="20" aria-pressed="false" data-i18n="pickup.chip20">In 20 min</button>
+            <button class="chip" type="button" data-pickup-time="40" aria-pressed="false" data-i18n="pickup.chip40">In 40 min</button>
           </div>
         </div>
       </div>
 
       <dl class="cart__totals">
-        <div class="cart__total-row"><dt>Subtotal (excl. VAT)</dt><dd id="cart-subtotal">0.00</dd></div>
-        <div class="cart__total-row"><dt>VAT 15%</dt><dd id="cart-vat">0.00</dd></div>
-        <div class="cart__total-row cart__total-row--grand"><dt>Total</dt><dd>SAR <span id="cart-total">0.00</span></dd></div>
+        <div class="cart__total-row"><dt data-i18n="totals.subtotal">Subtotal (excl. VAT)</dt><dd id="cart-subtotal">0.00</dd></div>
+        <div class="cart__total-row"><dt data-i18n="totals.vat">VAT 15%</dt><dd id="cart-vat">0.00</dd></div>
+        <div class="cart__total-row cart__total-row--grand"><dt data-i18n="totals.total">Total</dt><dd id="cart-total">SAR 0.00</dd></div>
       </dl>
 
       <div class="cart__actions">
         <a class="btn btn--solid btn--block" id="cart-whatsapp" href="https://wa.me/966500000000" target="_blank" rel="noopener">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5 5.3 15A8 8 0 1 1 9 18.7z"/><path d="M9.2 8.7c.3 1.9 2.3 4 4.2 4.6l1.2-1.1 1.9.9-.4 1.6c-3.6.3-7.2-3.2-7.4-6.9l1.6-.4.8 1.9z"/></svg>
-          Order on WhatsApp
+          <span data-i18n="whatsapp.order">Order on WhatsApp</span>
         </a>
-        <p class="cart__note">Opens WhatsApp with your order ready to send. Pay at pickup.</p>
+        <p class="cart__note" data-i18n="cart.note">Opens WhatsApp with your order ready to send. Pay at pickup.</p>
       </div>
     </div>
 
@@ -427,36 +447,36 @@
       <div class="receipt-feed" id="receipt-feed">
       <div class="receipt-feed__printer" aria-hidden="true"></div>
       <div class="receipt-feed__paper">
-      <article class="receipt" id="receipt" aria-label="Receipt">
+      <article class="receipt" id="receipt" aria-label="Receipt" data-i18n-label="receipt.label">
         <header class="receipt__head">
-          <p class="receipt__brand">Duha Coffee Roasters</p>
-          <p class="receipt__address">Al Corniche · Al Khobar</p>
+          <p class="receipt__brand" data-i18n="receipt.brand">Duha Coffee Roasters</p>
+          <p class="receipt__address" data-i18n="receipt.address">Al Corniche · Al Khobar</p>
         </header>
         <hr class="receipt__rule">
         <dl class="receipt__rows">
-          <div class="receipt__row"><dt>Order</dt><dd id="receipt-number"></dd></div>
-          <div class="receipt__row"><dt>Date</dt><dd id="receipt-date"></dd></div>
-          <div class="receipt__row"><dt>Name</dt><dd id="receipt-name"></dd></div>
-          <div class="receipt__row"><dt>Pickup</dt><dd id="receipt-pickup"></dd></div>
+          <div class="receipt__row"><dt data-i18n="receipt.order">Order</dt><dd id="receipt-number"></dd></div>
+          <div class="receipt__row"><dt data-i18n="receipt.date">Date</dt><dd id="receipt-date"></dd></div>
+          <div class="receipt__row"><dt data-i18n="receipt.name">Name</dt><dd id="receipt-name"></dd></div>
+          <div class="receipt__row"><dt data-i18n="receipt.pickup">Pickup</dt><dd id="receipt-pickup"></dd></div>
         </dl>
         <hr class="receipt__rule">
         <ul class="receipt__lines" id="receipt-lines"></ul>
         <hr class="receipt__rule">
         <dl class="receipt__rows">
-          <div class="receipt__row"><dt>Subtotal (excl. VAT)</dt><dd id="receipt-subtotal"></dd></div>
-          <div class="receipt__row"><dt>VAT 15%</dt><dd id="receipt-vat"></dd></div>
-          <div class="receipt__row receipt__row--total"><dt>Total</dt><dd>SAR <span id="receipt-total"></span></dd></div>
+          <div class="receipt__row"><dt data-i18n="totals.subtotal">Subtotal (excl. VAT)</dt><dd id="receipt-subtotal"></dd></div>
+          <div class="receipt__row"><dt data-i18n="totals.vat">VAT 15%</dt><dd id="receipt-vat"></dd></div>
+          <div class="receipt__row receipt__row--total"><dt data-i18n="totals.total">Total</dt><dd id="receipt-total"></dd></div>
         </dl>
         <hr class="receipt__rule">
-        <p class="receipt__thanks">Thank you! Show this at the counter and pay at pickup.</p>
+        <p class="receipt__thanks" data-i18n="receipt.thanks">Thank you! Show this at the counter and pay at pickup.</p>
       </article>
       </div>
       </div>
 
       <div class="cart__actions">
-        <button class="btn btn--solid btn--block" type="button" id="receipt-print">Print receipt</button>
-        <button class="btn btn--outline btn--block" type="button" id="receipt-new">Start a new order</button>
-        <button class="btn btn--ghost btn--block" type="button" id="receipt-back">Back to order</button>
+        <button class="btn btn--solid btn--block" type="button" id="receipt-print" data-i18n="receipt.print">Print receipt</button>
+        <button class="btn btn--outline btn--block" type="button" id="receipt-new" data-i18n="receipt.new">Start a new order</button>
+        <button class="btn btn--ghost btn--block" type="button" id="receipt-back" data-i18n="receipt.back">Back to order</button>
       </div>
     </div>
   </div>
@@ -467,11 +487,11 @@
   <div class="toast" id="toast" hidden>
     <span class="toast__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
     <span id="toast-text"></span>
-    <button class="toast__action" type="button" id="toast-undo">Undo</button>
+    <button class="toast__action" type="button" id="toast-undo" data-i18n="cart.undo">Undo</button>
   </div>
   <div class="order-bar" id="order-bar" hidden>
     <span class="order-bar__summary" id="order-bar-summary"></span>
-    <button class="btn btn--small order-bar__button" type="button" id="order-bar-open" aria-haspopup="dialog" aria-controls="cart">View order</button>
+    <button class="btn btn--small order-bar__button" type="button" id="order-bar-open" aria-haspopup="dialog" aria-controls="cart" data-i18n="cart.view">View order</button>
   </div>
 </div>
 
