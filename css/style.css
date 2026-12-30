@@ -2,8 +2,6 @@
    The old sections. Each one moves to css/sections/ when we rebuild it.
    When this file is empty, we delete it. */
 
-/* ── Sample notice banner ── */
-.sample-notice{background:var(--accent);color:var(--accent-ink);font-family:var(--font-heading);font-weight:600;font-size:14px;text-align:center;padding:7px var(--page-padding)}
 
 /* ── Generic section ── */
 section{padding-block:clamp(56px,8vw,112px)}
